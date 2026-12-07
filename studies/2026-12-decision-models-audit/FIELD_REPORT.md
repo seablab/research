@@ -1,4 +1,4 @@
-# Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints
+# Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints
 
 I spend a lot of time working on AI use cases with different models, different workflows, and different needs. Obviously, one of the primary roles for AI is to generate text, but a surprisingly prevalent use for it is **deciding** — routing trouble tickets, triaging long packets, checking a bunch of compliance or safety rules, or flagging whether there's even enough evidence to act on a decision.
 
