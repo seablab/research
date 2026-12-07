@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Seabrook — Empirical AI Research &amp; Field Reports</title>
+<meta name="description" content="Independent, self-funded empirical evaluations of AI models and agent architectures by Andrew Seabrook, with archived raw data and zero-dependency offline scorers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrew Seabrook — Empirical AI Research &amp; Field Reports">
+<meta property="og:description" content="Independent, self-funded empirical evaluations of AI models and agent architectures, with archived raw data and zero-dependency offline scorers.">
+<meta property="og:url" content="https://lab.seabrook.co/research/">
+<style>
+  :root { --bg:#fafaf9; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:780px; margin:0 auto; padding:64px 24px 80px; }
+  .kicker { font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .kicker a { color:var(--accent); text-decoration:none; }
+  .kicker a:hover { text-decoration:underline; }
+  h1 { font-size:36px; line-height:1.15; letter-spacing:-0.025em; font-weight:850; margin:0 0 12px; }
+  .lead { font-size:17px; color:var(--muted); margin:0 0 32px; max-width:660px; }
+  .card {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:24px 26px; margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(15,23,42,.03);
+  }
+  .card-date { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .card h2 { font-size:21px; line-height:1.3; margin:0 0 8px; }
+  .card h2 a { color:var(--ink); text-decoration:none; }
+  .card h2 a:hover { color:var(--accent); }
+  .card p { margin:0 0 16px; color:#334155; font-size:15.5px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn {
+    display:inline-block; padding:8px 14px; border-radius:8px; font-size:13.5px;
+    font-weight:700; text-decoration:none;
+  }
+  .btn-primary { background:#1d4ed8; color:#fff; }
+  .btn-primary:hover { background:#1e40af; }
+  .btn-ghost { background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; }
+  .btn-ghost:hover { background:#e2e8f0; }
+  footer {
+    margin-top:44px; padding-top:20px; border-top:1px solid var(--border);
+    font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="kicker"><a href="https://lab.seabrook.co/">&larr; lab.seabrook.co</a> &middot; Andrew Seabrook</div>
+    <h1>Empirical AI Field Reports</h1>
+    <p class="lead">Independent, self-funded evaluations of AI models and agent workflows—conducted on personal time and hardware (views and work are strictly my own). Every report links directly to its archived API receipts, task builders, and zero-dependency offline scorers on GitHub.</p>
+
+    <section class="card">
+      <div class="card-date">December 2026 &middot; 8,540 Archived Calls</div>
+      <h2><a href="./decision-models-audit/">Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints</a></h2>
+      <p>Head-to-head long-context audit (16K–352K tokens) of six dedicated decision endpoints alongside Claude Sonnet 5.5, GPT-6 Luna Chat, and local Qwen 3.6 across option-order stability, confidence calibration, live two-tier cascade routing, and 50-rule batching.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./decision-models-audit/">Read Full Field Report &rarr;</a>
+        <a class="btn btn-ghost" href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">Data &amp; Scorer on GitHub &#8599;</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-date">December 2026 &middot; 64K to 3.85M Tokens</div>
+      <h2><a href="https://github.com/seablab/research/tree/main/studies/2026-12-subq-savant-sparse-reality" target="_blank" rel="noopener">Long-Context Sparse Inference Reality Check: Subquadratic subq-savant-1.4</a></h2>
+      <p>Live latency scaling through 3.85M tokens and a 48-task accuracy, cost, and latency Pareto audit against 1M dense frontier models and 1-hop / 2-hop hybrid RAG. <em>Full narrative report upcoming; complete archived data and technical README are live in the repository.</em></p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="https://github.com/seablab/research/tree/main/studies/2026-12-subq-savant-sparse-reality" target="_blank" rel="noopener">View Study &amp; Data on GitHub &#8599;</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Andrew Seabrook &middot; Independent personal research (views my own)</span>
+      <span><a href="https://lab.seabrook.co/">Lab Home</a> &middot; <a href="https://github.com/seablab/research" target="_blank" rel="noopener">GitHub Repository</a> &middot; <a href="https://andrewseabrook.substack.com" target="_blank" rel="noopener">Substack</a></span>
+    </footer>
+  </main>
+</body>
+</html>

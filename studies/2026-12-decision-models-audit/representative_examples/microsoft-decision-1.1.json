@@ -1,0 +1,41 @@
+{
+  "arm_id": "microsoft-decision-1.1",
+  "request_sample": {
+    "model": "microsoft/microsoft-decision-1.1",
+    "endpoint": "/v1/systemone",
+    "instructions": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?",
+    "criteria": {
+      "A": "Language Semantics Board",
+      "B": "Runtime Architecture Review",
+      "C": "Fast-Track Release",
+      "D": "Deferred Compliance Queue"
+    },
+    "state_chars": 63276
+  },
+  "response_sample": {
+    "returned_model": "microsoft/microsoft-decision-1.1-20261117",
+    "answer": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.9995092221951343,
+        "B": 9.636875624323987e-05,
+        "C": 0.00027748392167499444,
+        "D": 0.00011692512694740509
+      },
+      "confidence": 0.9993456295935124
+    },
+    "usage": {
+      "input_tokens": 17329,
+      "output_tokens": 1,
+      "cost": 0.000727818,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0.000727818,
+        "upstream_inference_prompt_cost": 0.000727818,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "elapsed_s": 0.5263
+  }
+}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 450" width="860" height="450">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#0f172a;} .sub{fill:#475569;font-size:12px;} .tick{fill:#475569;font-size:11px;} .axis{stroke:#cbd5e1;stroke-width:1;} .grid{stroke:#e2e8f0;stroke-width:1;stroke-dasharray:3,3;} .legend{font-size:11.5px;}</style>
+<rect width="860" height="450" fill="#ffffff"/>
+<text x="78" y="28" font-size="16" font-weight="700">Savant 1.4 Reality Check: Wall-Clock TTFT Scaling (Numeric Prompt Tokens)</text>
+<text x="78" y="48" class="sub">Cold uncached ($0.10/1M) vs warm cached ($0.01/1M) medians &amp; raw observations | Cold OLS fit: 1.332s + 21.094s/M (R^2=0.9973)</text>
+<line x1="78" y1="352.0" x2="830" y2="352.0" class="grid"/>
+<text x="68" y="356.0" text-anchor="end" class="tick">0s</text>
+<line x1="78" y1="296.4" x2="830" y2="296.4" class="grid"/>
+<text x="68" y="300.4" text-anchor="end" class="tick">20s</text>
+<line x1="78" y1="240.8" x2="830" y2="240.8" class="grid"/>
+<text x="68" y="244.8" text-anchor="end" class="tick">40s</text>
+<line x1="78" y1="185.2" x2="830" y2="185.2" class="grid"/>
+<text x="68" y="189.2" text-anchor="end" class="tick">60s</text>
+<line x1="78" y1="129.6" x2="830" y2="129.6" class="grid"/>
+<text x="68" y="133.6" text-anchor="end" class="tick">80s</text>
+<line x1="78" y1="74.0" x2="830" y2="74.0" class="grid"/>
+<text x="68" y="78.0" text-anchor="end" class="tick">100s</text>
+<line x1="78" y1="74" x2="78" y2="352" class="axis"/>
+<line x1="78" y1="352" x2="830" y2="352" class="axis"/>
+<line x1="78.0" y1="74" x2="78.0" y2="352" class="grid"/>
+<line x1="78.0" y1="352" x2="78.0" y2="357" class="axis"/>
+<text x="78.0" y="371" text-anchor="middle" class="tick">0</text>
+<line x1="177.2" y1="74" x2="177.2" y2="352" class="grid"/>
+<line x1="177.2" y1="352" x2="177.2" y2="357" class="axis"/>
+<text x="177.2" y="371" text-anchor="middle" class="tick">0.5</text>
+<line x1="276.5" y1="74" x2="276.5" y2="352" class="grid"/>
+<line x1="276.5" y1="352" x2="276.5" y2="357" class="axis"/>
+<text x="276.5" y="371" text-anchor="middle" class="tick">1</text>
+<line x1="375.7" y1="74" x2="375.7" y2="352" class="grid"/>
+<line x1="375.7" y1="352" x2="375.7" y2="357" class="axis"/>
+<text x="375.7" y="371" text-anchor="middle" class="tick">1.5</text>
+<line x1="475.0" y1="74" x2="475.0" y2="352" class="grid"/>
+<line x1="475.0" y1="352" x2="475.0" y2="357" class="axis"/>
+<text x="475.0" y="371" text-anchor="middle" class="tick">2</text>
+<line x1="574.2" y1="74" x2="574.2" y2="352" class="grid"/>
+<line x1="574.2" y1="352" x2="574.2" y2="357" class="axis"/>
+<text x="574.2" y="371" text-anchor="middle" class="tick">2.5</text>
+<line x1="673.5" y1="74" x2="673.5" y2="352" class="grid"/>
+<line x1="673.5" y1="352" x2="673.5" y2="357" class="axis"/>
+<text x="673.5" y="371" text-anchor="middle" class="tick">3</text>
+<line x1="772.7" y1="74" x2="772.7" y2="352" class="grid"/>
+<line x1="772.7" y1="352" x2="772.7" y2="357" class="axis"/>
+<text x="772.7" y="371" text-anchor="middle" class="tick">3.5</text>
+<text x="454.0" y="390" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Exact Prompt Length (Million Tokens)</text>
+<text x="18" y="213.0" transform="rotate(-90 18 213.0)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">TTFT (seconds)</text>
+<circle cx="90.2" cy="331.8" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="90.2" cy="346.9" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="127.9" cy="334.4" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="127.9" cy="331.8" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="174.9" cy="329.8" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="174.9" cy="323.5" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="274.8" cy="292.0" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="274.8" cy="287.6" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="462.4" cy="228.2" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="462.4" cy="244.9" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="650.4" cy="153.9" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="650.4" cy="195.1" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="801.1" cy="135.8" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="801.1" cy="137.6" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<path d="M90.2,339.4 L127.9,333.1 L174.9,326.7 L274.8,289.8 L462.4,236.6 L650.4,174.5 L801.1,136.7" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+<circle cx="90.2" cy="339.4" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="127.9" cy="333.1" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="174.9" cy="326.7" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="274.8" cy="289.8" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="462.4" cy="236.6" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="650.4" cy="174.5" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="801.1" cy="136.7" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="90.2" cy="345.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="90.2" cy="346.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="90.2" cy="345.2" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="342.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="345.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="346.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="335.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="340.6" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="338.2" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="328.6" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="333.6" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="337.7" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="328.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="331.4" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="331.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="650.4" cy="313.3" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="650.4" cy="324.7" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="289.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="288.1" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="279.4" r="3.0" fill="#dc2626" opacity="0.35"/>
+<path d="M90.2,345.9 L127.9,345.5 L174.9,338.2 L274.8,333.6 L462.4,331.0 L650.4,319.0 L801.1,288.1" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<circle cx="90.2" cy="345.9" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="127.9" cy="345.5" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="174.9" cy="338.2" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="274.8" cy="333.6" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="462.4" cy="331.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="650.4" cy="319.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="801.1" cy="288.1" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="78" y1="420" x2="96" y2="420" stroke="#1d4ed8" stroke-width="2.8"/>
+<circle cx="87" cy="420" r="3.5" fill="#1d4ed8"/>
+<text x="102" y="424" class="legend">Cold Uncached TTFT (median)</text>
+<line x1="305" y1="420" x2="323" y2="420" stroke="#dc2626" stroke-width="2.8"/>
+<circle cx="314" cy="420" r="3.5" fill="#dc2626"/>
+<text x="329" y="424" class="legend">Warm Cached TTFT (median)</text>
+</svg>

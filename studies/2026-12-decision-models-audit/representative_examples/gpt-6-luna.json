@@ -1,0 +1,48 @@
+{
+  "arm_id": "gpt-6-luna",
+  "request_sample": {
+    "model": "openai/gpt-6-luna",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system_prompt": "You are a strict, calibrated document compliance router and judge. Answer strictly from the provided review packet below—never rely on outside memory. For every multiple-choice question, return ONLY a valid JSON object of the form:\n{\"choice\": \"A\", \"probabilities\": {\"A\": 0.70, \"B\": 0.15, \"C\": 0.10, \"D\": 0.05}}\nwhere `choice` is one of A, B, C, D and `probabilities` are your calibrated subjective probabilities summing to 1.0.",
+    "user_prompt": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?\n\nOptions:\n  A) Language Semantics Board\n  B) Runtime Architecture Review\n  C) Fast-Track Release\n  D) Deferred Compliance Queue\n\nReturn JSON only."
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna",
+    "raw_text": "{\"choice\":\"A\",\"probabilities\":{\"A\":0.99,\"B\":0.003,\"C\":0.003,\"D\":0.004}}",
+    "probabilities": {
+      "A": 0.99,
+      "B": 0.003,
+      "C": 0.003,
+      "D": 0.004
+    },
+    "usage": {
+      "prompt_tokens": 15763,
+      "completion_tokens": 74,
+      "total_tokens": 15837,
+      "cost": 0.0020073,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 15760,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0020073,
+        "upstream_inference_prompt_cost": 0.0019703,
+        "upstream_inference_completions_cost": 3.7e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 36,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "elapsed_s": 1.1829
+  }
+}

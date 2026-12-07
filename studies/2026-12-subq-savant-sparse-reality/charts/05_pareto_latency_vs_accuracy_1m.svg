@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" width="860" height="460">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#0f172a;} .sub{fill:#475569;font-size:12px;} .tick{fill:#475569;font-size:11px;} .pt{font-size:11px;font-weight:600;} .axis{stroke:#cbd5e1;stroke-width:1;} .grid{stroke:#e2e8f0;stroke-width:1;stroke-dasharray:3,3;}</style>
+<rect width="860" height="460" fill="#ffffff"/>
+<text x="78" y="28" font-size="16" font-weight="700">Savant 1.4 Reality Check: Latency vs. Strict Evidence-Verified Accuracy (1M Arena)</text>
+<text x="78" y="48" class="sub">Warm median end-to-end latency vs strict exact-evidence accuracy across all 30 tasks</text>
+<line x1="78" y1="376.0" x2="820" y2="376.0" class="grid"/>
+<text x="68" y="380.0" text-anchor="end" class="tick">0%</text>
+<line x1="78" y1="315.6" x2="820" y2="315.6" class="grid"/>
+<text x="68" y="319.6" text-anchor="end" class="tick">20%</text>
+<line x1="78" y1="255.2" x2="820" y2="255.2" class="grid"/>
+<text x="68" y="259.2" text-anchor="end" class="tick">40%</text>
+<line x1="78" y1="194.8" x2="820" y2="194.8" class="grid"/>
+<text x="68" y="198.8" text-anchor="end" class="tick">60%</text>
+<line x1="78" y1="134.4" x2="820" y2="134.4" class="grid"/>
+<text x="68" y="138.4" text-anchor="end" class="tick">80%</text>
+<line x1="78" y1="74.0" x2="820" y2="74.0" class="grid"/>
+<text x="68" y="78.0" text-anchor="end" class="tick">100%</text>
+<line x1="78.0" y1="74" x2="78.0" y2="376" class="grid"/>
+<text x="78.0" y="396" text-anchor="middle" class="tick">1s</text>
+<line x1="449.0" y1="74" x2="449.0" y2="376" class="grid"/>
+<text x="449.0" y="396" text-anchor="middle" class="tick">10s</text>
+<line x1="820.0" y1="74" x2="820.0" y2="376" class="grid"/>
+<text x="820.0" y="396" text-anchor="middle" class="tick">100s</text>
+<line x1="78" y1="74" x2="78" y2="376" class="axis"/>
+<line x1="78" y1="376" x2="820" y2="376" class="axis"/>
+<text x="449.0" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Median End-to-End Latency (seconds, log scale)</text>
+<text x="18" y="225.0" transform="rotate(-90 18 225.0)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Strict Verified Accuracy (%)</text>
+<path d="M190.6,376.0 L284.6,235.0 L294.5,144.4" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+<circle cx="190.6" cy="376.0" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="200.6" y="368.0" text-anchor="start" class="pt" fill="#1d4ed8">gpt-6-luna-bm25-rag (0.0%)</text>
+<circle cx="201.1" cy="376.0" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+<text x="211.1" y="391.0" text-anchor="start" class="pt" fill="#dc2626">gpt-6-luna-hybrid-rag (0.0%)</text>
+<circle cx="209.9" cy="376.0" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+<text x="219.9" y="368.0" text-anchor="start" class="pt" fill="#059669">claude-sonnet-5.5-hybrid-rag (0.0%)</text>
+<circle cx="284.6" cy="235.0" r="6.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+<text x="294.6" y="250.0" text-anchor="start" class="pt" fill="#d97706">gpt-6-luna-full-1m (46.7%)</text>
+<circle cx="294.5" cy="144.4" r="6.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/>
+<text x="304.5" y="136.4" text-anchor="start" class="pt" fill="#7c3aed">gpt-6.1-terra-full-1m (76.7%)</text>
+<circle cx="297.1" cy="245.2" r="6.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.8"/>
+<text x="307.1" y="260.2" text-anchor="start" class="pt" fill="#0891b2">gpt-6-luna-agentic-rag (43.3%)</text>
+<circle cx="330.0" cy="225.0" r="6.5" fill="#475569" stroke="#ffffff" stroke-width="1.8"/>
+<text x="340.0" y="217.0" text-anchor="start" class="pt" fill="#475569">claude-sonnet-5.5-agentic-rag (50.0%)</text>
+<circle cx="365.7" cy="164.6" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="375.7" y="179.6" text-anchor="start" class="pt" fill="#1d4ed8">savant-1.4-full (70.0%)</text>
+<circle cx="455.5" cy="376.0" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+<text x="465.5" y="368.0" text-anchor="start" class="pt" fill="#dc2626">qwen3.6-35b-local-hybrid-rag (0.0%)</text>
+<circle cx="535.7" cy="275.4" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+<text x="545.7" y="290.4" text-anchor="start" class="pt" fill="#059669">qwen3.6-35b-local-agentic-rag (33.3%)</text>
+</svg>

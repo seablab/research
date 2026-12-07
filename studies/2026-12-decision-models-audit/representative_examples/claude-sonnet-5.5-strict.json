@@ -1,0 +1,98 @@
+{
+  "arm_id": "claude-sonnet-5.5-strict",
+  "request_sample": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 2048,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "choice_probabilities",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "choice": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "probabilities": {
+                "type": "object",
+                "properties": {
+                  "A": {
+                    "type": "number"
+                  },
+                  "B": {
+                    "type": "number"
+                  },
+                  "C": {
+                    "type": "number"
+                  },
+                  "D": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "choice",
+              "probabilities"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "system_prompt": "You are a strict, calibrated document compliance router and judge. Answer strictly from the provided review packet below—never rely on outside memory. For every multiple-choice question, return ONLY a valid JSON object of the form:\n{\"choice\": \"A\", \"probabilities\": {\"A\": 0.70, \"B\": 0.15, \"C\": 0.10, \"D\": 0.05}}\nwhere `choice` is one of A, B, C, D and `probabilities` are your calibrated subjective probabilities summing to 1.0.",
+    "user_prompt": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?\n\nOptions:\n  A) Language Semantics Board\n  B) Runtime Architecture Review\n  C) Fast-Track Release\n  D) Deferred Compliance Queue\n\nReturn JSON only."
+  },
+  "response_sample": {
+    "returned_model": "anthropic/claude-sonnet-5.5",
+    "raw_text": "{\"choice\":\"A\",\"probabilities\":{\"A\":0.96,\"B\":0.01,\"C\":0.02,\"D\":0.01}}",
+    "probabilities": {
+      "A": 0.96,
+      "B": 0.01,
+      "C": 0.02,
+      "D": 0.01
+    },
+    "usage": {
+      "prompt_tokens": 24870,
+      "completion_tokens": 45,
+      "total_tokens": 24915,
+      "cost": 0.0625645,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 24749,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0625645,
+        "upstream_inference_prompt_cost": 0.0621145,
+        "upstream_inference_completions_cost": 0.00045
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "elapsed_s": 0.9754
+  }
+}

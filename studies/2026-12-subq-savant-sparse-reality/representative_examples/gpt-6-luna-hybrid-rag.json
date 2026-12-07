@@ -1,0 +1,58 @@
+{
+  "arm_id": "gpt-6-luna-hybrid-rag",
+  "request_template": {
+    "model": "openai/gpt-6-luna",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+    "format_instruction": "Inspect ONLY `ENGINEERING REVISION REV-...` blocks with `Status: merged` matching the requested metric (ignore `Status: reverted` dry-runs and ignore revisions modifying unrelated metrics).\nReturn ONLY a valid JSON object of the form:\n{\"net_delta\": <integer>, \"event_count\": <integer>, \"evidence_ids\": [\"REV-...\", \"...\"]}\nwhere `net_delta` is the exact signed integer sum, `event_count` is the exact integer count of matching merged revisions, and `evidence_ids` lists every matching `REV-...` ID you found.",
+    "mode": "hybrid_rag",
+    "context_chars": 48958
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna",
+    "raw_text": "{\"net_delta\":21,\"event_count\":5,\"evidence_ids\":[\"REV-b6ccb151\",\"REV-30894ddc\",\"REV-b876369e\",\"REV-26f4b603\",\"REV-714500a6\"]}",
+    "parsed": {
+      "net_delta": 21,
+      "event_count": 5,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-30894ddc",
+        "REV-b876369e",
+        "REV-26f4b603",
+        "REV-714500a6"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 12429,
+      "completion_tokens": 351,
+      "total_tokens": 12780,
+      "cost": 0.00172905,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 12426,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00172905,
+        "upstream_inference_prompt_cost": 0.00155355,
+        "upstream_inference_completions_cost": 0.0001755
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 295,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "ttft_s": 2.4672,
+    "elapsed_s": 2.5805
+  }
+}

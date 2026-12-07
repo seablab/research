@@ -1,0 +1,46 @@
+{
+  "arm_id": "qwen3.6-35b-local-hybrid-rag",
+  "request_template": {
+    "model": "qwen3.6-35b-a3b-fp8",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 8192,
+      "temperature": 0.0
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+    "format_instruction": "Inspect ONLY `ENGINEERING REVISION REV-...` blocks with `Status: merged` matching the requested metric (ignore `Status: reverted` dry-runs and ignore revisions modifying unrelated metrics).\nReturn ONLY a valid JSON object of the form:\n{\"net_delta\": <integer>, \"event_count\": <integer>, \"evidence_ids\": [\"REV-...\", \"...\"]}\nwhere `net_delta` is the exact signed integer sum, `event_count` is the exact integer count of matching merged revisions, and `evidence_ids` lists every matching `REV-...` ID you found.",
+    "mode": "hybrid_rag",
+    "context_chars": 48958
+  },
+  "response_sample": {
+    "returned_model": "qwen3.6-35b-a3b-fp8",
+    "raw_text": "{\"net_delta\": 4, \"event_count\": 3, \"evidence_ids\": [\"REV-30894ddc\", \"REV-26f4b603\", \"REV-714500a6\"]}",
+    "parsed": {
+      "net_delta": 4,
+      "event_count": 3,
+      "evidence_ids": [
+        "REV-30894ddc",
+        "REV-26f4b603",
+        "REV-714500a6"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 13728,
+      "total_tokens": 18313,
+      "completion_tokens": 4585,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 13056
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4528
+      }
+    },
+    "ttft_s": 0.3326,
+    "elapsed_s": 18.7647
+  }
+}

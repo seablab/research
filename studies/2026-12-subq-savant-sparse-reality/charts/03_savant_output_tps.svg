@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 450" width="860" height="450">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#0f172a;} .sub{fill:#475569;font-size:12px;} .tick{fill:#475569;font-size:11px;} .axis{stroke:#cbd5e1;stroke-width:1;} .grid{stroke:#e2e8f0;stroke-width:1;stroke-dasharray:3,3;} .legend{font-size:11.5px;}</style>
+<rect width="860" height="450" fill="#ffffff"/>
+<text x="78" y="28" font-size="16" font-weight="700">Savant 1.4 Reality Check: Client-Observed Visible Streaming Rate</text>
+<text x="78" y="48" class="sub">Visible completion tokens (excluding hidden reasoning) divided by visible streaming interval</text>
+<line x1="78" y1="352.0" x2="830" y2="352.0" class="grid"/>
+<text x="68" y="356.0" text-anchor="end" class="tick">0 t/s</text>
+<line x1="78" y1="312.3" x2="830" y2="312.3" class="grid"/>
+<text x="68" y="316.3" text-anchor="end" class="tick">50 t/s</text>
+<line x1="78" y1="272.6" x2="830" y2="272.6" class="grid"/>
+<text x="68" y="276.6" text-anchor="end" class="tick">100 t/s</text>
+<line x1="78" y1="232.9" x2="830" y2="232.9" class="grid"/>
+<text x="68" y="236.9" text-anchor="end" class="tick">150 t/s</text>
+<line x1="78" y1="193.1" x2="830" y2="193.1" class="grid"/>
+<text x="68" y="197.1" text-anchor="end" class="tick">200 t/s</text>
+<line x1="78" y1="153.4" x2="830" y2="153.4" class="grid"/>
+<text x="68" y="157.4" text-anchor="end" class="tick">250 t/s</text>
+<line x1="78" y1="113.7" x2="830" y2="113.7" class="grid"/>
+<text x="68" y="117.7" text-anchor="end" class="tick">300 t/s</text>
+<line x1="78" y1="74.0" x2="830" y2="74.0" class="grid"/>
+<text x="68" y="78.0" text-anchor="end" class="tick">350 t/s</text>
+<line x1="78" y1="74" x2="78" y2="352" class="axis"/>
+<line x1="78" y1="352" x2="830" y2="352" class="axis"/>
+<line x1="78.0" y1="74" x2="78.0" y2="352" class="grid"/>
+<line x1="78.0" y1="352" x2="78.0" y2="357" class="axis"/>
+<text x="78.0" y="371" text-anchor="middle" class="tick">0</text>
+<line x1="177.2" y1="74" x2="177.2" y2="352" class="grid"/>
+<line x1="177.2" y1="352" x2="177.2" y2="357" class="axis"/>
+<text x="177.2" y="371" text-anchor="middle" class="tick">0.5</text>
+<line x1="276.5" y1="74" x2="276.5" y2="352" class="grid"/>
+<line x1="276.5" y1="352" x2="276.5" y2="357" class="axis"/>
+<text x="276.5" y="371" text-anchor="middle" class="tick">1</text>
+<line x1="375.7" y1="74" x2="375.7" y2="352" class="grid"/>
+<line x1="375.7" y1="352" x2="375.7" y2="357" class="axis"/>
+<text x="375.7" y="371" text-anchor="middle" class="tick">1.5</text>
+<line x1="475.0" y1="74" x2="475.0" y2="352" class="grid"/>
+<line x1="475.0" y1="352" x2="475.0" y2="357" class="axis"/>
+<text x="475.0" y="371" text-anchor="middle" class="tick">2</text>
+<line x1="574.2" y1="74" x2="574.2" y2="352" class="grid"/>
+<line x1="574.2" y1="352" x2="574.2" y2="357" class="axis"/>
+<text x="574.2" y="371" text-anchor="middle" class="tick">2.5</text>
+<line x1="673.5" y1="74" x2="673.5" y2="352" class="grid"/>
+<line x1="673.5" y1="352" x2="673.5" y2="357" class="axis"/>
+<text x="673.5" y="371" text-anchor="middle" class="tick">3</text>
+<line x1="772.7" y1="74" x2="772.7" y2="352" class="grid"/>
+<line x1="772.7" y1="352" x2="772.7" y2="357" class="axis"/>
+<text x="772.7" y="371" text-anchor="middle" class="tick">3.5</text>
+<text x="454.0" y="390" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Exact Prompt Length (Million Tokens)</text>
+<text x="18" y="213.0" transform="rotate(-90 18 213.0)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Visible Stream Rate (tok/s)</text>
+<circle cx="90.2" cy="155.1" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="90.2" cy="267.7" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="127.9" cy="204.4" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="127.9" cy="202.2" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="174.9" cy="193.3" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="174.9" cy="135.4" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="274.8" cy="222.7" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="274.8" cy="156.0" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="462.4" cy="185.4" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="462.4" cy="158.5" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="650.4" cy="171.3" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="650.4" cy="203.7" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="801.1" cy="210.3" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<circle cx="801.1" cy="232.6" r="3.0" fill="#1d4ed8" opacity="0.35"/>
+<path d="M90.2,211.4 L127.9,203.3 L174.9,164.4 L274.8,189.3 L462.4,171.9 L650.4,187.5 L801.1,221.4" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+<circle cx="90.2" cy="211.4" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="127.9" cy="203.3" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="174.9" cy="164.4" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="274.8" cy="189.3" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="462.4" cy="171.9" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="650.4" cy="187.5" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="801.1" cy="221.4" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="90.2" cy="249.3" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="90.2" cy="156.6" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="90.2" cy="184.8" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="126.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="135.4" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="127.9" cy="156.9" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="214.3" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="186.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="174.9" cy="167.2" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="104.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="232.2" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="274.8" cy="214.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="154.7" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="228.6" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="462.4" cy="196.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="650.4" cy="209.5" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="650.4" cy="249.8" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="184.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="190.0" r="3.0" fill="#dc2626" opacity="0.35"/>
+<circle cx="801.1" cy="173.7" r="3.0" fill="#dc2626" opacity="0.35"/>
+<path d="M90.2,184.8 L127.9,135.4 L174.9,186.5 L274.8,214.0 L462.4,196.0 L650.4,229.7 L801.1,184.0" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<circle cx="90.2" cy="184.8" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="127.9" cy="135.4" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="174.9" cy="186.5" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="274.8" cy="214.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="462.4" cy="196.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="650.4" cy="229.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="801.1" cy="184.0" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="78" y1="420" x2="96" y2="420" stroke="#1d4ed8" stroke-width="2.8"/>
+<circle cx="87" cy="420" r="3.5" fill="#1d4ed8"/>
+<text x="102" y="424" class="legend">Cold Visible Stream (tok/s)</text>
+<line x1="305" y1="420" x2="323" y2="420" stroke="#dc2626" stroke-width="2.8"/>
+<circle cx="314" cy="420" r="3.5" fill="#dc2626"/>
+<text x="329" y="424" class="legend">Warm Visible Stream (tok/s)</text>
+</svg>

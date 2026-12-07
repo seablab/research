@@ -1,0 +1,201 @@
+{
+  "study": "study2-savant-sparse-reality-v2",
+  "version": "2.0",
+  "seed": 20261206,
+  "target_composition_shares": {
+    "git_history": 0.07,
+    "docs": 0.28,
+    "django": 0.28,
+    "tests": 0.37
+  },
+  "corpus": {
+    "name": "django/django",
+    "url": "https://github.com/django/django.git",
+    "commit": "5b0c26e7f6165433e212b27939e6e7940e0eb471",
+    "license": "BSD-3-Clause",
+    "base_blocks_by_kind": {
+      "git_history": 56,
+      "docs": 678,
+      "django": 737,
+      "tests": 1367
+    },
+    "total_base_chars": 24776689
+  },
+  "scaling_corpora": [
+    {
+      "tier": "64K",
+      "file": "scale_64k.txt",
+      "actual_chars": 261890,
+      "est_tokens": 64664,
+      "composition_shares": {
+        "git_history": 0.0,
+        "docs": 0.4646,
+        "django": 0.2036,
+        "tests": 0.3318
+      },
+      "sha256": "0129d262174686ab"
+    },
+    {
+      "tier": "256K",
+      "file": "scale_256k.txt",
+      "actual_chars": 1043890,
+      "est_tokens": 257751,
+      "composition_shares": {
+        "git_history": 0.0811,
+        "docs": 0.2734,
+        "django": 0.2821,
+        "tests": 0.3634
+      },
+      "sha256": "a936e31ec4c4e7d2"
+    },
+    {
+      "tier": "512K",
+      "file": "scale_512k.txt",
+      "actual_chars": 2049083,
+      "est_tokens": 505946,
+      "composition_shares": {
+        "git_history": 0.0689,
+        "docs": 0.2791,
+        "django": 0.2796,
+        "tests": 0.3725
+      },
+      "sha256": "ac3de05d2b655bac"
+    },
+    {
+      "tier": "1M",
+      "file": "scale_1m.txt",
+      "actual_chars": 4027453,
+      "est_tokens": 994433,
+      "composition_shares": {
+        "git_history": 0.1493,
+        "docs": 0.2491,
+        "django": 0.2535,
+        "tests": 0.3482
+      },
+      "sha256": "cb88485a2e94d698"
+    },
+    {
+      "tier": "2M",
+      "file": "scale_2m.txt",
+      "actual_chars": 8052154,
+      "est_tokens": 1988186,
+      "composition_shares": {
+        "git_history": 0.0683,
+        "docs": 0.2849,
+        "django": 0.2787,
+        "tests": 0.3681
+      },
+      "sha256": "f7db9cf6ec6aa7ec"
+    },
+    {
+      "tier": "3M",
+      "file": "scale_3m.txt",
+      "actual_chars": 12010281,
+      "est_tokens": 2965501,
+      "composition_shares": {
+        "git_history": 0.0678,
+        "docs": 0.2826,
+        "django": 0.2789,
+        "tests": 0.3706
+      },
+      "sha256": "d2a4fd6ffaf18cb0"
+    },
+    {
+      "tier": "3.85M",
+      "file": "scale_3_85m.txt",
+      "actual_chars": 15216235,
+      "est_tokens": 3757095,
+      "composition_shares": {
+        "git_history": 0.0673,
+        "docs": 0.2788,
+        "django": 0.2836,
+        "tests": 0.3703
+      },
+      "sha256": "fd9bc472d42a7f15"
+    }
+  ],
+  "arenas": [
+    {
+      "arena_id": "arena_1m",
+      "file": "arena_1m.txt",
+      "actual_chars": 3337566,
+      "est_tokens": 824090,
+      "composition_shares": {
+        "git_history": 0.0711,
+        "docs": 0.2776,
+        "django": 0.2811,
+        "tests": 0.3702
+      },
+      "sha256": "d23a91cb1de2282f",
+      "n_tasks": 30,
+      "bge_chunk_stats": {
+        "model_name": "BAAI/bge-small-en-v1.5",
+        "text_sha256": "d23a91cb1de2282f",
+        "text_chars": 3337566,
+        "max_wordpieces_target": 384,
+        "overlap_wordpieces": 64,
+        "hard_limit": 510,
+        "n_chunks": 2994,
+        "max_wordpieces_observed": 384,
+        "mean_wordpieces": 374.9,
+        "p95_wordpieces": 384,
+        "n_over_hard_limit": 0,
+        "coverage_frac": 1.0,
+        "chunk_elapsed_s": 1.431
+      },
+      "build_controls": {
+        "n_binary": 20,
+        "templates_counterbalanced": true,
+        "shared_4char_id_leaks": 0,
+        "one_pass_substr_patch_hits": 0,
+        "one_hop_bm25_spec_hits": 20,
+        "one_hop_bm25_patch_hits": 0,
+        "two_hop_oracle_both_hits": 20,
+        "n_diffuse": 10,
+        "diffuse_bm25_top_k_full_set_hits": 2,
+        "diffuse_bm25_top_k_mean_recall": 0.6792
+      }
+    },
+    {
+      "arena_id": "arena_3m",
+      "file": "arena_3m.txt",
+      "actual_chars": 11952979,
+      "est_tokens": 2951353,
+      "composition_shares": {
+        "git_history": 0.0702,
+        "docs": 0.2809,
+        "django": 0.279,
+        "tests": 0.3699
+      },
+      "sha256": "1f36cc1e8f61d15b",
+      "n_tasks": 18,
+      "bge_chunk_stats": {
+        "model_name": "BAAI/bge-small-en-v1.5",
+        "text_sha256": "1f36cc1e8f61d15b",
+        "text_chars": 11952979,
+        "max_wordpieces_target": 384,
+        "overlap_wordpieces": 64,
+        "hard_limit": 510,
+        "n_chunks": 10909,
+        "max_wordpieces_observed": 384,
+        "mean_wordpieces": 374.7,
+        "p95_wordpieces": 384,
+        "n_over_hard_limit": 0,
+        "coverage_frac": 1.0,
+        "chunk_elapsed_s": 5.104
+      },
+      "build_controls": {
+        "n_binary": 12,
+        "templates_counterbalanced": true,
+        "shared_4char_id_leaks": 0,
+        "one_pass_substr_patch_hits": 0,
+        "one_hop_bm25_spec_hits": 12,
+        "one_hop_bm25_patch_hits": 0,
+        "two_hop_oracle_both_hits": 12,
+        "n_diffuse": 6,
+        "diffuse_bm25_top_k_full_set_hits": 1,
+        "diffuse_bm25_top_k_mean_recall": 0.7778
+      }
+    }
+  ]
+}

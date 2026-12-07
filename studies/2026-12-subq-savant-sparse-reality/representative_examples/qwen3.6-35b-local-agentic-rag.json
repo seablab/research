@@ -1,0 +1,45 @@
+{
+  "arm_id": "qwen3.6-35b-local-agentic-rag",
+  "request_template": {
+    "model": "qwen3.6-35b-a3b-fp8",
+    "hop1_extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 4096,
+      "temperature": 0.0
+    },
+    "hop2_extra": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 8192,
+      "temperature": 0.0
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "hop1_planner": "You are performing Step 1 (evidence discovery) of a 2-step repository audit.\nInspect the initial retrieved passages and the audit task above.\nIf the retrieved passages already contain ALL evidence needed to answer completely and verify every claim (including both the `DOC-...` design record AND its matching `CHG-...` change record via the internal `_fn_...` symbol, or ALL merged `ENGINEERING REVISION` notes for the metric), return:\n{\"sufficient\": true, \"followup_queries\": []}\nOtherwise, return 1 to 3 concise, targeted follow-up search queries to retrieve the missing evidence (for example: the exact internal handler symbol `_fn_...` named in the `DOC-...` record, or specific technical synonym terms for missing engineering revisions):\n{\"sufficient\": false, \"followup_queries\": [\"<query 1>\", \"<query 2>\"]}\nReturn ONLY valid JSON.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads)."
+  },
+  "response_sample": {
+    "returned_model": "qwen3.6-35b-a3b-fp8",
+    "hop1_raw": "{\"sufficient\": true, \"followup_queries\": []}",
+    "followup_queries": [],
+    "hop2_raw": "{\"net_delta\": 6, \"event_count\": 3, \"evidence_ids\": [\"REV-b6ccb151\", \"REV-b876369e\", \"REV-26f4b603\"]}",
+    "parsed": {
+      "net_delta": 6,
+      "event_count": 3,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-b876369e",
+        "REV-26f4b603"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 13780,
+      "completion_tokens": 5957,
+      "total_tokens": 19737
+    },
+    "elapsed_s": 23.721
+  }
+}

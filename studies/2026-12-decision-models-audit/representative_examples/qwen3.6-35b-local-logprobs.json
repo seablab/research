@@ -1,0 +1,82 @@
+{
+  "arm_id": "qwen3.6-35b-local-logprobs",
+  "request_sample": {
+    "model": "qwen3.6-35b-a3b-fp8",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 4,
+      "temperature": 0.0,
+      "logprobs": true,
+      "top_logprobs": 10
+    },
+    "system_prompt": "You are a strict document compliance router and judge. Answer strictly from the provided review packet below. Reply with ONLY a single capital letter: A, B, C, or D. Output nothing else.",
+    "user_prompt": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?\n\nOptions:\n  A) Language Semantics Board\n  B) Runtime Architecture Review\n  C) Fast-Track Release\n  D) Deferred Compliance Queue\n\nAnswer (single letter A, B, C, or D):"
+  },
+  "response_sample": {
+    "returned_model": "qwen3.6-35b-a3b-fp8",
+    "raw_text": "A",
+    "raw_top_logprobs": [
+      {
+        "token": "A",
+        "logprob": -0.302317
+      },
+      {
+        "token": "C",
+        "logprob": -1.927317
+      },
+      {
+        "token": "B",
+        "logprob": -2.552317
+      },
+      {
+        "token": "D",
+        "logprob": -3.302317
+      },
+      {
+        "token": "Based",
+        "logprob": -8.302317
+      },
+      {
+        "token": "The",
+        "logprob": -9.052317
+      },
+      {
+        "token": "<think>",
+        "logprob": -10.052317
+      },
+      {
+        "token": "To",
+        "logprob": -10.739817
+      },
+      {
+        "token": "L",
+        "logprob": -10.927317
+      },
+      {
+        "token": "R",
+        "logprob": -11.364817
+      }
+    ],
+    "probabilities": {
+      "A": 0.7395913841516355,
+      "B": 0.07795235605905702,
+      "C": 0.1456341740796505,
+      "D": 0.03682208570965692
+    },
+    "usage": {
+      "prompt_tokens": 16969,
+      "total_tokens": 16971,
+      "completion_tokens": 2,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 16320,
+        "multimodal_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+}

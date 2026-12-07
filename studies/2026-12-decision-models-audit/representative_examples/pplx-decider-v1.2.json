@@ -1,0 +1,41 @@
+{
+  "arm_id": "pplx-decider-v1.2",
+  "request_sample": {
+    "model": "perplexity/pplx-decider-v1.2",
+    "endpoint": "/v1/systemone",
+    "instructions": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?",
+    "criteria": {
+      "A": "Language Semantics Board",
+      "B": "Runtime Architecture Review",
+      "C": "Fast-Track Release",
+      "D": "Deferred Compliance Queue"
+    },
+    "state_chars": 63276
+  },
+  "response_sample": {
+    "returned_model": "perplexity/pplx-decider-v1.2-20261016",
+    "answer": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.9996797948258682,
+        "B": 0.00012913205184344253,
+        "C": 0.0001139745584241349,
+        "D": 7.709856386423262e-05
+      },
+      "confidence": 0.9995730597678243
+    },
+    "usage": {
+      "input_tokens": 16962,
+      "output_tokens": 1,
+      "cost": 0.00033924,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0.00033924,
+        "upstream_inference_prompt_cost": 0.00033924,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "elapsed_s": 0.7677
+  }
+}

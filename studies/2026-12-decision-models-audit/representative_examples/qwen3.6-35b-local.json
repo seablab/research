@@ -1,0 +1,39 @@
+{
+  "arm_id": "qwen3.6-35b-local",
+  "request_sample": {
+    "model": "qwen3.6-35b-a3b-fp8",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "temperature": 0.0
+    },
+    "system_prompt": "You are a strict, calibrated document compliance router and judge. Answer strictly from the provided review packet below—never rely on outside memory. For every multiple-choice question, return ONLY a valid JSON object of the form:\n{\"choice\": \"A\", \"probabilities\": {\"A\": 0.70, \"B\": 0.15, \"C\": 0.10, \"D\": 0.05}}\nwhere `choice` is one of A, B, C, D and `probabilities` are your calibrated subjective probabilities summing to 1.0.",
+    "user_prompt": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?\n\nOptions:\n  A) Language Semantics Board\n  B) Runtime Architecture Review\n  C) Fast-Track Release\n  D) Deferred Compliance Queue\n\nReturn JSON only."
+  },
+  "response_sample": {
+    "returned_model": "qwen3.6-35b-a3b-fp8",
+    "raw_text": "{\n\"choice\": \"A\",\n\"probabilities\": {\n\"A\": 0.95,\n\"B\": 0.03,\n\"C\": 0.01,\n\"D\": 0.01\n}\n}",
+    "probabilities": {
+      "A": 0.95,
+      "B": 0.03,
+      "C": 0.01,
+      "D": 0.01
+    },
+    "usage": {
+      "prompt_tokens": 17043,
+      "total_tokens": 17097,
+      "completion_tokens": 54,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 16320,
+        "multimodal_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "elapsed_s": 0.6408
+  }
+}

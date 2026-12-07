@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints — Andrew Seabrook</title>
+<meta name="description" content="Self-funded, reproducible benchmark of six dedicated late-2026 decision endpoints vs. generative LLM baselines across 16K–352K tokens (8,540 archived calls).">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints">
+<meta property="og:description" content="Self-funded, reproducible benchmark of six dedicated late-2026 decision endpoints vs. generative LLM baselines across 16K–352K tokens (8,540 archived calls).">
+<meta property="og:url" content="https://lab.seabrook.co/research/decision-models-audit/">
+<meta property="og:image" content="https://lab.seabrook.co/research/decision-models-audit/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints">
+<meta name="twitter:description" content="Self-funded, reproducible benchmark of six dedicated late-2026 decision endpoints vs. generative LLM baselines across 16K–352K tokens (8,540 archived calls).">
+<meta name="twitter:image" content="https://lab.seabrook.co/research/decision-models-audit/cover.png">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --ink: #14171f;
+    --ink-soft: #374151;
+    --muted: #64748b;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --tip-bg: #f0fdf4;
+    --tip-border: #15803d;
+    --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.72;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .top-nav {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .top-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13.5px;
+  }
+  .brand-link {
+    font-weight: 750;
+    color: #0f172a;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand-link:hover { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 18px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .article-shell { max-width: 960px; margin: 0 auto; padding: 44px 24px 80px; }
+  .hero {
+    max-width: 740px;
+    margin: 0 auto 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-kicker {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    font-weight: 850;
+    margin: 0 0 12px;
+    color: #0b1220;
+  }
+  .hero-byline {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .hero-byline a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .hero-byline a:hover { text-decoration: underline; }
+
+  .prose > p,
+  .prose > h2,
+  .prose > h3,
+  .prose > ul,
+  .prose > ol,
+  .prose > aside,
+  .prose > blockquote,
+  .prose > hr,
+  .prose > .repo-card {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .prose > p { margin-top: 0; margin-bottom: 1.15em; }
+  .prose h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 2.0em;
+    margin-bottom: 0.7em;
+    break-after: avoid;
+  }
+  .prose a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(29, 78, 216, 0.35);
+    text-underline-offset: 2px;
+  }
+  .prose a:hover { text-decoration-color: var(--accent); }
+  .prose strong { color: #0b1220; font-weight: 700; }
+  .prose code {
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82em;
+    background: var(--code-bg);
+    color: #1e293b;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+  .author-note {
+    margin: 1.4em auto;
+    padding: 14px 20px;
+    border-left: 3px solid #94a3b8;
+    background: #f5f5f4;
+    border-radius: 0 8px 8px 0;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.62;
+  }
+  .author-note p { margin: 0; }
+  .prose-list { padding-left: 1.35em; margin-top: 0; margin-bottom: 1.25em; }
+  .prose-list > li { margin-bottom: 0.72em; }
+  .sub-list { padding-left: 1.25em; margin-top: 0.42em; margin-bottom: 0.25em; list-style-type: circle; }
+  .sub-list > li { margin-bottom: 0.38em; font-size: 0.96em; }
+  .sub-list-2 { padding-left: 1.25em; margin-top: 0.35em; margin-bottom: 0.2em; list-style-type: square; }
+  .sub-list-2 > li { margin-bottom: 0.30em; font-size: 0.95em; }
+  .section-rule { border: 0; border-top: 1px solid var(--border); margin: 2.1em auto; }
+
+  .chart-figure {
+    max-width: 920px;
+    margin: 1.7em auto 1.9em;
+    break-inside: avoid;
+  }
+  .chart-frame {
+    background: #ffffff;
+    border: 1px solid #d9e1ec;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+  .chart-frame img { display: block; width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; }
+  .chart-figure figcaption {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 10px;
+    padding: 0 6px;
+  }
+  .zoom-hint { color: #94a3b8; font-size: 12px; }
+
+  .callout {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 1.4em auto;
+    break-inside: avoid;
+  }
+  .callout-note {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--accent);
+  }
+  .callout-tip {
+    background: var(--tip-bg);
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid var(--tip-border);
+  }
+  .callout-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .callout-note .callout-badge { color: var(--accent); }
+  .callout-tip .callout-badge { color: var(--tip-border); }
+  .callout p { margin: 0 0 0.55em; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout ul { margin: 0.4em 0 0; padding-left: 1.25em; }
+  .callout li { margin-bottom: 0.25em; }
+
+  .repo-card {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 2em auto 1.2em;
+    break-inside: avoid;
+  }
+  .repo-card-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 8px;
+  }
+  .repo-card p { font-size: 14.5px; line-height: 1.6; margin: 0 0 14px; color: #e2e8f0; }
+  .repo-card strong { color: #ffffff; }
+  .repo-card code {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.18);
+    color: #f8fafc;
+  }
+  .repo-card-link a {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .repo-card-link a:hover { background: #1d4ed8; }
+  .site-footer {
+    max-width: 740px;
+    margin: 36px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 680px) {
+    body { font-size: 16.5px; }
+    h1 { font-size: 29px; }
+    .article-shell { padding: 26px 16px 56px; }
+    .top-nav-inner { padding: 10px 16px; }
+  }
+  @media print {
+    .top-nav, .zoom-hint { display: none !important; }
+    html, body { background: #ffffff !important; font-size: 10.4pt; line-height: 1.52; }
+    .article-shell { max-width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand-link" href="../">&larr; Research &middot; lab.seabrook.co</a>
+      <div class="nav-links">
+        <a href="https://lab.seabrook.co/">Lab Home</a>
+        <a href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">GitHub Data &amp; Code &#8599;</a>
+        <a href="https://andrewseabrook.substack.com" target="_blank" rel="noopener">Substack &#8599;</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="article-shell">
+    <header class="hero">
+      <div class="hero-kicker">Field Report &middot; December 2026</div>
+      <h1>Dedicated Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints</h1>
+      <div class="hero-byline">Andrew Seabrook &middot; Full technical report &middot; <a href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">8,540 archived calls &amp; offline scorer on GitHub</a></div>
+    </header>
+
+    <article class="prose">
+<p>I spend a lot of time working on AI use cases with different models, different workflows, and different needs. Obviously, one of the primary roles for AI is to generate text, but a surprisingly prevalent use for it is <strong>deciding</strong> — routing trouble tickets, triaging long packets, checking a bunch of compliance or safety rules, or flagging whether there&#x27;s even enough evidence to act on a decision.</p>
+<p>In most of these setups, the model being used is a generative model — a standard large language model that generates text token by token — asked to play every role at once, whether that&#x27;s acting as referee, typing out a letter, or rendering a JSON verdict to another system.</p>
+<p>A classic problem with taking this approach is that at really long context and under varied circumstances, models used as writers can change their answer. Sometimes that answer shifts just because you shuffled the order of A, B, C, and D — which in a writing context might not alter the content very much, but in a decision-making context can have dramatic effects. Response shifts are only part of the problem; generative models can also unwittingly bluff about how confident they are, so you don&#x27;t know when to take the time to double-check them, and at the most basic level you wind up paying in latency and expensive output tokens for every single rule decision you ask the model to make. Sure, you can prompt it to keep responses short or lock it down with strict JSON schemas, but those come with real trade-offs — and as our tests showed, switching a frontier model from prompted JSON to a bare structured schema changed both compliance and accuracy on hard aggregation tasks.</p>
+<h2>A New Category Showed Up This Fall: Dedicated Decision Models</h2>
+<p>Over the last couple of months, (in late 2026) a distinct category of API models has come onto the market specifically built for that referee job. You&#x27;ll see them called <strong>decision models</strong> (or &quot;System 1&quot; models) — endpoints exposing a structured discriminative response contract that returns normalized probability distributions over developer-defined choices, binary predicates, or scoring rubrics rather than free-form prose, although technically speaking vendors like TypeSafe document theirs as <strong>&quot;foundation-scale zero-shot discriminative models&quot;</strong> (for other vendors, the shared API response contract alone establishes what each endpoint returns, not a common training method or architecture). Unlike generative LLMs, they don&#x27;t write prose at all; you hand them context plus structured questions (multiple choice, yes/no, or scoring rubrics), and they return direct probability distributions with <strong>$0 in output token costs</strong>. That $0 output detail deserves special emphasis: on single long-document prompts, input tokens still dominate a generative model&#x27;s dollar bill (<span class="num">8.4%</span> of prompted Claude&#x27;s choice bill and <span class="num">2.3%</span> of GPT-6 Luna Chat&#x27;s came from output tokens in our archive), <strong>but</strong> output tokens drive decode time and compound fast once you evaluate 50 rules over one shared packet.</p>
+<blockquote class="author-note"><p><em>Author’s note: I used AI throughout this work and I do every day. It helped outline this article, check vendor documentation, write the code that built the test harness and ran the analysis, and render the charts and cover graphic, and assist in an extensive review process. I’m saying so up front because I’d rather you know than wonder. Any questions, judgments, and mistakes are mine. If you’re curious what that collaboration looks like in practice, do ask, I&#x27;d be glad to show it.</em></p></blockquote>
+<p>For context on how I fell into this: this whole study started when I saw an announcement from <strong>Subquadratic</strong> releasing two new models — <strong>Snap</strong> (a long-context decision model) and <strong>Savant</strong> (a long-context generative model, which I&#x27;m also testing against 1M dense frontier models and 1-hop / 2-hop agentic RAG in a separate Part 2 follow-up). As I started testing Snap, it became pretty clear that writing about one decision model in isolation would give half a picture, so I pulled every dedicated decision endpoint accessible to our <code>/v1/systemone</code> harness into the exact same long-context test harness, right next to <strong>six generative configurations covering three model identities</strong> (<strong>Claude Sonnet 5.5</strong> at Anthropic&#x27;s <span class="num">$2.00/M</span> input / <span class="num">$10.00/M</span> output tariff in both prompted JSON and provider-enforced <code>response_format: json_schema</code>, <strong>GPT-6 Luna</strong> via Chat Completions, and a <strong>local 35-billion-parameter Qwen 3.6</strong> tested in prompted JSON, strict <code>json_schema</code>, and raw first-token <code>logprobs</code>).</p>
+<p>Specifically, I evaluated <strong>six dedicated endpoints</strong> through that common decision API (<code>/v1/systemone</code>) — the six endpoints accessible to our harness at collection time, spanning five vendors (all context ceilings below are vendor-advertised limits; skipped higher tiers were not probed): <strong>TypeSafe AI&#x27;s Jev</strong> (<code>typesafe/jev-1.14</code>, <span class="num">262K</span> adv. max, tested through <span class="num">224K</span>), <strong>OpenAI</strong> (<code>openai/gpt-6-luna-decisions</code>, <span class="num">1.05M</span> adv. max, tested through <span class="num">352K</span>), <strong>Perplexity</strong> (<code>perplexity/pplx-decider-v1.2</code> and <code>v1.3:free</code>, <span class="num">262K</span> adv. max, tested through <span class="num">224K</span>), <strong>Microsoft</strong> (<code>microsoft/microsoft-decision-1.1</code>, <span class="num">32K</span> adv. max, tested at <span class="num">16K</span> only), and <strong>Subquadratic</strong> (<code>subq-snap-1.3</code>, <span class="num">384K</span> adv. max, tested through <span class="num">352K</span>). <em>(Scope note: OpenRouter also lists Inception&#x27;s Mercury Decide, released September 30, under the same <code>systemone</code> schema — though OpenRouter&#x27;s listing reports no provider had served it since November 8, before our December 6–7 collection window — and it was not part of our collection set, so every &quot;six decision endpoints&quot; reference below applies strictly to the six endpoints included in this study.)</em></p>
+<hr class="section-rule">
+<h2>The Short Version: No Single Decision Endpoint Wins Every Axis</h2>
+<figure class="chart-figure"><div class="chart-frame"><a href="charts/drop1_05_decision_model_shootout.png" target="_blank" rel="noopener" title="Click to open full-resolution chart"><img src="charts/drop1_05_decision_model_shootout.png" alt="6-Way Decision-Model Trade-Off Frontier" loading="lazy"></a></div><figcaption>6-Way Decision-Model Trade-Off Frontier <span class="zoom-hint">(click chart to enlarge)</span></figcaption></figure>
+<p>Because these endpoints have very different vendor-advertised context ceilings (<span class="num">32K</span> to <span class="num">1.05M</span>), comparing raw pooled numbers across different subsets would be misleading. Across <strong><span class="num">6,880</span> rotated choice evaluations</strong> (<span class="num">8,540</span> total archived JSONL rows across <span class="num">12</span> arms, nominal <span class="num">16K</span> to <span class="num">352K</span> tokens), here is the landscape on <strong>exact matched cohorts</strong>:</p>
+<ul class="prose-list">
+<li><strong>Subquadratic <code>subq-snap-1.3</code> (<span class="num">384K</span> adv. max, estimated from returned tokens at the posted $0.04/1M rate, $0 output; none of <span class="num">800</span> main Snap responses returned a dollar amount):</strong> Across all <span class="num">200</span> unique decisions (<span class="num">800</span> rotations, <span class="num">16K–352K</span>), it was the <strong>only tested decision endpoint with <span class="num">0/200</span> (<span class="num">0.0%</span>) cyclic option-order flips</strong> (<span class="num">95%</span> Wilson score upper bound <span class="num">1.88%</span>). On the matched <span class="num">16K–224K</span> cohort (<span class="num">640</span> rotations), it scored <span class="num">85.0%</span> overall (<span class="num">144/224 = 64.3%</span> on shared counting+extremum, pooled <span class="num">AUROC 0.923</span>) while running <strong><span class="num">7.4×</span> faster than paid Perplexity at <span class="num">224K</span></strong> (<span class="num">1.32s</span> vs. <span class="num">9.74s</span> median). On the <strong>nominal <span class="num">352K</span>-only cohort (<span class="num">160</span> rotations / <span class="num">40</span> items in <span class="num">2</span> dossiers)</strong> — where only Snap and OpenAI&#x27;s decision endpoint were eligible among decision models — Snap beat <code>gpt-6-luna-decisions</code> on accuracy (<span class="num">140/160 = 87.5%</span> vs. <span class="num">96/160 = 60.0%</span>), flips (<span class="num">0/40</span> vs. <span class="num">15/40 = 37.5%</span>), pooled median latency (<span class="num">1.47s</span> vs. <span class="num">2.10s</span>, though the ranking reversed on one of the two 352K dossiers: <span class="num">2.73s</span> vs. <span class="num">2.09s</span> on <code>d352k_0</code>, <span class="num">1.29s</span> vs. <span class="num">2.11s</span> on <code>d352k_1</code>), and cost (<span class="num">$13.29</span> vs. <span class="num">$31.48/1K</span>), while Luna Decisions had tighter p95 latency (<span class="num">2.45s</span> vs. Snap&#x27;s <span class="num">7.47s</span>, or <span class="num">13.08s</span> including transient 429 retries). On <span class="num">352K</span> error ranking, the two views diverged: <strong>pooled across families</strong> Snap led <span class="num">0.869</span> vs. <span class="num">0.771</span> (<span class="num">Snap − Luna = +0.097</span>, paired item-cluster 95% CI <span class="num">[-0.064, +0.263]</span>, crossing zero), <strong>but within-family ordering reversed to <span class="num">0.381</span> (Snap) vs. <span class="num">0.633</span> (Luna Decisions)</strong> — or <span class="num">0.381</span> vs. <span class="num">0.524</span> when restricting both endpoints&#x27; within-family calculation to the same two aggregation families — where all <span class="num">20</span> Snap errors fell (<span class="num">0.222</span> vs. <span class="num">0.519</span> on counting; <span class="num">0.500</span> vs. <span class="num">0.526</span> on extremum). On these <span class="num">6</span> distinct <span class="num">352K</span> counting questions (<span class="num">24</span> rotations across <span class="num">2</span> dossiers), Snap answered more rotations correctly (<span class="num">12/24</span> vs. <span class="num">6/24</span>), while Luna Decisions&#x27; confidence better separated its correct answers from its errors (<span class="num">0.519</span> vs. <span class="num">0.222</span> AUROC). <em>(Across all model types at <span class="num">352K</span>, <code>gpt-6-luna</code> Chat scored <span class="num">154/160 = 96.2%</span> with <span class="num">2/40</span> flips at an observed average of <span class="num">$7.32/1K</span> across <span class="num">2</span> cold writes and <span class="num">158</span> cache hits — <span class="num">$6.41/1K</span> for the <span class="num">158</span> hits alone — without reliable error ranking.)</em></li>
+<li><strong>Perplexity <code>pplx-decider-v1.2</code> ($0.02/1M, <span class="num">262K</span> adv. max) and <code>pplx-decider-v1.3:free</code> ($0.00/1M, rate-limited):</strong> On the matched <span class="num">16K–224K</span> cohort (<span class="num">640</span> rotations), both led decisively on overall accuracy (<strong><span class="num">97.0%</span> (<span class="num">621/640</span>) and <span class="num">96.9%</span> (<span class="num">620/640</span>)</strong>; at the six-way <span class="num">16K</span> tier <code>v1.3:free</code> edged <code>v1.2</code> <span class="num">158/160</span> vs. <span class="num">157/160</span>), shared counting+extremum (<strong><span class="num">205/224 = 91.5%</span></strong> and <strong><span class="num">204/224 = 91.1%</span></strong>), error-ranking AUROC (<strong><span class="num">0.976</span> and <span class="num">0.985</span></strong>, within-family <span class="num">0.864</span> and <span class="num">0.878</span>), calibration (<span class="num">ECE 0.023</span>), and cost (<span class="num">$2.12/1K</span> paid, <span class="num">$0</span> free). The trade-offs: both flipped <strong><span class="num">4.4%</span> (<span class="num">7/160</span>)</strong> on rotated options, slowed from <span class="num">0.82s–0.87s</span> at <span class="num">16K</span> to <strong><span class="num">9.74s–12.89s</span> median at <span class="num">224K</span></strong>, and stopped at our <span class="num">224K</span> tier under their <span class="num">262K</span> advertised ceiling.</li>
+<li><strong>TypeSafe <code>jev-1.14</code> (<span class="num">262K</span> adv. max, $0.042/1M):</strong> On matched <span class="num">16K–224K</span> (<span class="num">640</span> rotations), it landed beside Snap on overall accuracy (<span class="num">84.5%</span> vs. <span class="num">85.0%</span>, <code>perm_idx=0</code> McNemar <span class="num">10:10</span>, <span class="num">p = 1.0</span>; <span class="num">134/224 = 59.8%</span> on shared counting+extremum) and slightly higher on pooled AUROC (<span class="num">0.944</span> vs. <span class="num">0.923</span>, CI overlapping zero) with fast short-context speed (<span class="num">0.26s</span> at <span class="num">16K</span>, <span class="num">0.44s</span> live ~30K strict cascade) — but flipped <strong><span class="num">13.1%</span> (<span class="num">21/160</span>) across all <span class="num">8</span> of its dossiers</strong>, slowed to <span class="num">3.44s</span> at <span class="num">224K</span>, and stopped at <span class="num">224K</span>.</li>
+<li><strong>Microsoft <code>microsoft-decision-1.1</code> (<span class="num">32K</span> adv. max, $0.042/1M):</strong> Shared the nominal <span class="num">16K</span> decision comparison only (<span class="num">160</span> rotations), where it scored <strong><span class="num">142/160</span> (<span class="num">88.8%</span>)</strong>, flipped <strong><span class="num">2.5%</span> (<span class="num">1/40</span>, and <span class="num">0/20</span> on <code>d16k_0</code> — tying Snap in the exact <span class="num">12</span>-arm <code>d16k_0</code> intersection)</strong>, reached <span class="num">0.869</span> AUROC, and ran in <span class="num">0.52s</span> median (<span class="num">$0.76/1K</span>).</li>
+<li><strong>OpenAI <code>gpt-6-luna-decisions</code> (<span class="num">1.05M</span> adv. max, $0.10/1M):</strong> On the <strong>exact same <span class="num">800</span> rotations (<span class="num">16K–352K</span>)</strong>, OpenAI&#x27;s two endpoints diverged sharply: <code>gpt-6-luna-decisions</code> lifted error-ranking AUROC over <code>gpt-6-luna</code> Chat (<span class="num">0.775</span> vs. <span class="num">0.547</span>, paired diff CI <span class="num">[+0.134, +0.316]</span>) and cut median latency (<span class="num">0.77s</span> vs. <span class="num">1.84s</span>, with <span class="num">1.27s</span> lowest median at <span class="num">224K</span>) — <strong>but scored <span class="num">30.5</span> percentage points lower overall (<span class="num">64.6%</span> vs. <span class="num">95.1%</span>, <code>perm_idx=0</code> McNemar <span class="num">3:65</span>, <span class="num">p = 3.56 × 10⁻¹⁶</span>) and flipped <span class="num">33.0%</span> (<span class="num">66/200</span>) vs. <span class="num">10.5%</span> (<span class="num">21/200</span>)</strong>.</li>
+</ul>
+<p><em>(Remember: the uniform API establishes what these endpoints return; claims about underlying weights, training, or internal architectures require vendor-specific evidence.)</em></p>
+<hr class="section-rule">
+<h2>How We Set It Up</h2>
+<p>What I wanted to test first and foremost was <strong>consistency</strong> — whether a model sticks to its answer when you take the exact same long packet and rotate the four answer descriptions across A, B, C, and D, alongside accuracy on long documents, whether its confidence scores actually separate right calls from wrong ones, and what happens to speed and cost in real workflows.</p>
+<p>Because models may have seen public corpora during pretraining, the main tasks use <strong>packet membership, synthetic metadata planted inside this specific packet, or both</strong> (for instance, of the <span class="num">30</span> main counting items, <span class="num">16</span> count packet membership plus public header fields — <span class="num">10</span> statuses and <span class="num">6</span> PEP types — while <span class="num">14</span> count the injected review track). We pinned <a href="https://github.com/python/peps.git" target="_blank" rel="noopener"><code>python/peps</code></a> to commit <code>11c90dd</code>, filtered strictly to an <strong>eligible pool of <span class="num">713</span> explicitly pure CC0 / public-domain PEPs</strong> (<span class="num">35</span> excluded — verified via automated notice filtering, not a legal adjudication), and assembled <strong><span class="num">10</span> review dossiers</strong> across five nominal tiers from <strong><span class="num">16K</span> to <span class="num">352K</span></strong> (<span class="num">15,094</span> to <span class="num">325,565</span> corpus-estimated tokens before model-specific tokenization). Within every tier, the two sibling dossiers share <strong><span class="num">0</span> PEPs</strong> (across all 10 dossiers combined, cross-tier reuse draws <span class="num">365</span> inclusions from <span class="num">304</span> unique PEPs). Because these findings come from a single fixed corpus, testing how well they generalize beyond it would require a fresh independent validation set.</p>
+<p>We built <strong><span class="num">200</span> unique four-way decisions</strong> across six task families:</p>
+<ul class="prose-list">
+<li><strong>Two-clause policy routing:</strong> an early rule assigns a proposal to a review board <em>unless amended</em>, and a buried Disposition Notice deep in the packet overrides it by docket code and title surrounded by decoys.</li>
+<li><strong>Paired answerable / unanswerable abstention twins (<span class="num">40</span> items):</strong> pairs sharing a template and four-way options (both include <em>&quot;Cannot be determined from the provided packet&quot;</em>) while naming different PEPs and dockets, so blind abstention scores <span class="num">50.0%</span> (the <span class="num">20</span> separate <code>abstention_swap</code> and <span class="num">20</span> <code>evidence_swap</code> pairs below genuinely hold the question text fixed).</li>
+<li><strong>Packet-internal extremum &amp; multi-document counting:</strong> synthetic <code>Packet-Intake-Date</code> / <code>Packet-Review-Track</code> extremums and packet-scoped counts; on the <span class="num">40</span> <strong>extremum</strong> items, a public PEP <code>Created:</code> header heuristic scores <strong><span class="num">27.5%</span> (<span class="num">11/40</span>)</strong>.</li>
+<li><strong>Release-readiness multi-signal rubrics:</strong> combining a PEP&#x27;s status with a synthetic packet audit signal.</li>
+</ul>
+<p>And we layered in <strong>four anti-cheating controls</strong>:</p>
+<ol class="prose-list">
+<li><strong>Four cyclic rotations</strong> of every question&#x27;s options across A, B, C, and D (<span class="num">4</span> of <span class="num">24</span> possible permutations; <span class="num">6,880</span> choice rows across all <span class="num">12</span> arms, <span class="num">99.87%</span> extracted-parsed; among the <span class="num">2,880</span> trials actually requesting JSON, <strong><span class="num">2,507 / 2,880</span> (<span class="num">87.05%</span>)</strong> passed whole-reply JSON compliance under the scorer&#x27;s rule that strips surrounding whitespace and rejects Markdown code fences — accepting fences would admit <span class="num">2</span> more Qwen replies and give <span class="num">2,509 / 2,880</span> (<span class="num">87.12%</span>)).</li>
+<li><strong>Equal-opportunity 3-call repeat controls:</strong> running <span class="num">3</span> identical fixed-order calls (<code>perm_idx=0</code>) on a <span class="num">50</span>-item stratified subset and comparing them against the <strong>first <span class="num">3</span> cyclic rotations</strong> via exact McNemar tests so both conditions have identical chances to disagree.</li>
+<li><strong>Bidirectional true counterfactual abstention swaps (<span class="num">20</span> pairs) &amp; routing evidence swaps (<span class="num">20</span> pairs):</strong> in <code>abstention_swap</code>, <span class="num">10</span> <code>remove_notice</code> pairs and <span class="num">10</span> <code>add_notice</code> pairs hold the target PEP, docket, question, four options, letter positions, and every other byte of the packet completely identical while toggling <strong>only</strong> the single decisive Clause-2 notice (<span class="num">0/20</span> both-correct under a deterministic chooser that returns the same answer to both twins; <span class="num">1/16</span> per pair under independent random four-way guessing).</li>
+<li><strong>Uniform-template <span class="num">60</span>-item binary <code>noul</code> probes (<span class="num">20</span> true / <span class="num">20</span> false / <span class="num">20</span> unanswerable):</strong> one single sentence template, zero docket-ID prefixes, and balanced board names giving a <strong>board-name-only baseline of <span class="num">33.3%</span> (<span class="num">20/60</span>)</strong> <em>(note: because the question text also reveals the PEP number and the task builder sorts candidate IDs when picking false examples, a post-hoc rule predicting false for PEP numbers <span class="num">≤ 300</span> and true otherwise scores <span class="num">30/60 = 50%</span> on the archived items — a counterexample to a full question-only upper bound, not an estimate of model behavior)</em>.</li>
+</ol>
+<hr class="section-rule">
+<h2>1. Option-Order Stability: Only One Decision Endpoint Held <span class="num">0/200</span></h2>
+<p>Our first test was simple: rotate the four answer descriptions across A, B, C, and D and see who changes their mind.</p>
+<figure class="chart-figure"><div class="chart-frame"><a href="charts/drop1_01_flip_rate.png" target="_blank" rel="noopener" title="Click to open full-resolution chart"><img src="charts/drop1_01_flip_rate.png" alt="Cyclic Option-Order Flip Rate &amp; Repeat Controls" loading="lazy"></a></div><figcaption>Cyclic Option-Order Flip Rate &amp; Repeat Controls <span class="zoom-hint">(click chart to enlarge)</span></figcaption></figure>
+<p><strong>Subquadratic <code>subq-snap-1.3</code> stood alone among the six decision endpoints across full sweeps: <span class="num">0/200</span> flips (<span class="num">0.0%</span>, <span class="num">95%</span> Wilson score interval <span class="num">[0.0%, 1.88%]</span>)</strong> from <span class="num">16K</span> to <span class="num">352K</span>, with <span class="num">0/50</span> fixed-order repeat flips. Even on the exact six-way <span class="num">16K</span> intersection (<span class="num">40</span> shared items across all six decision endpoints), Snap flipped on <span class="num">0</span>, Microsoft and both Perplexity endpoints on <span class="num">1</span> each, Jev on <span class="num">6</span>, and Luna Decisions on <span class="num">17</span>. Snap&#x27;s probabilities weren&#x27;t literally bit-identical on every item (<span class="num">11/200</span> items showed tiny probability drift, mean max total variation <span class="num">7.03 × 10⁻⁶</span>, max <span class="num">0.000676</span>), and <span class="num">4</span> of <span class="num">24</span> cyclic orders isn&#x27;t a universal deployment guarantee — but not a single predicted choice changed across <span class="num">800</span> rotations.</p>
+<p>Every competing decision endpoint flipped on its own sweep, and equal-opportunity <span class="num">3</span>-call repeat controls separated order sensitivity from run-to-run noise:</p>
+<ul class="prose-list">
+<li><strong><code>openai/gpt-6-luna-decisions</code>:</strong> flipped <strong><span class="num">33.0%</span> (<span class="num">66/200</span>)</strong> across <span class="num">10/10</span> dossiers (dossier-level sign test <span class="num">p = 0.00195</span> vs. Snap). On equal <span class="num">3</span>-call repeats, it flipped <strong><span class="num">0/50</span> fixed-order vs. <span class="num">15/50</span> across the first 3 rotated orders (<span class="num">p = 6.10 × 10⁻⁵</span>; <span class="num">20/50</span> across all 4)</strong>.</li>
+<li><strong><code>typesafe/jev-1.14</code>:</strong> flipped <strong><span class="num">13.1%</span> (<span class="num">21/160</span>)</strong> across <span class="num">8/8</span> dossiers (dossier-level sign test <span class="num">p = 0.00781</span> vs. Snap); equal <span class="num">3</span>-call repeats went <strong><span class="num">3/40</span> fixed vs. <span class="num">8/40</span> rotated (<span class="num">p = 0.0625</span>)</strong>.</li>
+<li><strong><code>perplexity/pplx-decider-v1.2</code> &amp; <code>v1.3:free</code>:</strong> each flipped <strong><span class="num">4.4%</span> (<span class="num">7/160</span>)</strong> — <span class="num">6</span> counting items + <span class="num">1</span> extremum item on <code>v1.2</code>, and all <span class="num">7</span> counting items on <code>v1.3:free</code> (<span class="num">7/56 = 12.5%</span> within counting+extremum). On equal <span class="num">3</span>-call repeats, <code>v1.3:free</code> went <span class="num">0/40</span> fixed vs. <span class="num">4/40</span> rotated (<span class="num">p = 0.125</span>) and <code>v1.2</code> went <span class="num">1/40</span> vs. <span class="num">3/40</span> (<span class="num">p = 0.50</span>).</li>
+<li><strong><code>microsoft/microsoft-decision-1.1</code> (<span class="num">16K</span> only):</strong> flipped <strong><span class="num">2.5%</span> (<span class="num">1/40</span>)</strong> (<span class="num">0/10</span> vs. <span class="num">0/10</span> on its repeat subset, and <span class="num">0/20</span> on <code>d16k_0</code>).</li>
+</ul>
+<p>On the generative baselines: prompted <strong><code>claude-sonnet-5.5</code></strong> changed its extracted answer on <strong><span class="num">0/100</span> items</strong> (<span class="num">0/40</span> repeats), <strong><code>gpt-6-luna</code> Chat</strong> flipped <span class="num">10.5%</span> (<span class="num">21/200</span>; <span class="num">4/50</span> fixed vs. <span class="num">8/50</span> rotated <span class="num">3</span>-call), and local <strong><code>qwen3.6-35b</code></strong> changed answer or parse status on <strong><span class="num">67/160</span> (<span class="num">41.9%</span>)</strong> items in prompted JSON (<span class="num">4</span> items changed only in parse status; <span class="num">63/160</span> showed ≥2 distinct valid choices; <span class="num">62/155 = 40.0%</span> flipped among complete 4-valid items; equal <span class="num">3</span>-call repeats <span class="num">1/40</span> fixed vs. <span class="num">17/40</span> rotated, <span class="num">p = 3.05 × 10⁻⁵</span>), <span class="num">38.1%</span> (<span class="num">61/160</span>) in strict <code>json_schema</code>, and <strong><span class="num">52.5%</span> (<span class="num">42/80</span>)</strong> via raw <code>logprobs</code>.</p>
+<p><strong>And the counterfactual grounding controls passed almost across the board:</strong> on the <span class="num">20</span> bidirectional <code>abstention_swap</code> pairs (toggling only the decisive notice), <strong><code>subq-snap-1.3</code> (<span class="num">20/20</span>), <code>pplx-v1.2</code> (<span class="num">16/16</span>), <code>pplx-v1.3:free</code> (<span class="num">16/16</span>), <code>jev-1.14</code> (<span class="num">16/16</span>), <code>microsoft-decision-1.1</code> (<span class="num">4/4</span>), <code>claude-sonnet-5.5</code> (<span class="num">10/10</span>), and local <code>qwen3.6-35b</code> (<span class="num">16/16</span>)</strong> all scored <strong><span class="num">100%</span> both-correct</strong>, with <code>gpt-6-luna</code> Chat at <span class="num">19/20</span> and <code>gpt-6-luna-decisions</code> at <span class="num">18/20</span>. (On routing evidence swaps, both-correct rates were <span class="num">100%</span> for Perplexity (<span class="num">16/16</span> each), Microsoft (<span class="num">4/4</span>), prompted Sonnet (<span class="num">3/3</span>), and Luna Chat (<span class="num">20/20</span>); <span class="num">90%</span> (<span class="num">18/20</span>) for Snap; <span class="num">87.5%</span> (<span class="num">14/16</span>) for Jev; <span class="num">65%</span> (<span class="num">13/20</span>) for Luna Decisions; and <span class="num">31.2%</span> (<span class="num">5/16</span>) for local Qwen.)</p>
+<hr class="section-rule">
+<h2>2. Prompted JSON vs. Provider-Enforced <code>json_schema</code> on Claude Sonnet 5.5 and Qwen</h2>
+<p>On our <span class="num">400</span> D0 choice rotations (<span class="num">16K–352K</span>), <strong>both</strong> main <code>claude-sonnet-5.5</code> arms requested <code>reasoning: low</code> and <code>max_tokens = 2048</code>. On the prompted arm (<span class="num">0/400</span> calls observed with hidden reasoning tokens), <strong><code>claude-sonnet-5.5</code></strong> scored <strong><span class="num">400/400</span> (<span class="num">100.0%</span>) extracted-choice accuracy</strong> with <span class="num">0/100</span> flips and <span class="num">0/40</span> fixed repeats.</p>
+<p>Here&#x27;s the catch we caught when auditing strict whole-reply JSON compliance: only <strong><span class="num">38/400</span> (<span class="num">9.5%</span>)</strong> of prompted Sonnet&#x27;s responses were pure JSON. Across all <span class="num">400</span> calls, total completion length (including the JSON object) ranged from <span class="num">50</span> to <span class="num">1,252</span> tokens (median <span class="num">218</span>) because it usually wrote prose before its JSON block, and our collector extracted the JSON object.</p>
+<p>So we added paired provider-enforced <strong><code>response_format: json_schema</code> (<code>strict: True</code>)</strong> arms with the bare <code>{&quot;choice&quot;, &quot;probabilities&quot;}</code> schema on both models (with Sonnet again requesting <code>reasoning: low</code> and <code>max_tokens = 2048</code>, while local Qwen disabled thinking with <code>max_tokens = 256</code>):</p>
+<ul class="prose-list">
+<li>On <strong><code>claude-sonnet-5.5-strict</code></strong> (<span class="num">400</span> trials, collected separately; <span class="num">79/400</span> calls observed with hidden reasoning tokens), whole-reply JSON compliance jumped from <span class="num">38/400 (9.5%)</span> to <strong><span class="num">397/400 (99.25%)</span></strong> (the <span class="num">3</span> empty replies were counting items that spent <span class="num">2,047</span> hidden reasoning tokens at the <span class="num">2,048</span> cap). <strong>Accuracy dropped from <span class="num">400/400 (100.0%)</span> to <span class="num">381/400 (95.25%)</span></strong>, with all <span class="num">19</span> misses occurring on <span class="num">10</span> distinct items strictly inside <strong><code>packet_count_bucket</code> (<span class="num">51/60 = 85.0%</span>)</strong> and <strong><code>packet_internal_extremum</code> (<span class="num">70/80 = 87.5%</span>)</strong> (preselected <code>perm_idx=0</code> exact McNemar <span class="num">6:0</span>, <span class="num">p = 0.03125</span>; the other three orders gave <span class="num">p = 0.0625</span>, <span class="num">0.25</span>, and <span class="num">0.0625</span>), while routing, abstention, and rubrics stayed <strong><span class="num">100.0%</span> (<span class="num">0</span> flips)</strong>. Flips rose from <span class="num">0/100</span> to <strong><span class="num">10/100</span> including the 3 empty-reply parse changes (<span class="num">p = 0.00195</span>)</strong>, or <strong><span class="num">7/97</span> among fully parsed 4-order items (<span class="num">p = 0.015625</span>)</strong>.</li>
+<li>On <strong><code>qwen3.6-35b-local-strict</code></strong> (<span class="num">640</span> trials), where prompted JSON was already <span class="num">632/640</span> whole-reply JSON, enforcing <code>json_schema</code> hit <span class="num">640/640 (100%)</span> whole-reply JSON and <strong>observed accuracy across all <span class="num">640</span> rotations rose from <span class="num">60.9%</span> (<span class="num">390/640</span>) to <span class="num">62.0%</span> (<span class="num">397/640</span>)</strong> (first-rotation <code>perm_idx=0</code> exact McNemar across <span class="num">160</span> items: <span class="num">5</span> strict-only correct vs. <span class="num">2</span> prompted-only correct, <span class="num">p = 0.453</span>; the run did not test an equivalence or noninferiority margin).</li>
+</ul>
+<p>Because output format, collection period, and observed use of hidden reasoning tokens (<span class="num">0/400</span> vs. <span class="num">79/400</span>) changed across the two Sonnet runs — and neither arm tested a schema with a <code>reasoning</code> field before <code>choice</code> — this documents a real compliance/accuracy trade-off on these tasks without proving which exact mechanism caused it or whether adding a <code>reasoning</code> field would restore <span class="num">100%</span> (establishing that would require a new arm).</p>
+<hr class="section-rule">
+<h2>3. Raw Accuracy vs. Knowing When You&#x27;re Guessing</h2>
+<p>The consistency demonstrated by the models above is very appealing for a fast, cheap decision maker, but only if we also know the level of confidence assigned to each verdict so we can give it an escalation pathway when either a human or a larger, more expensive model needs to be consulted. Two separate metrics matter here: <strong>error-ranking AUROC</strong> (can the confidence score separate right calls from wrong calls?) and <strong>calibration / ECE</strong> (when the model says 80%, is it actually right 80% of the time?).</p>
+<aside class="callout callout-note"><div class="callout-badge">Metric Guide</div><p><strong>What is Confidence AUROC (Area Under the Receiver Operating Characteristic curve)?</strong></p><p>Pick one random rotation the model got <strong>right</strong> and one random rotation it got <strong>wrong</strong>. <strong>AUROC</strong> is the probability that the model assigned a <strong>higher confidence score</strong> to the right rotation than to the wrong one (plus half the probability of a tie).</p><ul><li><strong><span class="num">0.50</span></strong> = chance ordering under that statistic.</li><li><strong><span class="num">1.00</span></strong> = perfect error separation.</li></ul></aside>
+<figure class="chart-figure"><div class="chart-frame"><a href="charts/drop1_02_calibration_auroc.png" target="_blank" rel="noopener" title="Click to open full-resolution chart"><img src="charts/drop1_02_calibration_auroc.png" alt="Calibration &amp; Error-Ranking AUROC" loading="lazy"></a></div><figcaption>Calibration &amp; Error-Ranking AUROC <span class="zoom-hint">(click chart to enlarge)</span></figcaption></figure>
+<p>Using <span class="num">5,000</span> item-clustered bootstrap resamples (keeping all 4 rotations of each item grouped; items within a dossier still share context), plus <strong>within-family AUROC</strong> (weighting each eligible within-family correct–incorrect pair equally):</p>
+<ul class="prose-list">
+<li><strong>The top four decision endpoints cleared <span class="num">0.910–0.985</span> pooled AUROC (and <span class="num">0.733–0.878</span> within-family):</strong>
+<ul class="sub-list">
+<li><code>pplx-decider-v1.3:free</code> (<span class="num">≤224K</span>, <span class="num">n=640</span>): <strong><span class="num">0.985</span> AUROC</strong> <span class="num">[0.968, 0.997]</span> (<span class="num">w/in-fam 0.878</span>), <span class="num">ECE 0.023</span>, <span class="num">AURC 0.0010</span> (<span class="num">1</span> underconfident mid-bin under the scorer&#x27;s <span class="num">n ≥ 20, gap ≥ 0.08</span> rule).</li>
+<li><code>pplx-decider-v1.2</code> (<span class="num">≤224K</span>, <span class="num">n=640</span>): <strong><span class="num">0.976</span> AUROC</strong> <span class="num">[0.958, 0.992]</span> (<span class="num">w/in-fam 0.864</span>), <span class="num">ECE 0.023</span>, <strong><span class="num">0</span> flagged miscalibrated bins</strong>, <span class="num">AURC 0.0012</span>.</li>
+<li><code>jev-1.14</code> (<span class="num">≤224K</span>, <span class="num">n=640</span>): <strong><span class="num">0.944</span> AUROC</strong> <span class="num">[0.918, 0.966]</span> (<span class="num">w/in-fam 0.810</span>), <span class="num">ECE 0.046</span> (<span class="num">3</span> overconfident mid-bins), <span class="num">AURC 0.0215</span>.</li>
+<li><code>subq-snap-1.3</code> (<span class="num">≤352K</span>, <span class="num">n=800</span>): <strong><span class="num">0.910</span> AUROC</strong> <span class="num">[0.864, 0.949]</span> (<span class="num">w/in-fam 0.733</span>), <span class="num">ECE 0.054</span> (<span class="num">1</span> flagged bin: <span class="num">[0.5, 0.6)</span>, <span class="num">n=68</span>, <span class="num">53.7%</span> conf vs. <span class="num">41.2%</span> acc; <span class="num">[0.8, 0.9)</span> <span class="num">n=32</span> was <span class="num">83.6%</span> vs. <span class="num">87.5%</span>), <span class="num">AURC 0.0248</span>.</li>
+</ul></li>
+<li><strong>There is no rigid class-wide boundary:</strong> <code>microsoft-decision-1.1</code> (<span class="num">16K</span>, <span class="num">n=160</span>) scored <span class="num">0.869</span> pooled AUROC (<span class="num">w/in-fam 0.876</span>). On the <strong>exact matched <span class="num">320</span>-trial cohort</strong> (D0 <span class="num">16K–224K</span>), <strong><code>qwen3.6-35b</code> raw first-token <code>logprobs</code></strong> (using first-token probability normalized across <span class="num">A–D</span>; raw chosen-token probability gives the same matched AUROC to three decimals) <strong>scored <span class="num">0.806</span> AUROC (<span class="num">w/in-fam 0.693</span>) vs. <span class="num">0.731</span> for <code>gpt-6-luna-decisions</code></strong> — <strong><span class="num">Qwen minus Luna Decisions = +0.075</span>, paired 95% CI <span class="num">[-0.003, +0.155]</span>, on <span class="num">320</span> shared rotations</strong> (the interval includes zero; on those <span class="num">320</span> trials, Qwen <code>logprobs</code> <span class="num">0.806</span> beat prompted Qwen JSON <span class="num">0.633</span> across <span class="num">317/320</span> usable scores while trailing Snap <span class="num">0.942</span>).</li>
+<li><strong>Generative JSON self-reported confidence lagged on error ranking:</strong> <strong><code>gpt-6-luna</code> Chat sat at <span class="num">0.547</span> AUROC <span class="num">[0.476, 0.627]</span></strong> (<span class="num">w/in-fam 0.557</span>), near chance ordering under that statistic. Its stated confidence ranged <span class="num">0.70–1.00</span>, with <span class="num">473/800</span> answers in <span class="num">[0.97, 0.98]</span> — averaging <span class="num">97.58%</span> when right and <span class="num">97.28%</span> when wrong, giving it a tiny pooled <span class="num">ECE</span> (<span class="num">0.025</span>) despite weak error ranking. Strict-schema <code>claude-sonnet-5.5-strict</code> (<span class="num">n=397/400</span> usable) hit <span class="num">0.644</span> AUROC (<span class="num">[0.366, 0.896]</span>, only <span class="num">16</span> parsed errors; prompted Sonnet had <span class="num">0</span> errors so AUROC is undefined), and local Qwen JSON sat at <span class="num">0.645</span> (<span class="num">n=634/640</span>) and <span class="num">0.653</span> (<span class="num">n=640/640</span> strict).</li>
+</ul>
+<p><strong>Where did standalone accuracy diverge?</strong> Almost all the spread among the top decision endpoints came from <strong>packet-wide counting and extremum queries</strong>: on abstention twins and rubrics, Snap, Perplexity, Jev, and Microsoft all hit <span class="num">100%</span>, and on routing Snap (<span class="num">93.3%</span>), Jev (<span class="num">95.3%</span>), and Perplexity (<span class="num">100%</span>) stayed high. On the <strong><span class="num">224</span> shared counting + extremum rotations (<span class="num">16K–224K</span>)</strong>:</p>
+<ul class="prose-list">
+<li><strong><code>pplx-decider-v1.2</code> and <code>v1.3:free</code></strong> scored <strong><span class="num">205/224</span> (<span class="num">91.5%</span>)</strong> and <strong><span class="num">204/224</span> (<span class="num">91.1%</span>)</strong> (<span class="num">98.4%–100%</span> extremum, <span class="num">79.2%–82.3%</span> counting).</li>
+<li><strong><code>subq-snap-1.3</code></strong> scored <strong><span class="num">144/224</span> (<span class="num">64.3%</span>)</strong> (<span class="num">77.5%</span> extremum, <span class="num">46.7%</span> counting across all 5 tiers) and <strong><code>jev-1.14</code></strong> <strong><span class="num">134/224</span> (<span class="num">59.8%</span>)</strong> (<span class="num">74.2%</span> extremum, <span class="num">40.6%</span> counting) — and filtering Snap to <span class="num">probabilities[choice] &gt;= 0.95</span> kept <span class="num">72.5%</span> of calls (<span class="num">580/800</span>) at <strong><span class="num">96.6%</span> selective accuracy</strong> (<span class="num">97.2%</span> at <span class="num">&gt;= 0.98</span>, keeping <span class="num">71.0%</span>, cutting its error rate <span class="num">5.1×</span> at <span class="num">29%</span> abstention).</li>
+<li><strong><code>gpt-6-luna-decisions</code></strong> scored <strong><span class="num">89/224</span> (<span class="num">39.7%</span>)</strong> on those <span class="num">224</span> shared <span class="num">≤224K</span> rotations and missed across every hard family (<span class="num">67.9%</span> two-clause routing, <span class="num">46.2%</span> extremum, <span class="num">28.3%</span> counting with <span class="num">86.7%</span> item flips; <span class="num">64.6%</span> overall across <span class="num">800</span> trials). Compared to <code>gpt-6-luna</code> Chat (<span class="num">244</span>-rotation net gap over <span class="num">800</span> trials), <span class="num">139/244</span> (<span class="num">57.0%</span>) came from counting/extremum and <span class="num">105/244</span> (<span class="num">43.0%</span>) from routing, rubrics, and abstention.</li>
+</ul>
+<aside class="callout callout-tip"><div class="callout-badge">Methodological Catch</div><p><strong>Bonus catch — the JSON <code>prob_true</code> schema-inversion trap (on <span class="num">60</span> uniform-template <code>noul</code> probes, <span class="num">33.3%</span> board-name-only baseline):</strong></p><p>Asking generative models for <code>{&quot;verdict&quot;: &quot;true|false|unanswerable&quot;, &quot;prob_true&quot;: 0.85}</code> where <code>prob_true</code> explicitly means <em>&quot;the probability that the statement is true&quot;</em> caused frequent internal contradictions on two of three generative models. Prompted Claude Sonnet 5.5 had <strong><span class="num">0/30</span> contradictions</strong> between <code>verdict</code> and <code>prob_true</code> (<span class="num">20/20</span> answerable, though it selected <span class="num">&quot;unanswerable&quot;</span> on <span class="num">0/10</span> pending items, answering <span class="num">&quot;false&quot;</span> with low probability), <strong>but <code>gpt-6-luna</code> Chat inverted <code>prob_true</code> on <span class="num">38/60</span> probes (<span class="num">63.3%</span>) and local Qwen on <span class="num">30/48</span> (<span class="num">62.5%</span>)</strong> — returning <span class="num">&quot;verdict&quot;: &quot;false&quot;</span> right next to <span class="num">&quot;prob_true&quot;: 0.99</span> (dropping Luna Chat&#x27;s <code>prob_true</code> threshold accuracy to <span class="num">55.0%</span> despite <span class="num">40/40</span> answerable verdict accuracy!). Single-scalar decision endpoints have no second field to contradict, scoring <span class="num">100%</span> answerable on both Perplexity arms (<span class="num">32/32</span>), <span class="num">95.0%</span> on Snap (<span class="num">38/40</span>), <span class="num">93.8%</span> on Jev (<span class="num">30/32</span>), <span class="num">90.0%</span> on Luna Decisions (<span class="num">36/40</span>), and <span class="num">87.5%</span> on Microsoft (<span class="num">7/8</span>), with <span class="num">100%</span> <span class="num">&lt; 0.5</span> on unanswerables <em>(though a single scalar <span class="num">&lt; 0.5</span> cannot by itself distinguish false from unanswerable)</em>.</p></aside>
+<hr class="section-rule">
+<h2>4. Putting It to Work: Live Timed Cascade Routers (<span class="num">N = 20</span> Reused ~30K Packets)</h2>
+<p>Thanks for wading through all of those numbers. Given these results, how do we turn strong error ranking into lower bills? Run a <strong>two-tier cascade router</strong>: every incoming decision hits a cheap decision endpoint first against a frozen threshold (<span class="num">τ = 0.90</span>). Accept if <span class="num">probabilities[choice] &gt;= 0.90</span>; otherwise escalate to <strong>Claude Sonnet 5.5</strong> — billing <strong>both</strong> calls on every escalation (whether the decision model&#x27;s low-confidence answer happened to be right or wrong).</p>
+<p>We ran genuinely live, end-to-end wall-clock-timed policies on the <strong>same <span class="num">20</span> reused ~30K-token held-out packets</strong> (<span class="num">29,308–30,798</span> corpus-estimated tokens; <span class="num">0</span> cache reads and <span class="num">0</span> cache writes verified on every Sonnet call; held-out Sonnet used a <strong><span class="num">1,024</span>-token completion cap</strong> in both regimes vs. <span class="num">2,048</span> in main choice trials): one router feeding prompted Sonnet (<span class="num">subq-snap-1.3 → prompted Sonnet</span>) and five routers feeding strict-schema Sonnet. Standalone decision baselines reuse the measured first hops from those live policies, and in the prompted run the <span class="num">3</span> escalations also supply those <span class="num">3</span> standalone Sonnet results.</p>
+<p><strong>Snap → prompted Sonnet scored <span class="num">20/20</span>. Five routers using strict Sonnet scored <span class="num">16–19/20</span>.</strong></p>
+<figure class="chart-figure"><div class="chart-frame"><a href="charts/drop1_03_cascade_router.png" target="_blank" rel="noopener" title="Click to open full-resolution chart"><img src="charts/drop1_03_cascade_router.png" alt="Cascade Routers: Retrospective Sweep &amp; Live Held-Out Validation" loading="lazy"></a></div><figcaption>Cascade Routers: Retrospective Sweep &amp; Live Held-Out Validation <span class="zoom-hint">(click chart to enlarge)</span></figcaption></figure>
+<ul class="prose-list">
+<li><strong>Prompted Sonnet regime (<span class="num">$98.66/1K</span> standalone baseline, <span class="num">20/20</span>, <span class="num">3/20</span> whole-JSON, <span class="num">2.28s</span> med / <span class="num">2.22s</span> mean):</strong>
+<ul class="sub-list">
+<li><strong><span class="num">subq-snap-1.3 → prompted Sonnet (live timed)</span>:</strong> scored <strong><span class="num">20/20</span> (<span class="num">100%</span>)</strong>, escalating <span class="num">3/20</span> counting packets (including both of Snap&#x27;s standalone misses), at <strong><span class="num">$16.29/1K</span> (<span class="num">-83.5%</span> vs. standalone prompted Sonnet)</strong> and <strong><span class="num">1.07s</span> median wall time</strong> <em>(note: the cascade&#x27;s observed <strong>mean</strong> was <span class="num">2.78s</span> vs. <span class="num">2.22s</span> standalone — driven primarily by one <strong>non-escalated</strong> Snap call (<code>fresh_03</code>) taking <span class="num">27.82s</span>, almost half of the <span class="num">55.69s</span> total across all 20 packets)</em>.</li>
+</ul></li>
+<li><strong>Strict-schema Sonnet regime (<span class="num">$97.53/1K</span> standalone baseline, <span class="num">17/20</span>, <span class="num">20/20</span> whole-JSON, <span class="num">1.88s</span> med / <span class="num">1.98s</span> mean):</strong>
+<ul class="sub-list">
+<li>Four of the five live strict routers exceeded standalone strict Sonnet (<span class="num">17/20</span>) because each could answer directly when <span class="num">p &gt;= 0.90</span>, while escalated counting calls still depended on strict Sonnet:
+<ul class="sub-list-2">
+<li><span class="num">pplx-decider-v1.3:free → Sonnet strict</span>: <strong><span class="num">19/20</span></strong> (<span class="num">1/20</span> esc, <span class="num">1.08s</span> med, <strong><span class="num">$4.80/1K</span> = <span class="num">-95.1%</span> vs. strict</strong>)</li>
+<li><span class="num">pplx-decider-v1.2 → Sonnet strict</span>: <strong><span class="num">19/20</span></strong> (<span class="num">3/20</span> esc, <span class="num">1.08s</span> med, <strong><span class="num">$15.32/1K</span> = <span class="num">-84.3%</span> vs. strict</strong>)</li>
+<li><span class="num">subq-snap-1.3 → Sonnet strict</span>: <strong><span class="num">18/20</span></strong> (<span class="num">3/20</span> esc, <span class="num">0.55s</span> med, <strong><span class="num">$15.85/1K</span> = <span class="num">-83.8%</span> vs. strict</strong>)</li>
+<li><span class="num">jev-1.14 → Sonnet strict</span>: <strong><span class="num">18/20</span></strong> (<span class="num">5/20</span> esc, <strong><span class="num">0.44s</span> med</strong>, <strong><span class="num">$26.23/1K</span> = <span class="num">-73.1%</span> vs. strict</strong>)</li>
+<li><span class="num">gpt-6-luna-decisions → Sonnet strict</span>: <strong><span class="num">16/20</span></strong> (<span class="num">8/20</span> esc, <strong><span class="num">0.43s</span> med</strong>, <span class="num">$42.08/1K</span> = <span class="num">-56.9%</span> vs. strict; also accepted a wrong routing call at <span class="num">p = 0.98</span>)</li>
+</ul></li>
+</ul></li>
+<li><strong>Crucial standalone comparators on the same 20 packets:</strong> <strong><code>pplx-decider-v1.3:free</code> alone hit <span class="num">20/20</span> at <span class="num">$0.00/1K</span></strong> (<span class="num">1.08s</span> med) — outscoring its own <span class="num">19/20</span> strict cascade at <span class="num">$4.80/1K</span>! <strong><code>pplx-decider-v1.2</code> alone also hit <span class="num">20/20</span> at <span class="num">$0.68/1K</span></strong> (<span class="num">1.05s</span> med), and fresh <strong><code>gpt-6-luna</code> Chat alone hit <span class="num">20/20</span> at <span class="num">$3.98/1K</span></strong> (<span class="num">1.58s</span> med, <span class="num">0</span> cache reads while writing cache).</li>
+</ul>
+<p>And on the <strong>retrospective paired sweep</strong> into prompted Sonnet (<span class="num">τ = 0.90</span>, triage + escalation billed; cost and latency figures below are for <span class="num">τ = 0.90</span> only — fresh-write simulation uses the tier&#x27;s single zero-cache-read prompted-Sonnet reference charge while no-write repricing uses each observation&#x27;s token counts):</p>
+<ul class="prose-list">
+<li><strong>Matched <span class="num">16K–224K</span> (<span class="num">320</span> paired D0 rotations / <span class="num">80</span> shared items):</strong> <span class="num">pplx-decider-v1.2 → Sonnet</span> hit <strong><span class="num">100.0%</span> accuracy and reduced D0 flips from <span class="num">4/80</span> to <span class="num">0/80</span></strong> (and <code>pplx-decider-v1.3:free</code> went from <strong><span class="num">5/80</span> to <span class="num">0/80</span></strong>; the sibling D1 dossiers had no prompted Sonnet outcomes, while full-suite flips were <span class="num">7/160 = 4.4%</span>, all <span class="num">7/56 = 12.5%</span> in counting+extremum) at <strong><span class="num">-86.2%</span> estimated fresh-write / <span class="num">-85.9%</span> no-write repriced cost</strong> (<span class="num">$53.29</span> / <span class="num">$43.56/1K</span>), at <strong><span class="num">4.57s</span> median latency</strong> — <strong><span class="num">5.5×</span> slower</strong> than matched <span class="num">subq-snap-1.3 → Sonnet</span> (<span class="num">96.2%</span> acc, <span class="num">0.0%</span> flips, <strong><span class="num">0.84s</span> median</strong>, <span class="num">-73.5%</span> fresh-write / <span class="num">-73.1%</span> no-write), while <span class="num">jev-1.14 → Sonnet</span> on those same <span class="num">320</span> rotations ran <span class="num">99.7%</span> acc at <span class="num">τ = 0.90</span> (<span class="num">$114.72/1K</span> no-write) and <span class="num">100%</span> at <span class="num">τ = 0.95</span> (rising to <span class="num">$145.01/1K</span> no-write).</li>
+<li><strong>Full <span class="num">16K–352K</span> (<span class="num">400</span> paired D0 rotations):</strong> <span class="num">subq-snap-1.3 → Sonnet</span> kept <span class="num">75.0%</span> locally at <span class="num">τ = 0.90</span> for <strong><span class="num">96.0%</span> accuracy (<span class="num">97.0%</span> at <span class="num">τ = 0.95</span>, where Snap&#x27;s no-write cost across those <span class="num">400</span> rotations rises from <span class="num">$126.83/1K</span> to <span class="num">$134.25/1K</span>), <span class="num">0.0%</span> flips, <span class="num">1.08s</span> median latency, and <span class="num">-71.5%</span> fresh-write / <span class="num">-71.1%</span> no-write / <span class="num">-57.5%</span> observed cached cost</strong>. <em>(Warm-cache cost caveat, conditional on repeated access to the exact same dossier: on the exact <span class="num">632</span> cache-hit task+rotation IDs through <span class="num">224K</span>, <code>gpt-6-luna</code> Chat cost <strong><span class="num">$1.053/1K</span></strong> vs. paid Perplexity <strong><span class="num">$2.116/1K</span></strong> — or <strong><span class="num">$1.196/1K</span></strong> across all <span class="num">640</span> <span class="num">≤224K</span> trials including the <span class="num">8</span> cold writes; across all five tiers through <span class="num">352K</span>, warm Luna Chat averaged <span class="num">$2.12/1K</span> — <span class="num">$2.42/1K</span> including cold writes — undercutting flat Snap triage at <span class="num">$6.04/1K</span> while trading away error ranking and accepting <span class="num">10.5%</span> flips.)</em></li>
+</ul>
+<hr class="section-rule">
+<h2>5. Going Horizontal: 50 Status-Balanced Rules on a <span class="num">~240K</span> Packet</h2>
+<p>Given how effective we&#x27;ve shown two-tier decision making can be with decision models, I wanted to see how much this could scale horizontally. One way to do that is to run a <strong>50-rule compliance checklist</strong> (<span class="num">20</span> choice, <span class="num">20</span> binary <code>noul</code> balanced by queried PEP <code>Status:</code> string, <span class="num">10</span> scoring rubrics) against one incoming <span class="num">~240K</span>-token packet (<code>batch_240k.txt</code>, <span class="num">50</span> unique CC0/PD PEPs, <span class="num">229,663</span> corpus-estimated tokens; <span class="num">223K–242K</span> DM/Luna/Qwen tokens, <span class="num">338K</span> Claude tokens) in a single call. One caveat to keep straight: all <span class="num">20</span> binary questions ask for public PEP header <code>Status:</code> facts (answerable from public headers without the packet), though queried statuses are balanced across true and false items. On the repeated-batch timing curve (<span class="num">B = 1 → 5 → 20 → 50</span>, <span class="num">3</span> repetitions per size across all <span class="num">8</span> endpoints), <strong>the one-question batch contained a single choice question; at <span class="num">5</span>, <span class="num">20</span>, and <span class="num">50</span> questions, every batch contained <span class="num">40%</span> choice, <span class="num">40%</span> binary, and <span class="num">20%</span> scoring questions</strong> (<span class="num">2/2/1</span>, <span class="num">8/8/4</span>, and <span class="num">20/20/10</span>), and the first <span class="num">B = 1</span> call had zero cache reads for each chat backend before subsequent repeats hit cache.</p>
+<figure class="chart-figure"><div class="chart-frame"><a href="charts/drop1_04_batching_economics.png" target="_blank" rel="noopener" title="Click to open full-resolution chart"><img src="charts/drop1_04_batching_economics.png" alt="Status-Balanced 50-Question Batching Economics" loading="lazy"></a></div><figcaption>Status-Balanced 50-Question Batching Economics <span class="zoom-hint">(click chart to enlarge)</span></figcaption></figure>
+<p>On <strong>one salted fresh <span class="num">B = 50</span> request per eligible endpoint</strong> (where <code>claude-sonnet-5.5</code> verified explicit <span class="num">0</span> cache reads and <span class="num">0</span> cache writes at <strong><span class="num">$13.61/1K</span></strong>, <span class="num">7.59s</span>, <span class="num">49/50</span>; <code>gpt-6-luna</code> Chat read <span class="num">0</span> while writing <span class="num">222,583</span> cache tokens at <span class="num">$0.56/1K</span>, <span class="num">3.97s</span>, <span class="num">49/50</span>; local Qwen created <span class="num">236,096</span> cached tokens at <span class="num">24.61s</span>, <span class="num">49/50</span>; and the five decision endpoints omitted cache counters):</p>
+<ul class="prose-list">
+<li>The <strong>four paid long-context decision endpoints cost <span class="num">$0.095</span> to <span class="num">$0.455/1K</span> — fresh Claude Sonnet cost <span class="num">30</span> to <span class="num">144</span> times as much</strong> (while <code>pplx-decider-v1.3:free</code> billed <span class="num">$0</span> at <span class="num">50/50</span> in <span class="num">12.96s</span>):
+<ul class="sub-list">
+<li><strong><code>pplx-decider-v1.2</code>:</strong> <strong><span class="num">50/50</span> (<span class="num">100%</span>)</strong>, <strong><span class="num">$0.095/1K</span></strong> (fresh Claude cost <span class="num">144×</span> as much), <span class="num">11.19s</span> wall time (<span class="num">223.7 ms/dec</span> amortized — slowest paid DM).</li>
+<li><strong><code>jev-1.14</code>:</strong> <strong><span class="num">50/50</span> (<span class="num">100%</span>)</strong>, <span class="num">$0.204/1K</span> (fresh Claude cost <span class="num">67×</span> as much), <span class="num">4.66s</span> wall time (<span class="num">93.2 ms/dec</span>).</li>
+<li><strong><code>subq-snap-1.3</code>:</strong> <strong><span class="num">47/50</span> (<span class="num">94%</span>)</strong> fresh (missing <span class="num">3</span> binary <code>noul</code> questions on the fresh call and <strong><span class="num">4</span> per warm replicate (<span class="num">46/50 = 92.0%</span> across <span class="num">3</span> warm reps)</strong> on this status-balanced batch), <span class="num">$0.189/1K</span> (fresh Claude cost <span class="num">72×</span> as much), <strong><span class="num">2.08s</span> fresh (<span class="num">41.6 ms/dec</span>) / <span class="num">1.07s</span> warm (<span class="num">21.5 ms/dec</span> amortized; callers still wait the full batch wall time)</strong>.</li>
+<li><strong><code>gpt-6-luna-decisions</code>:</strong> <span class="num">48/50</span> (<span class="num">96%</span>), <span class="num">$0.455/1K</span> (fresh Claude cost <span class="num">30×</span> as much), <strong><span class="num">1.56s</span> fresh (<span class="num">31.1 ms/dec</span>, fastest paid DM)</strong>.</li>
+</ul></li>
+<li><em>Same warm-cache caveat:</em> on repeated warm <span class="num">B = 50</span> batches against the <strong>exact same cached document</strong>, <strong><code>gpt-6-luna</code> Chat</strong> dropped to <strong><span class="num">$0.052/1K</span></strong> (<span class="num">4.11s</span>, <span class="num">100%</span> warm accuracy), undercutting all four paid decision endpoints on marginal cost (the compact batching protocol didn&#x27;t ask generative baselines for confidence scores).</li>
+</ul>
+<hr class="section-rule">
+<h2>Practical Takeaway: What Fit Which Job on These Tasks</h2>
+<p>If you need prose generated or multi-document counting/extremum accuracy near <span class="num">100%</span>, a generative frontier model like prompted Claude Sonnet 5.5 still held the ceiling here — just test your exact structured-output schema empirically on counting/aggregation items rather than assuming bare <code>json_schema</code> matches prompted accuracy.</p>
+<p>For structured routing, abstention checks, parallel checklists, and calibrated triage on tasks like these, the observed trade-off map is clear:</p>
+<ul class="prose-list">
+<li><strong><code>subq-snap-1.3</code></strong> stood out when <strong><span class="num">0/200</span> cyclic order stability</strong>, <strong>low long-context latency (<span class="num">1.32s</span> @ <span class="num">224K</span>, <span class="num">1.47s</span> pooled med @ <span class="num">352K</span> — <span class="num">2.73s</span>/<span class="num">1.29s</span> across the two 352K dossiers — and <span class="num">2.08s</span> fresh <span class="num">B=50</span>)</strong>, or <strong>dedicated decision-model coverage past <span class="num">262K</span></strong> were the priority — while trailing Perplexity on matched <span class="num">≤224K</span> overall accuracy (<span class="num">85.0%</span> vs. <span class="num">97.0%</span>), shared counting+extremum (<span class="num">144/224 = 64.3%</span> vs. <span class="num">205/224 = 91.5%</span>), and the separate status-balanced <span class="num">B=50</span> batch (<span class="num">47/50</span> fresh / <span class="num">46/50</span> warm vs. <span class="num">50/50</span>), carrying higher <span class="num">352K</span> tail latency (<span class="num">7.47s</span> p95 / <span class="num">13.08s</span> retry-inclusive), and reversing below Luna Decisions on <strong><span class="num">352K</span> within-family AUROC (<span class="num">0.381</span> vs. <span class="num">0.633</span>, or <span class="num">0.381</span> vs. <span class="num">0.524</span> restricted to the same two aggregation families)</strong> despite leading pooled <span class="num">352K</span> AUROC (<span class="num">0.869</span> vs. <span class="num">0.771</span>, CI crossing zero). On those <span class="num">6</span> distinct <span class="num">352K</span> counting questions (<span class="num">24</span> rotations across <span class="num">2</span> dossiers), Snap answered more rotations correctly (<span class="num">12/24</span> vs. <span class="num">6/24</span>), while Luna Decisions&#x27; confidence better separated its correct answers from its errors (<span class="num">0.519</span> vs. <span class="num">0.222</span> AUROC). <em>(Across all model types at <span class="num">352K</span>, <code>gpt-6-luna</code> Chat also reached <span class="num">154/160 = 96.2%</span> with <span class="num">2/40</span> flips at an observed average of <span class="num">$7.32/1K</span> across <span class="num">2</span> cold writes and <span class="num">158</span> cache hits — <span class="num">$6.41/1K</span> hits alone — without useful error ranking.)</em></li>
+<li><strong><code>perplexity/pplx-decider-v1.2</code> ($0.02/1M) and <code>v1.3:free</code> ($0/1M)</strong> led the five-way <span class="num">640</span>-rotation main cohort (<span class="num">≤224K</span>) on <strong>standalone accuracy (<span class="num">97.0%</span>/<span class="num">96.9%</span> overall; <span class="num">91.5%</span>/<span class="num">91.1%</span> shared count+extremum), pooled AUROC (<span class="num">0.976</span>/<span class="num">0.985</span>) and within-family AUROC (<span class="num">0.864</span>/<span class="num">0.878</span>), and lowest price</strong>, and tied <code>jev-1.14</code> at <strong><span class="num">50/50</span></strong> on the separate fresh <span class="num">50</span>-question batch (<span class="num">$0.095/1K</span> paid, <span class="num">$0</span> free) — trading <span class="num">9.7s–12.9s</span> latency at <span class="num">224K</span>, <span class="num">7/160</span> (<span class="num">4.4%</span>) full-suite flips (<span class="num">7/56 = 12.5%</span> in counting+extremum; on the <span class="num">80</span> shared D0 items, retrospective <span class="num">τ = 0.90</span> routing into prompted Sonnet reduced flips from <span class="num">4/80</span> to <span class="num">0/80</span> on <code>v1.2</code> and <span class="num">5/80</span> to <span class="num">0/80</span> on <code>v1.3:free</code>), and stopping at <span class="num">224K</span> (<span class="num">262K</span> adv. max).</li>
+<li><strong><code>typesafe/jev-1.14</code></strong> offered <strong>sub-half-second short-context (<span class="num">16K–32K</span>) speed</strong> (<span class="num">0.26s</span> @ <span class="num">16K</span>, <span class="num">0.44s</span> live ~30K strict cascade, <span class="num">50/50</span> <span class="num">B=50</span> in <span class="num">4.66s</span>), trading <span class="num">13.1%</span> standalone order flips and a <span class="num">262K</span> adv. max. <strong><code>microsoft-decision-1.1</code></strong> (<span class="num">32K</span> adv. max) shared the <span class="num">16K</span> tier only (<span class="num">88.8%</span> acc, <span class="num">1/40</span> flip, <span class="num">0/20</span> on <code>d16k_0</code>, <span class="num">0.52s</span>).</li>
+<li><strong><code>openai/gpt-6-luna-decisions</code></strong> delivered a <span class="num">1.05M</span> advertised window, fastest fresh <span class="num">B=50</span> wall time (<span class="num">1.56s</span>), and tightest <span class="num">352K</span> p95 (<span class="num">2.45s</span>), but trailed both <code>subq-snap-1.3</code> and OpenAI&#x27;s own <code>gpt-6-luna</code> Chat endpoint on choice accuracy (<span class="num">64.6%</span> overall, <span class="num">67.9%</span> on two-clause routing), order stability (<span class="num">33.0%</span> flips), and calibration (<span class="num">6</span> overconfident bins).</li>
+</ul>
+<section class="repo-card"><div class="repo-card-eyebrow">Open Data &amp; Reproducibility</div><p>Every archived artifact is public so anyone can re-score all <strong><span class="num">8,540</span> sanitized result rows</strong> offline with zero third-party dependencies — pinned eligible pure CC0/PD <code>python/peps</code> manifest (<span class="num">713</span> PEPs), <code>build_tasks.py</code>, <code>score.py</code>, <code>render_social_charts.py</code>, <span class="num">12</span> sanitized representative request/response summaries, the full collector code, and live <code>replay.py</code> scripts (<code>--mode choice</code> and <code>--mode batching</code>):</p><div class="repo-card-link"><a href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit &rarr;</a></div></section>
+    </article>
+
+    <footer class="site-footer">
+      <span>Andrew Seabrook &middot; Independent, self-funded personal research (views my own)</span>
+      <span><a href="https://lab.seabrook.co/">Lab Home</a> &middot; <a href="../">All Research</a> &middot; <a href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">GitHub Repo</a> &middot; <a href="https://andrewseabrook.substack.com" target="_blank" rel="noopener">Substack</a></span>
+    </footer>
+  </main>
+</body>
+</html>

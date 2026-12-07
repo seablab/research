@@ -1,0 +1,34 @@
+{
+  "arm_id": "subq-snap-1.3",
+  "request_sample": {
+    "model": "subq-snap-1.3",
+    "endpoint": "/v1/systemone",
+    "instructions": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?",
+    "criteria": {
+      "A": "Language Semantics Board",
+      "B": "Runtime Architecture Review",
+      "C": "Fast-Track Release",
+      "D": "Deferred Compliance Queue"
+    },
+    "state_chars": 63276
+  },
+  "response_sample": {
+    "returned_model": "subq-snap-1.3",
+    "answer": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.9999772310256958,
+        "B": 7.621072199981427e-06,
+        "C": 9.307145774073433e-06,
+        "D": 5.876944669580553e-06
+      },
+      "confidence": 0.9999696413675944
+    },
+    "usage": {
+      "input_tokens": 16962,
+      "output_tokens": 0
+    },
+    "elapsed_s": 0.3407
+  }
+}

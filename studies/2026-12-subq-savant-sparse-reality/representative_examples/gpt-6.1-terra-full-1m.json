@@ -1,0 +1,61 @@
+{
+  "arm_id": "gpt-6.1-terra-full-1m",
+  "request_template": {
+    "model": "openai/gpt-6.1-terra",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+    "format_instruction": "Inspect ONLY `ENGINEERING REVISION REV-...` blocks with `Status: merged` matching the requested metric (ignore `Status: reverted` dry-runs and ignore revisions modifying unrelated metrics).\nReturn ONLY a valid JSON object of the form:\n{\"net_delta\": <integer>, \"event_count\": <integer>, \"evidence_ids\": [\"REV-...\", \"...\"]}\nwhere `net_delta` is the exact signed integer sum, `event_count` is the exact integer count of matching merged revisions, and `evidence_ids` lists every matching `REV-...` ID you found.",
+    "mode": "full_context",
+    "context_chars": 3337566
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6.1-terra",
+    "raw_text": "{\"net_delta\":17,\"event_count\":8,\"evidence_ids\":[\"REV-b6ccb151\",\"REV-30894ddc\",\"REV-b876369e\",\"REV-26f4b603\",\"REV-714500a6\",\"REV-10348881\",\"REV-3db566e7\",\"REV-d166a42d\"]}",
+    "parsed": {
+      "net_delta": 17,
+      "event_count": 8,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-30894ddc",
+        "REV-b876369e",
+        "REV-26f4b603",
+        "REV-714500a6",
+        "REV-10348881",
+        "REV-3db566e7",
+        "REV-d166a42d"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 749174,
+      "completion_tokens": 222,
+      "total_tokens": 749396,
+      "cost": 1.8745985,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 749171,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 1.8745985,
+        "upstream_inference_prompt_cost": 1.8729335,
+        "upstream_inference_completions_cost": 0.001665
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 145,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "ttft_s": 11.5722,
+    "elapsed_s": 12.0534
+  }
+}

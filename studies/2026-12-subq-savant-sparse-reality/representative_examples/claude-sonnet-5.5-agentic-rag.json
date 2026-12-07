@@ -1,0 +1,50 @@
+{
+  "arm_id": "claude-sonnet-5.5-agentic-rag",
+  "request_template": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "hop1_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 512
+    },
+    "hop2_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "hop1_planner": "You are performing Step 1 (evidence discovery) of a 2-step repository audit.\nInspect the initial retrieved passages and the audit task above.\nIf the retrieved passages already contain ALL evidence needed to answer completely and verify every claim (including both the `DOC-...` design record AND its matching `CHG-...` change record via the internal `_fn_...` symbol, or ALL merged `ENGINEERING REVISION` notes for the metric), return:\n{\"sufficient\": true, \"followup_queries\": []}\nOtherwise, return 1 to 3 concise, targeted follow-up search queries to retrieve the missing evidence (for example: the exact internal handler symbol `_fn_...` named in the `DOC-...` record, or specific technical synonym terms for missing engineering revisions):\n{\"sufficient\": false, \"followup_queries\": [\"<query 1>\", \"<query 2>\"]}\nReturn ONLY valid JSON.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads)."
+  },
+  "response_sample": {
+    "returned_model": "anthropic/claude-sonnet-5.5",
+    "hop1_raw": "{\"sufficient\": false, \"followup_queries\": [\"ENGINEERING REVISION merged Maintenance update worker pool concurrency workers lanes executor seats dispatch threads\", \"ENGINEERING REVISION merged routine subsystem tuning added concurrent workers actors runner lanes thread pool\", \"ENGINEERING REVISION merged routine subsystem tuning trimmed reduced worker concurrency seats polling workers dispatch\"]}",
+    "followup_queries": [
+      "ENGINEERING REVISION merged Maintenance update worker pool concurrency workers lanes executor seats dispatch threads",
+      "ENGINEERING REVISION merged routine subsystem tuning added concurrent workers actors runner lanes thread pool",
+      "ENGINEERING REVISION merged routine subsystem tuning trimmed reduced worker concurrency seats polling workers dispatch"
+    ],
+    "hop2_raw": "Merged revisions that adjust worker pool concurrency capacity (workers, runner lanes, executor seats, dispatch threads):\n\n- REV-b6ccb151: +9 coroutine polling workers\n- REV-b876369e: +8 parallel job lanes\n- REV-26f4b603: -11 async executor seats\n- REV-3db566e7: +6 dedicated ingestion actors in the runtime pool\n- REV-10348881: -5 queue processors\n- REV-d166a42d: -5 legacy batch runner parallel slots\n\nI excluded several revisions that look similar but do not fit:\n- Reverted dry-runs: REV-7e991fbf (-25 dispatch workers), REV-7463f963 (+25 executor seats).\n- Connection and DB pool entries: REV-ae140366, REV-1917b7e5, REV-3d58b556, REV-5d2d41b8. These adjust connections or channels, not workers.\n- Partition and shard entries: REV-472b7d1f, REV-d2e6a7d3, REV-cd20aaad. These adjust storage or index structures, not workers.\n\nNet delta: 9 + 8 - 11 + 6 - 5 - 5 = 2.\n\n```json\n{\"net_delta\": 2, \"event_count\": 6, \"evidence_ids\": [\"REV-b6ccb151\", \"REV-b876369e\", \"REV-26f4b603\", \"REV-3db566e7\", \"REV-10348881\", \"REV-d166a42d\"]}\n```",
+    "parsed": {
+      "net_delta": 2,
+      "event_count": 6,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-b876369e",
+        "REV-26f4b603",
+        "REV-3db566e7",
+        "REV-10348881",
+        "REV-d166a42d"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 31560,
+      "completion_tokens": 651,
+      "total_tokens": 32211
+    },
+    "elapsed_s": 5.716
+  }
+}

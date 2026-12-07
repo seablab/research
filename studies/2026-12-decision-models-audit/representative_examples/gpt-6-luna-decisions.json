@@ -1,0 +1,41 @@
+{
+  "arm_id": "gpt-6-luna-decisions",
+  "request_sample": {
+    "model": "openai/gpt-6-luna-decisions",
+    "endpoint": "/v1/systemone",
+    "instructions": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?",
+    "criteria": {
+      "A": "Language Semantics Board",
+      "B": "Runtime Architecture Review",
+      "C": "Fast-Track Release",
+      "D": "Deferred Compliance Queue"
+    },
+    "state_chars": 63276
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna-decisions-20261006",
+    "answer": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.84,
+        "B": 0.08,
+        "C": 0.06,
+        "D": 0.02
+      },
+      "confidence": 0.79
+    },
+    "usage": {
+      "input_tokens": 15727,
+      "output_tokens": 0,
+      "cost": 0.0015727,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0.0015727,
+        "upstream_inference_prompt_cost": 0.0015727,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "elapsed_s": 0.306
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "arm_id": "gpt-6-luna-agentic-rag",
+  "request_template": {
+    "model": "openai/gpt-6-luna",
+    "hop1_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 512
+    },
+    "hop2_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "hop1_planner": "You are performing Step 1 (evidence discovery) of a 2-step repository audit.\nInspect the initial retrieved passages and the audit task above.\nIf the retrieved passages already contain ALL evidence needed to answer completely and verify every claim (including both the `DOC-...` design record AND its matching `CHG-...` change record via the internal `_fn_...` symbol, or ALL merged `ENGINEERING REVISION` notes for the metric), return:\n{\"sufficient\": true, \"followup_queries\": []}\nOtherwise, return 1 to 3 concise, targeted follow-up search queries to retrieve the missing evidence (for example: the exact internal handler symbol `_fn_...` named in the `DOC-...` record, or specific technical synonym terms for missing engineering revisions):\n{\"sufficient\": false, \"followup_queries\": [\"<query 1>\", \"<query 2>\"]}\nReturn ONLY valid JSON.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads)."
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna",
+    "hop1_raw": "{\"sufficient\":false,\"followup_queries\":[\"Find all merged ENGINEERING REVISION notes changing concurrent worker counts or worker-pool capacity (workers, coroutine workers, concurrent workers).\",\"Find all merged ENGINEERING REVISION notes changing test-runner or dispatch concurrency capacity (runner lanes, dispatch threads, parallel jobs).\",\"Find all merged ENGINEERING REVISION notes changing executor concurrency capacity (executor seats or equivalent concurrent execution slots).\"]}",
+    "followup_queries": [
+      "Find all merged ENGINEERING REVISION notes changing concurrent worker counts or worker-pool capacity (workers, coroutine workers, concurrent workers).",
+      "Find all merged ENGINEERING REVISION notes changing test-runner or dispatch concurrency capacity (runner lanes, dispatch threads, parallel jobs).",
+      "Find all merged ENGINEERING REVISION notes changing executor concurrency capacity (executor seats or equivalent concurrent execution slots)."
+    ],
+    "hop2_raw": "{\"net_delta\":4,\"event_count\":5,\"evidence_ids\":[\"REV-b6ccb151\",\"REV-b876369e\",\"REV-26f4b603\",\"REV-714500a6\",\"REV-d166a42d\"]}",
+    "parsed": {
+      "net_delta": 4,
+      "event_count": 5,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-b876369e",
+        "REV-26f4b603",
+        "REV-714500a6",
+        "REV-d166a42d"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 18424,
+      "completion_tokens": 575,
+      "total_tokens": 18999
+    },
+    "elapsed_s": 4.865
+  }
+}

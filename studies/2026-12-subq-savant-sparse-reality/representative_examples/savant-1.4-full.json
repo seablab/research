@@ -1,0 +1,46 @@
+{
+  "arm_id": "savant-1.4-full",
+  "request_template": {
+    "model": "subq-savant-1.4",
+    "extra_body": {
+      "reasoning_effort": "low",
+      "max_tokens": 8192
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+    "format_instruction": "Inspect ONLY `ENGINEERING REVISION REV-...` blocks with `Status: merged` matching the requested metric (ignore `Status: reverted` dry-runs and ignore revisions modifying unrelated metrics).\nReturn ONLY a valid JSON object of the form:\n{\"net_delta\": <integer>, \"event_count\": <integer>, \"evidence_ids\": [\"REV-...\", \"...\"]}\nwhere `net_delta` is the exact signed integer sum, `event_count` is the exact integer count of matching merged revisions, and `evidence_ids` lists every matching `REV-...` ID you found.",
+    "mode": "full_context",
+    "context_chars": 3337566
+  },
+  "response_sample": {
+    "returned_model": "subq-savant-1.4",
+    "raw_text": "{\"net_delta\": 11, \"event_count\": 7, \"evidence_ids\": [\"REV-b6ccb151\", \"REV-30894ddc\", \"REV-714500a6\", \"REV-26f4b603\", \"REV-b876369e\", \"REV-10348881\", \"REV-d166a42d\"]}",
+    "parsed": {
+      "net_delta": 11,
+      "event_count": 7,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-30894ddc",
+        "REV-714500a6",
+        "REV-26f4b603",
+        "REV-b876369e",
+        "REV-10348881",
+        "REV-d166a42d"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 794816,
+      "completion_tokens": 7733,
+      "total_tokens": 802549,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7649
+      }
+    },
+    "ttft_s": 53.6073,
+    "elapsed_s": 53.9513
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "arm_id": "claude-sonnet-5.5-hybrid-rag",
+  "request_template": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "extra_body": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "system": "You are a precise software architecture auditor analyzing a codebase and its git commit history. Base your answer strictly on the provided repository text. Output valid JSON only.",
+    "task_id": "arena_1m_diffuse_01",
+    "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+    "format_instruction": "Inspect ONLY `ENGINEERING REVISION REV-...` blocks with `Status: merged` matching the requested metric (ignore `Status: reverted` dry-runs and ignore revisions modifying unrelated metrics).\nReturn ONLY a valid JSON object of the form:\n{\"net_delta\": <integer>, \"event_count\": <integer>, \"evidence_ids\": [\"REV-...\", \"...\"]}\nwhere `net_delta` is the exact signed integer sum, `event_count` is the exact integer count of matching merged revisions, and `evidence_ids` lists every matching `REV-...` ID you found.",
+    "mode": "hybrid_rag",
+    "context_chars": 48958
+  },
+  "response_sample": {
+    "returned_model": "anthropic/claude-sonnet-5.5",
+    "raw_text": "I scanned all merged ENGINEERING REVISION blocks for ones that adjust worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, dispatch threads).\n\nMatching merged revisions:\n- REV-b6ccb151: +9 coroutine polling workers\n- REV-30894ddc: +12 dispatch threads\n- REV-b876369e: +8 parallel job lanes\n- REV-26f4b603: -11 async executor seats\n- REV-714500a6: +3 background runner lanes\n- REV-3db566e7: +6 ingestion actors in the runtime pool\n\nSum: 9 + 12 + 8 - 11 + 3 + 6 = 27.\n\nI excluded the reverted dry-runs (for example REV-286437ab, REV-7e991fbf, REV-7463f963). I also excluded merged revisions that change other metrics, such as REV-71e8e296 (fault ceiling), REV-cd20aaad (hash buckets), and REV-ae140366 (SQL sockets).\n\nREV-3db566e7 is the borderline inclusion: \"ingestion actors to the runtime pool\" is worker concurrency capacity.\n\n```json\n{\"net_delta\": 27, \"event_count\": 6, \"evidence_ids\": [\"REV-b6ccb151\", \"REV-30894ddc\", \"REV-b876369e\", \"REV-26f4b603\", \"REV-714500a6\", \"REV-3db566e7\"]}\n```",
+    "parsed": {
+      "net_delta": 27,
+      "event_count": 6,
+      "evidence_ids": [
+        "REV-b6ccb151",
+        "REV-30894ddc",
+        "REV-b876369e",
+        "REV-26f4b603",
+        "REV-714500a6",
+        "REV-3db566e7"
+      ]
+    },
+    "usage": {
+      "prompt_tokens": 21226,
+      "completion_tokens": 489,
+      "total_tokens": 21715,
+      "cost": 0.047342,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.047342,
+        "upstream_inference_prompt_cost": 0.042452,
+        "upstream_inference_completions_cost": 0.00489
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "ttft_s": 1.1238,
+    "elapsed_s": 3.6323
+  }
+}

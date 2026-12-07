@@ -1,0 +1,41 @@
+{
+  "arm_id": "jev-1.14",
+  "request_sample": {
+    "model": "typesafe/jev-1.14",
+    "endpoint": "/v1/systemone",
+    "instructions": "Under this review packet's Steering Council Directives and Disposition Notices, which review board/queue is the FINAL authoritative destination for PEP-0315?",
+    "criteria": {
+      "A": "Language Semantics Board",
+      "B": "Runtime Architecture Review",
+      "C": "Fast-Track Release",
+      "D": "Deferred Compliance Queue"
+    },
+    "state_chars": 63276
+  },
+  "response_sample": {
+    "returned_model": "typesafe/jev-1.14-20261014",
+    "answer": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.99,
+        "B": 0.01,
+        "C": 0,
+        "D": 0
+      },
+      "confidence": 0.99
+    },
+    "usage": {
+      "input_tokens": 17582,
+      "output_tokens": 45,
+      "cost": 0.000738444,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0.000738444,
+        "upstream_inference_prompt_cost": 0.000738444,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "elapsed_s": 0.2861
+  }
+}
