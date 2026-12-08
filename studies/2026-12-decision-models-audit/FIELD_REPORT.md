@@ -178,7 +178,7 @@ On **one salted fresh `B = 50` request per eligible endpoint** (where `claude-so
 
 #### Practical Takeaway: What Fit Which Job on These Tasks
 
-If you need prose generated or multi-document counting accuracy near `100%`, a generative frontier model like prompted Claude Sonnet 5.5 still held the ceiling here — just test your exact structured-output schema empirically on counting/aggregation items rather than assuming bare `json_schema` matches prompted accuracy.
+If you need prose generated or multi-document counting accuracy near `100%`, a generative frontier model like prompted Claude Sonnet 5.5 still held the ceiling here — just test your exact structured-output schema empirically on counting/aggregation items rather than assuming bare `json_schema` matches prompted accuracy. And it's worth knowing that once Sonnet was locked to a bare schema, both Perplexity endpoints matched or beat it on the same D0 dossiers, on counting (`40–41/48` vs. `39/48`) and extremum (`64/64` vs. `55/64`), so the edge belongs to writing before answering more than to being a generative model.
 
 For structured routing, abstention checks, parallel checklists, and calibrated triage on tasks like these, the observed trade-off map is clear:
 
