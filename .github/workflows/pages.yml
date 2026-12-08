@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "studies/**/FIELD_REPORT.md"
+      - "studies/**/page_meta.json"
       - "studies/**/charts/**"
       - "tools/build_pages.py"
       - ".github/workflows/pages.yml"

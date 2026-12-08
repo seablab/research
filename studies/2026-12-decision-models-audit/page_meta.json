@@ -1,0 +1,5 @@
+{
+  "kicker": "December 2026 · 8,540 Archived Calls",
+  "byline_note": "8,540 archived calls & offline scorer on GitHub",
+  "summary": "Head-to-head long-context audit (16K–352K tokens) of six dedicated decision endpoints alongside Claude Sonnet 5.5, GPT-6 Luna Chat, and local Qwen 3.6 across option-order stability, confidence calibration, live two-tier cascade routing, and 50-rule batching."
+}

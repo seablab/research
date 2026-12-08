@@ -1,30 +1,36 @@
 """Build the static GitHub Pages site for `seablab/research`.
 
 Zero third-party dependencies (Python 3.11+ standard library only).
+Auto-discovers every study directory under `studies/` that contains a
+`FIELD_REPORT.md`. Studies without a `FIELD_REPORT.md` stay unpublished on the
+web index until their report is added.
+
 Runs cleanly both locally (`python3 tools/build_pages.py --out-dir docs`)
 and inside GitHub Actions (`python3 tools/build_pages.py --out-dir _site`).
 
-Generates:
+For each `studies/YYYY-MM-<slug>/FIELD_REPORT.md`, generates:
+  - <out>/<slug>/index.html        (Full report rendered from FIELD_REPORT.md)
+  - <out>/<slug>/charts/*.png      (All PNG charts from study's charts/ dir)
+  - <out>/<slug>/cover.png         (Optional social preview from charts/cover.png)
+And builds:
   - <out>/.nojekyll
-  - <out>/index.html                         (Research index at lab.seabrook.co/research/)
-  - <out>/decision-models-audit/index.html   (Full report built directly from FIELD_REPORT.md)
-  - <out>/decision-models-audit/charts/*.png (High-res desktop 16:9 charts)
-  - <out>/decision-models-audit/cover.png    (1920x1080 cover for Open Graph previews)
+  - <out>/index.html               (Research index listing all published reports)
 """
 import argparse
+import calendar
 import html
+import json
 import re
 import shutil
+from dataclasses import dataclass
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-STUDY1 = REPO / "studies" / "2026-12-decision-models-audit"
+STUDIES_DIR = REPO / "studies"
 
 PAGES_BASE = "https://lab.seabrook.co/research"
 HUB_URL = "https://lab.seabrook.co/"
-S1_PAGES_URL = f"{PAGES_BASE}/decision-models-audit/"
-S1_REPO_URL = "https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit"
-S2_REPO_URL = "https://github.com/seablab/research/tree/main/studies/2026-12-subq-savant-sparse-reality"
+REPO_TREE_BASE = "https://github.com/seablab/research/tree/main/studies"
 SUBSTACK_URL = "https://andrewseabrook.substack.com"
 
 CODE_IDENT_RE = re.compile(
@@ -38,6 +44,21 @@ CODE_IDENT_RE = re.compile(
     r'--mode\s+\w+|Packet-Review-Track|Packet-Intake-Date|Created:|Status:|d16k_0|d352k_[01]|fresh_\d+|'
     r'systemone|\{"verdict".*|\{"choice".*|false|unanswerable|true)$'
 )
+
+
+@dataclass
+class StudyPage:
+    folder: Path
+    slug: str
+    title: str
+    date_label: str
+    kicker: str
+    byline_note: str
+    summary: str
+    repo_url: str
+    page_url: str
+    has_cover: bool
+    body_html: str
 
 
 def fmt_inline(text: str) -> str:
@@ -76,9 +97,35 @@ def fmt_inline(text: str) -> str:
     return re.sub(r'\x00T(\d+)\x00', restore, text)
 
 
-def parse_field_report(md: str) -> tuple[str, str]:
+def _strip_md(text: str) -> str:
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'[*_`]', '', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def _parse_ul(lines: list[str], i: int, indent: int) -> tuple[str, int]:
+    cls = "prose-list" if indent == 0 else ("sub-list" if indent == 2 else "sub-list-2")
+    items: list[str] = []
+    prefix = " " * indent + "- "
+    while i < len(lines):
+        raw = lines[i]
+        if not raw.startswith(prefix):
+            break
+        if raw[indent:indent+2] != "- ":
+            break
+        content = fmt_inline(raw[indent+2:].strip())
+        i += 1
+        if i < len(lines) and lines[i].startswith(" " * (indent + 2) + "- "):
+            sub_html, i = _parse_ul(lines, i, indent + 2)
+            content += "\n" + sub_html
+        items.append(f"<li>{content}</li>")
+    return f'<ul class="{cls}">\n' + "\n".join(items) + "\n</ul>", i
+
+
+def parse_field_report(md: str, repo_url: str) -> tuple[str, str, str]:
     lines = md.splitlines()
     title = ""
+    first_para = ""
     out: list[str] = []
     i = 0
 
@@ -164,12 +211,13 @@ def parse_field_report(md: str) -> tuple[str, str]:
                 p_lines.append(lines[i].strip())
                 i += 1
             desc = p_lines[0]
+            short_repo = repo_url.replace("https://", "")
             out.append(
                 f'<section class="repo-card">'
                 f'<div class="repo-card-eyebrow">Open Data &amp; Reproducibility</div>'
                 f'<p>{fmt_inline(desc)}</p>'
                 f'<div class="repo-card-link">'
-                f'<a href="{S1_REPO_URL}" target="_blank" rel="noopener">github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit &rarr;</a>'
+                f'<a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener">{html.escape(short_repo)} &rarr;</a>'
                 f'</div></section>'
             )
             continue
@@ -195,48 +243,99 @@ def parse_field_report(md: str) -> tuple[str, str]:
                 break
             p_lines.append(cs)
             i += 1
-        out.append(f"<p>{fmt_inline(' '.join(p_lines))}</p>")
+        joined = " ".join(p_lines)
+        if not first_para:
+            plain = _strip_md(joined)
+            first_para = plain if len(plain) <= 240 else plain[:237].rsplit(" ", 1)[0] + "..."
+        out.append(f"<p>{fmt_inline(joined)}</p>")
 
-    return title, "\n".join(out)
-
-
-def _parse_ul(lines: list[str], i: int, indent: int) -> tuple[str, int]:
-    cls = "prose-list" if indent == 0 else ("sub-list" if indent == 2 else "sub-list-2")
-    items: list[str] = []
-    prefix = " " * indent + "- "
-    while i < len(lines):
-        raw = lines[i]
-        if not raw.startswith(prefix):
-            break
-        if raw[indent:indent+2] != "- ":
-            break
-        content = fmt_inline(raw[indent+2:].strip())
-        i += 1
-        if i < len(lines) and lines[i].startswith(" " * (indent + 2) + "- "):
-            sub_html, i = _parse_ul(lines, i, indent + 2)
-            content += "\n" + sub_html
-        items.append(f"<li>{content}</li>")
-    return f'<ul class="{cls}">\n' + "\n".join(items) + "\n</ul>", i
+    return title, first_para, "\n".join(out)
 
 
-def render_field_report_page(title: str, body_html: str) -> str:
-    desc = "Self-funded, reproducible benchmark of six dedicated late-2026 decision endpoints vs. generative LLM baselines across 16K–352K tokens (8,540 archived calls)."
+def parse_date_and_slug(folder_name: str) -> tuple[str, str]:
+    m = re.match(r'^(\d{4})-(\d{2})-(.+)$', folder_name)
+    if not m:
+        return "", folder_name
+    year, month_num, slug = int(m.group(1)), int(m.group(2)), m.group(3)
+    month_name = calendar.month_name[month_num] if 1 <= month_num <= 12 else ""
+    date_label = f"{month_name} {year}".strip()
+    return date_label, slug
+
+
+def discover_studies() -> list[StudyPage]:
+    studies: list[StudyPage] = []
+    if not STUDIES_DIR.exists():
+        return studies
+
+    # Newest folder prefix first (YYYY-MM-*)
+    for folder in sorted(STUDIES_DIR.iterdir(), key=lambda p: p.name, reverse=True):
+        if not folder.is_dir():
+            continue
+        report_md = folder / "FIELD_REPORT.md"
+        if not report_md.exists():
+            continue
+
+        date_label, default_slug = parse_date_and_slug(folder.name)
+        meta: dict = {}
+        meta_file = folder / "page_meta.json"
+        if meta_file.exists():
+            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+
+        slug = meta.get("slug") or default_slug
+        repo_url = f"{REPO_TREE_BASE}/{folder.name}"
+        page_url = f"{PAGES_BASE}/{slug}/"
+        md = report_md.read_text(encoding="utf-8")
+        title, first_para, body_html = parse_field_report(md, repo_url)
+        assert title, f"Failed to parse H1 title from {report_md}"
+
+        kicker = meta.get("kicker") or date_label or "Report"
+        byline_note = meta.get("byline_note") or "Archived data & offline scorer on GitHub"
+        summary = meta.get("summary") or first_para
+        has_cover = (folder / "charts" / "cover.png").exists()
+
+        studies.append(
+            StudyPage(
+                folder=folder,
+                slug=slug,
+                title=title,
+                date_label=date_label,
+                kicker=kicker,
+                byline_note=byline_note,
+                summary=summary,
+                repo_url=repo_url,
+                page_url=page_url,
+                has_cover=has_cover,
+                body_html=body_html,
+            )
+        )
+    return studies
+
+
+def render_field_report_page(study: StudyPage) -> str:
+    og_img_tags = ""
+    if study.has_cover:
+        og_img_tags = (
+            f'\n<meta property="og:image" content="{study.page_url}cover.png">'
+            f'\n<meta name="twitter:card" content="summary_large_image">'
+            f'\n<meta name="twitter:image" content="{study.page_url}cover.png">'
+        )
+    else:
+        og_img_tags = '\n<meta name="twitter:card" content="summary">'
+
+    report_kicker = f"Report &middot; {html.escape(study.date_label)}" if study.date_label else "Report"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} — Andrew Seabrook</title>
-<meta name="description" content="{html.escape(desc)}">
+<title>{html.escape(study.title)} — Andrew Seabrook</title>
+<meta name="description" content="{html.escape(study.summary)}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{S1_PAGES_URL}">
-<meta property="og:image" content="{S1_PAGES_URL}cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{html.escape(title)}">
-<meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="{S1_PAGES_URL}cover.png">
+<meta property="og:title" content="{html.escape(study.title)}">
+<meta property="og:description" content="{html.escape(study.summary)}">
+<meta property="og:url" content="{study.page_url}">{og_img_tags}
+<meta name="twitter:title" content="{html.escape(study.title)}">
+<meta name="twitter:description" content="{html.escape(study.summary)}">
 <style>
   :root {{
     --bg: #fafaf9;
@@ -515,7 +614,7 @@ def render_field_report_page(title: str, body_html: str) -> str:
       <a class="brand-link" href="../">&larr; Research &middot; lab.seabrook.co</a>
       <div class="nav-links">
         <a href="{HUB_URL}">Lab Home</a>
-        <a href="{S1_REPO_URL}" target="_blank" rel="noopener">GitHub Data &amp; Code &#8599;</a>
+        <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">GitHub Data &amp; Code &#8599;</a>
         <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack &#8599;</a>
       </div>
     </div>
@@ -523,25 +622,40 @@ def render_field_report_page(title: str, body_html: str) -> str:
 
   <main class="article-shell">
     <header class="hero">
-      <div class="hero-kicker">Report &middot; December 2026</div>
-      <h1>{html.escape(title)}</h1>
-      <div class="hero-byline">Andrew Seabrook &middot; Full technical report &middot; <a href="{S1_REPO_URL}" target="_blank" rel="noopener">8,540 archived calls &amp; offline scorer on GitHub</a></div>
+      <div class="hero-kicker">{report_kicker}</div>
+      <h1>{html.escape(study.title)}</h1>
+      <div class="hero-byline">Andrew Seabrook &middot; Full technical report &middot; <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">{html.escape(study.byline_note)}</a></div>
     </header>
 
     <article class="prose">
-{body_html}
+{study.body_html}
     </article>
 
     <footer class="site-footer">
       <span>Andrew Seabrook</span>
-      <span><a href="{HUB_URL}">Lab Home</a> &middot; <a href="../">All Research</a> &middot; <a href="{S1_REPO_URL}" target="_blank" rel="noopener">GitHub Repo</a> &middot; <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack</a></span>
+      <span><a href="{HUB_URL}">Lab Home</a> &middot; <a href="../">All Research</a> &middot; <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">GitHub Repo</a> &middot; <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack</a></span>
     </footer>
   </main>
 </body>
 </html>"""
 
 
-def render_portal_index(s1_title: str) -> str:
+def render_portal_index(studies: list[StudyPage]) -> str:
+    cards: list[str] = []
+    for st in studies:
+        cards.append(
+            f"""    <section class="card">
+      <div class="card-date">{html.escape(st.kicker)}</div>
+      <h2><a href="./{html.escape(st.slug, quote=True)}/">{html.escape(st.title)}</a></h2>
+      <p>{html.escape(st.summary)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./{html.escape(st.slug, quote=True)}/">Read Report &rarr;</a>
+        <a class="btn btn-ghost" href="{html.escape(st.repo_url, quote=True)}" target="_blank" rel="noopener">Data &amp; Scorer on GitHub &#8599;</a>
+      </div>
+    </section>"""
+        )
+    cards_html = "\n\n".join(cards)
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -600,24 +714,7 @@ def render_portal_index(s1_title: str) -> str:
     <h1>Research</h1>
     <p class="lead">Benchmarks, system evaluations, and technical reports — published alongside archived data, task builders, and offline verification scripts on GitHub.</p>
 
-    <section class="card">
-      <div class="card-date">December 2026 &middot; 8,540 Archived Calls</div>
-      <h2><a href="./decision-models-audit/">{html.escape(s1_title)}</a></h2>
-      <p>Head-to-head long-context audit (16K–352K tokens) of six dedicated decision endpoints alongside Claude Sonnet 5.5, GPT-6 Luna Chat, and local Qwen 3.6 across option-order stability, confidence calibration, live two-tier cascade routing, and 50-rule batching.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="./decision-models-audit/">Read Report &rarr;</a>
-        <a class="btn btn-ghost" href="{S1_REPO_URL}" target="_blank" rel="noopener">Data &amp; Scorer on GitHub &#8599;</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-date">December 2026 &middot; 64K to 3.85M Tokens</div>
-      <h2><a href="{S2_REPO_URL}" target="_blank" rel="noopener">Long-Context Sparse Inference Reality Check: Subquadratic subq-savant-1.4</a></h2>
-      <p>Live latency scaling through 3.85M tokens and a 48-task accuracy, cost, and latency Pareto audit against 1M dense frontier models and 1-hop / 2-hop hybrid RAG. <em>Full narrative report upcoming; complete archived data and technical README are live in the repository.</em></p>
-      <div class="actions">
-        <a class="btn btn-ghost" href="{S2_REPO_URL}" target="_blank" rel="noopener">View Study &amp; Data on GitHub &#8599;</a>
-      </div>
-    </section>
+{cards_html}
 
     <footer>
       <span>Andrew Seabrook</span>
@@ -629,31 +726,33 @@ def render_portal_index(s1_title: str) -> str:
 
 
 def build(out_dir: Path) -> None:
-    s1_page = out_dir / "decision-models-audit"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    s1_page.mkdir(parents=True, exist_ok=True)
-    (s1_page / "charts").mkdir(parents=True, exist_ok=True)
+    studies = discover_studies()
+    assert studies, "No studies containing FIELD_REPORT.md found under studies/"
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    for p in sorted((STUDY1 / "charts").glob("drop1_*.png")):
-        shutil.copy2(p, s1_page / "charts" / p.name)
-    cover_src = STUDY1 / "charts" / "cover.png"
-    if cover_src.exists():
-        shutil.copy2(cover_src, s1_page / "cover.png")
+    for st in studies:
+        page_dir = out_dir / st.slug
+        charts_out = page_dir / "charts"
+        page_dir.mkdir(parents=True, exist_ok=True)
+        charts_out.mkdir(parents=True, exist_ok=True)
 
-    md = (STUDY1 / "FIELD_REPORT.md").read_text(encoding="utf-8")
-    title, body_html = parse_field_report(md)
-    assert title, "Failed to parse H1 title from FIELD_REPORT.md"
-    assert "Author’s note:" in body_html, "Author's note missing from rendered HTML"
-    assert "charts/drop1_05_decision_model_shootout.png" in body_html
+        charts_src = st.folder / "charts"
+        if charts_src.exists():
+            for img in sorted(charts_src.glob("*.png")):
+                if img.name == "cover.png":
+                    shutil.copy2(img, page_dir / "cover.png")
+                else:
+                    shutil.copy2(img, charts_out / img.name)
 
-    (s1_page / "index.html").write_text(render_field_report_page(title, body_html), encoding="utf-8")
-    (out_dir / "index.html").write_text(render_portal_index(title), encoding="utf-8")
+        (page_dir / "index.html").write_text(render_field_report_page(st), encoding="utf-8")
 
-    print(f"Built GitHub Pages site in: {out_dir}")
-    print(f"  index.html: {(out_dir / 'index.html').stat().st_size:,} bytes")
-    print(f"  decision-models-audit/index.html: {(s1_page / 'index.html').stat().st_size:,} bytes")
+    (out_dir / "index.html").write_text(render_portal_index(studies), encoding="utf-8")
+
+    print(f"Built GitHub Pages site in: {out_dir} ({len(studies)} published report(s))")
+    for st in studies:
+        print(f"  /{st.slug}/ -> {st.title}")
 
 
 def main() -> None:
