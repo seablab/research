@@ -399,14 +399,23 @@ class TexParser:
             tds = "".join(f"<mtd>{cell}</mtd>" for cell in row)
             mtrs.append(f"<mtr>{tds}</mtr>")
         if env == "cases":
+            case_mtrs = []
+            for row in rows:
+                tds = []
+                for idx, cell in enumerate(row):
+                    if idx == 0 and len(row) > 1:
+                        tds.append(f'<mtd><mrow>{cell}<mspace width="1.1em"/></mrow></mtd>')
+                    else:
+                        tds.append(f"<mtd>{cell}</mtd>")
+                case_mtrs.append(f"<mtr>{''.join(tds)}</mtr>")
             return (
-                '<mrow><mo stretchy="true">{</mo>'
-                f'<mtable columnalign="left left" rowspacing="0.45em" columnspacing="1.2em">{"".join(mtrs)}</mtable>'
+                '<mrow class="math-cases"><mo stretchy="true">{</mo>'
+                f'<mtable class="cases">{"".join(case_mtrs)}</mtable>'
                 "</mrow>"
             )
         if env in ("aligned", "align", "align*"):
             return (
-                f'<mtable columnalign="right left" rowspacing="0.55em" columnspacing="0.3em">{"".join(mtrs)}</mtable>'
+                f'<mtable class="aligned">{"".join(mtrs)}</mtable>'
             )
         return f'<mtable>{"".join(mtrs)}</mtable>'
 
@@ -445,8 +454,80 @@ def render_inline_math(tex: str) -> str:
     return f'<span class="katex">{mathml}</span>'
 
 
+ALIGNED_ENV_RE = re.compile(r"^\\begin\{aligned\}(.*?)\\end\{aligned\}$", re.S)
+
+
+def split_top_level_aligned_rows(inner: str) -> List[List[str]]:
+    """Split a top-level \\begin{aligned}...\\end{aligned} into rows & &-cells without breaking nested environments."""
+    rows: List[List[str]] = []
+    cur_row: List[str] = []
+    cur: List[str] = []
+    depth = 0
+    i = 0
+    n = len(inner)
+    while i < n:
+        if inner.startswith("\\begin{", i):
+            depth += 1
+            cur.append("\\begin{")
+            i += 7
+            continue
+        if inner.startswith("\\end{", i):
+            depth = max(0, depth - 1)
+            cur.append("\\end{")
+            i += 5
+            continue
+        if depth == 0 and inner[i] == "&":
+            cur_row.append("".join(cur).strip())
+            cur = []
+            i += 1
+            continue
+        if depth == 0 and inner.startswith("\\\\", i):
+            cur_row.append("".join(cur).strip())
+            rows.append(cur_row)
+            cur_row = []
+            cur = []
+            i += 2
+            while i < n and inner[i].isspace():
+                i += 1
+            if i < n and inner[i] == "[":
+                end_b = inner.find("]", i)
+                if end_b != -1:
+                    i = end_b + 1
+            continue
+        cur.append(inner[i])
+        i += 1
+    tail = "".join(cur).strip()
+    if tail or cur_row:
+        cur_row.append(tail)
+        if any(c for c in cur_row):
+            rows.append(cur_row)
+    return rows
+
+
 def render_display_math(tex: str) -> str:
-    mathml, eq_tag = tex_to_mathml(tex, display=True)
+    cleaned = tex.strip()
+    eq_tag = ""
+    m_tag = TAG_RE.search(cleaned)
+    if m_tag:
+        eq_tag = m_tag.group(1).strip()
+        cleaned = cleaned[: m_tag.start()].strip()
+
     tag_html = f'<span class="eq-tag">({html.escape(eq_tag)})</span>' if eq_tag else ""
     eq_id = f' id="eq-{re.sub(r"[^a-zA-Z0-9]+", "-", eq_tag).strip("-").lower()}"' if eq_tag else ""
+
+    # Render top-level \begin{aligned}...\end{aligned} as a crisp CSS Grid of MathML cells
+    # so right/left alignment at = / <= works identically across Chrome, Safari, and Firefox.
+    m_al = ALIGNED_ENV_RE.match(cleaned)
+    if m_al:
+        rows = split_top_level_aligned_rows(m_al.group(1).strip())
+        if rows and all(len(r) == 2 for r in rows):
+            cells_html = []
+            for lhs, rhs in rows:
+                lhs_mml, _ = tex_to_mathml(lhs, display=True)
+                rhs_mml, _ = tex_to_mathml(rhs, display=True)
+                cells_html.append(f'<span class="eq-lhs">{lhs_mml}</span><span class="eq-rhs">{rhs_mml}</span>')
+            grid = f'<div class="math-aligned">{"".join(cells_html)}</div>'
+            return f'<div class="math-display"{eq_id}><div class="math-eq">{grid}</div>{tag_html}</div>'
+
+    mathml, _ = tex_to_mathml(tex, display=True)
     return f'<div class="math-display"{eq_id}><div class="math-eq">{mathml}</div>{tag_html}</div>'

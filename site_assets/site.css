@@ -21,7 +21,33 @@
 }
 .math-display math{
   font-family:"STIX Two Math",math,"STIX Two Text",serif;
-  font-size:.93em;
+  font-size:.86em;
+}
+.math-aligned{
+  display:inline-grid;
+  grid-template-columns:max-content max-content;
+  align-items:center;
+  row-gap:.65rem;
+  column-gap:.28rem;
+  margin-inline:auto;
+}
+.math-aligned .eq-lhs{
+  justify-self:end;
+  text-align:right;
+}
+.math-aligned .eq-rhs{
+  justify-self:start;
+  text-align:left;
+}
+.math-aligned math{
+  display:inline-math;
+}
+.math-display mtable.cases mtd{
+  text-align:left;
+  padding-block:.3rem;
+}
+.math-display .math-cases{
+  font-size:.96em;
 }
 .math-display .eq-tag{
   flex:0 0 auto;
