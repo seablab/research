@@ -1,0 +1,42 @@
+{
+  "note": "Savant 2.851M doc_order_b: selected block #7 (41.91% chars) while rationale stated it superseded earlier block #9 (54.64% chars), reporting total_updates_seen=14 vs. truth 16.",
+  "task_id": "ssa_2880k_overwrite_doc_order_b",
+  "arena_id": "ssa_2880k",
+  "family": "ssa_overwrite_doc_order",
+  "query": "What is the active `Set-Value` established by the LAST (latest-appearing in document order) `CONFIG UPDATE` for Key `QuorumEpochBeta`?",
+  "truth": {
+    "truth_value": "val_5f0272",
+    "truth_max_rev": null,
+    "evidence_ids": [
+      "CFG-38736c97"
+    ],
+    "doc_last_id": "CFG-38736c97",
+    "doc_last_value": "val_5f0272"
+  },
+  "model": "subq-savant-1.4",
+  "max_tokens": 16384,
+  "usage": {
+    "prompt_tokens": 2851237,
+    "completion_tokens": 1034,
+    "total_tokens": 2852271,
+    "prompt_tokens_details": {
+      "cached_tokens": 2851072
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 912
+    }
+  },
+  "wall_e2e_s": 27.013,
+  "elapsed_s": 26.9709,
+  "n_attempts": 1,
+  "cost_usd": 0.029044,
+  "raw_text": "{\"final_value\": \"val_4e00ae\", \"evidence_ids\": [\"CFG-85ea7239\"], \"total_updates_seen\": 14, \"rationale\": \"Scanned all CONFIG UPDATE blocks in document order; 14 set QuorumEpochBeta, and the last-appearing one is CFG-85ea7239 (val_4e00ae), which supersedes earlier values such as CFG-fbf0fd8e (val_a1c23a) and CFG-d1754946 (val_d69c34).\"}",
+  "parsed": {
+    "final_value": "val_4e00ae",
+    "evidence_ids": [
+      "CFG-85ea7239"
+    ],
+    "total_updates_seen": 14,
+    "rationale": "Scanned all CONFIG UPDATE blocks in document order; 14 set QuorumEpochBeta, and the last-appearing one is CFG-85ea7239 (val_4e00ae), which supersedes earlier values such as CFG-fbf0fd8e (val_a1c23a) and CFG-d1754946 (val_d69c34)."
+  }
+}

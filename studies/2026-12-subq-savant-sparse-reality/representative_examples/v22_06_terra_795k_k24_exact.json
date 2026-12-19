@@ -1,0 +1,98 @@
+{
+  "note": "Dense gpt-6.1-terra 794.9K K=24a: 24/24 exact committed LED records in 438 reasoning tokens.",
+  "task_id": "ssa_795k_fanout_k24_a",
+  "arena_id": "ssa_795k",
+  "family": "ssa_fanout",
+  "query": "Compute the exact net integer Delta change (in units), committed entry count, and all committed `LED-...` IDs for Account `BerylQuota` (`Status: COMMITTED` only; exclude `Status: VOIDED`).",
+  "truth": {
+    "truth_net_delta": -51,
+    "truth_event_count": 24,
+    "evidence_ids": [
+      "LED-04c95619",
+      "LED-63e32477",
+      "LED-a046d744",
+      "LED-14942d38",
+      "LED-05aad4df",
+      "LED-581e0b65",
+      "LED-8928f830",
+      "LED-2b70408a",
+      "LED-e91796bd",
+      "LED-10d28f8d",
+      "LED-d5b4632a",
+      "LED-59c7d07e",
+      "LED-f73fa525",
+      "LED-b642d615",
+      "LED-bbc0cf1e",
+      "LED-68709a6d",
+      "LED-93b67cef",
+      "LED-b8415667",
+      "LED-c136663f",
+      "LED-5a9ad7d4",
+      "LED-557d12ed",
+      "LED-c1289c87",
+      "LED-1628d586",
+      "LED-3a88ee40"
+    ]
+  },
+  "model": "openai/gpt-6.1-terra",
+  "max_tokens": 16384,
+  "usage": {
+    "prompt_tokens": 744729,
+    "completion_tokens": 659,
+    "total_tokens": 745388,
+    "cost": 0.0798507,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 744547,
+      "cache_write_tokens": 179,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0798507,
+      "upstream_inference_prompt_cost": 0.0749082,
+      "upstream_inference_completions_cost": 0.0049425
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 438,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "wall_e2e_s": 10.921,
+  "elapsed_s": 10.9055,
+  "n_attempts": 1,
+  "cost_usd": 0.079851,
+  "raw_text": "{\"net_delta\":-51,\"event_count\":24,\"evidence_ids\":[\"LED-04c95619\",\"LED-63e32477\",\"LED-a046d744\",\"LED-14942d38\",\"LED-05aad4df\",\"LED-581e0b65\",\"LED-8928f830\",\"LED-2b70408a\",\"LED-d5b4632a\",\"LED-e91796bd\",\"LED-59c7d07e\",\"LED-f73fa525\",\"LED-10d28f8d\",\"LED-b642d615\",\"LED-bbc0cf1e\",\"LED-68709a6d\",\"LED-b8415667\",\"LED-c1289c87\",\"LED-3a88ee40\",\"LED-1628d586\",\"LED-93b67cef\",\"LED-557d12ed\",\"LED-5a9ad7d4\",\"LED-c136663f\"],\"rationale\":\"Summed the signed deltas of all committed BerylQuota entries; excluded voided entries.\"}",
+  "parsed": {
+    "net_delta": -51,
+    "event_count": 24,
+    "evidence_ids": [
+      "LED-04c95619",
+      "LED-63e32477",
+      "LED-a046d744",
+      "LED-14942d38",
+      "LED-05aad4df",
+      "LED-581e0b65",
+      "LED-8928f830",
+      "LED-2b70408a",
+      "LED-d5b4632a",
+      "LED-e91796bd",
+      "LED-59c7d07e",
+      "LED-f73fa525",
+      "LED-10d28f8d",
+      "LED-b642d615",
+      "LED-bbc0cf1e",
+      "LED-68709a6d",
+      "LED-b8415667",
+      "LED-c1289c87",
+      "LED-3a88ee40",
+      "LED-1628d586",
+      "LED-93b67cef",
+      "LED-557d12ed",
+      "LED-5a9ad7d4",
+      "LED-c136663f"
+    ],
+    "rationale": "Summed the signed deltas of all committed BerylQuota entries; excluded voided entries."
+  }
+}

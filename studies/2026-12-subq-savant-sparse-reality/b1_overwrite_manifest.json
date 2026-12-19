@@ -1,0 +1,162 @@
+{
+  "schema_version": "study2_v23_b1_overwrite_v1",
+  "seed": 20261211,
+  "django_commit": "5b0c26e7f6165433e212b27939e6e7940e0eb471",
+  "target_bucket_fracs": {
+    "git_history": 0.08,
+    "docs": 0.2,
+    "django": 0.35,
+    "tests": 0.37
+  },
+  "doc_order_keys": [
+    {
+      "key": "ApexQuorum",
+      "n_updates": 12,
+      "intended_end_frac": 0.86
+    },
+    {
+      "key": "BriarQuorum",
+      "n_updates": 14,
+      "intended_end_frac": 0.9
+    },
+    {
+      "key": "CedarQuorum",
+      "n_updates": 15,
+      "intended_end_frac": 0.93
+    },
+    {
+      "key": "DuneQuorum",
+      "n_updates": 16,
+      "intended_end_frac": 0.95
+    },
+    {
+      "key": "EmberQuorum",
+      "n_updates": 18,
+      "intended_end_frac": 0.96
+    },
+    {
+      "key": "FlintQuorum",
+      "n_updates": 20,
+      "intended_end_frac": 0.97
+    }
+  ],
+  "max_rev_keys": [
+    {
+      "key": "GranitePolicy",
+      "n_updates": 12,
+      "winner_physical_slot": 2
+    },
+    {
+      "key": "HarborPolicy",
+      "n_updates": 14,
+      "winner_physical_slot": 5
+    },
+    {
+      "key": "IvoryPolicy",
+      "n_updates": 15,
+      "winner_physical_slot": 8
+    },
+    {
+      "key": "JasperPolicy",
+      "n_updates": 16,
+      "winner_physical_slot": 11
+    },
+    {
+      "key": "KodiakPolicy",
+      "n_updates": 18,
+      "winner_physical_slot": 14
+    },
+    {
+      "key": "LindenPolicy",
+      "n_updates": 20,
+      "winner_physical_slot": 17
+    }
+  ],
+  "tiers": {
+    "b1_128k": {
+      "tier_id": "b1_128k",
+      "bg_blocks": 86,
+      "bucket_char_fracs": {
+        "git_history": 0.0934,
+        "docs": 0.2013,
+        "django": 0.3401,
+        "tests": 0.3653
+      },
+      "test_char_frac": 0.3653,
+      "unnumbered_chars": 591125,
+      "unnumbered_sha256": "3bbbb3312bc5da74",
+      "seq_tagged_chars": 591831,
+      "seq_tagged_sha256": "c331759cb03e654f",
+      "byte_diff_seq_lines_only": 706,
+      "n_tasks": 18
+    },
+    "b1_256k": {
+      "tier_id": "b1_256k",
+      "bg_blocks": 189,
+      "bucket_char_fracs": {
+        "git_history": 0.0802,
+        "docs": 0.1971,
+        "django": 0.3554,
+        "tests": 0.3673
+      },
+      "test_char_frac": 0.3673,
+      "unnumbered_chars": 1100307,
+      "unnumbered_sha256": "1c96e7fe61590035",
+      "seq_tagged_chars": 1101013,
+      "seq_tagged_sha256": "a39d66f6a6aa28c5",
+      "byte_diff_seq_lines_only": 706,
+      "n_tasks": 18
+    },
+    "b1_400k": {
+      "tier_id": "b1_400k",
+      "bg_blocks": 309,
+      "bucket_char_fracs": {
+        "git_history": 0.0779,
+        "docs": 0.2,
+        "django": 0.3516,
+        "tests": 0.3705
+      },
+      "test_char_frac": 0.3705,
+      "unnumbered_chars": 1690093,
+      "unnumbered_sha256": "b0dec633bb52e29f",
+      "seq_tagged_chars": 1690799,
+      "seq_tagged_sha256": "30f47521308c25c5",
+      "byte_diff_seq_lines_only": 706,
+      "n_tasks": 18
+    },
+    "b1_550k": {
+      "tier_id": "b1_550k",
+      "bg_blocks": 400,
+      "bucket_char_fracs": {
+        "git_history": 0.0839,
+        "docs": 0.2003,
+        "django": 0.35,
+        "tests": 0.3657
+      },
+      "test_char_frac": 0.3657,
+      "unnumbered_chars": 2350465,
+      "unnumbered_sha256": "36dae7a4928915e8",
+      "seq_tagged_chars": 2351171,
+      "seq_tagged_sha256": "6e4001365ada0ebe",
+      "byte_diff_seq_lines_only": 706,
+      "n_tasks": 18
+    },
+    "b1_795k": {
+      "tier_id": "b1_795k",
+      "bg_blocks": 520,
+      "bucket_char_fracs": {
+        "git_history": 0.0786,
+        "docs": 0.201,
+        "django": 0.3504,
+        "tests": 0.37
+      },
+      "test_char_frac": 0.37,
+      "unnumbered_chars": 3366801,
+      "unnumbered_sha256": "2a7b26fae11e013a",
+      "seq_tagged_chars": 3367507,
+      "seq_tagged_sha256": "43a5fd4581f02974",
+      "byte_diff_seq_lines_only": 706,
+      "n_tasks": 18
+    }
+  }
+}

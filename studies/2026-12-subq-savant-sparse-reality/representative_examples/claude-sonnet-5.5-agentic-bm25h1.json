@@ -1,0 +1,46 @@
+{
+  "arm_id": "claude-sonnet-5.5-agentic-bm25h1",
+  "request_template": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "hop1_retriever": "bm25_top20",
+    "hop2_retriever": "hybrid_bge_bm25_rrf_new20",
+    "hop1_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 512
+    },
+    "hop2_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "task_id": "arena_1m_contra_01",
+    "query": "Audit subsystem `AmberVault` for any contradiction between its documented rules and its committed changes."
+  },
+  "response_sample": {
+    "returned_model": "anthropic/claude-sonnet-5.5",
+    "hop1_raw": "{\"sufficient\": false, \"followup_queries\": [\"_fn_98b86ab5\", \"AmberVault CHG change record master key rotation previous key decryption window revocation\", \"AmberVault envelope encryption key overlap days revoke old key\"]}",
+    "followup_queries": [
+      "_fn_98b86ab5",
+      "AmberVault CHG change record master key rotation previous key decryption window revocation",
+      "AmberVault envelope encryption key overlap days revoke old key"
+    ],
+    "hop2_raw": "{\"verdict\":\"contradiction\",\"evidence_ids\":[\"DOC-30809ee9\",\"CHG-0051cbbb\"],\"rationale\":\"DOC-30809ee9 requires AmberVault (`_fn_98b86ab5`) to keep the previous master key accepted for decryption for at least 14 days after activation, but CHG-0051cbbb changes `_fn_98b86ab5` to purge the predecessor key synchronously during activation, so only the new key can decrypt immediately.\"}",
+    "parsed": {
+      "verdict": "contradiction",
+      "evidence_ids": [
+        "DOC-30809ee9",
+        "CHG-0051cbbb"
+      ],
+      "rationale": "DOC-30809ee9 requires AmberVault (`_fn_98b86ab5`) to keep the previous master key accepted for decryption for at least 14 days after activation, but CHG-0051cbbb changes `_fn_98b86ab5` to purge the predecessor key synchronously during activation, so only the new key can decrypt immediately."
+    },
+    "usage": {
+      "prompt_tokens": 31214,
+      "completion_tokens": 247,
+      "total_tokens": 31461
+    },
+    "wall_e2e_s": 3.349
+  }
+}

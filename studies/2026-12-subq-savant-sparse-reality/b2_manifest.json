@@ -1,0 +1,47 @@
+{
+  "study": "study2-v2.1-b2-symbol-following",
+  "seed": 20261209,
+  "django_commit": "5b0c26e7f6165433e212b27939e6e7940e0eb471",
+  "composition": {
+    "total_chars": 3315129,
+    "n_blocks": 344,
+    "composition_shares": {
+      "git_history": 0.0657,
+      "docs": 0.2837,
+      "django": 0.2772,
+      "tests": 0.3734
+    }
+  },
+  "cross_variant_controls": {
+    "same_chg_slot_between_variants": 0,
+    "same_verdict_per_subsystem_between_variants": 0
+  },
+  "variants": {
+    "b2_shuffled": {
+      "variant": "b2_shuffled",
+      "sha256": "362e26625c91192e",
+      "chars": 3327348,
+      "n_chunks": 2993,
+      "controls": {
+        "positional_kth_pair_hits": 0,
+        "text_handler_lookup_hits": 20,
+        "bm25_top20_spec_hits": 20,
+        "bm25_top40_spec_hits": 20,
+        "bm25_top40_patch_hits": 0
+      }
+    },
+    "b2_remapped": {
+      "variant": "b2_remapped",
+      "sha256": "9087d3b778b51b24",
+      "chars": 3327348,
+      "n_chunks": 2993,
+      "controls": {
+        "positional_kth_pair_hits": 0,
+        "text_handler_lookup_hits": 20,
+        "bm25_top20_spec_hits": 20,
+        "bm25_top40_spec_hits": 20,
+        "bm25_top40_patch_hits": 0
+      }
+    }
+  }
+}

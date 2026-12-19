@@ -45,8 +45,10 @@ def _fmt_num(v: float, unit: str = "") -> str:
         s = f"{v:.2f}".rstrip("0").rstrip(".")
     elif v == 0:
         s = "0"
-    else:
+    elif abs(v) >= 0.001:
         s = f"{v:.3f}".rstrip("0").rstrip(".")
+    else:
+        s = f"{v:.4f}".rstrip("0").rstrip(".")
     return f"{s}{unit}"
 
 

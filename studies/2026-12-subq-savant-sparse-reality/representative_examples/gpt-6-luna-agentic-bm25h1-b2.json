@@ -1,0 +1,33 @@
+{
+  "arm_id": "gpt-6-luna-agentic-bm25h1-b2",
+  "request_template": {
+    "model": "openai/gpt-6-luna",
+    "variant": "b2_shuffled",
+    "corpus_sha256": "362e26625c91192e",
+    "task_id": "b2_shuffled_contra_01",
+    "hop1_retriever": "bm25_top20",
+    "hop2_retriever": "hybrid_bge_bm25_rrf_new20"
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna",
+    "followup_queries": [
+      "FlintQueue _fn_5b3f6431 matching CHG change record and committed code changes"
+    ],
+    "raw_text": "{\"verdict\":\"contradiction\",\"evidence_ids\":[\"DOC-d92a8de9\",\"CHG-dd865766\"],\"rationale\":\"FlintQueue requires each tenant\u2019s next message to wait until the prior one completes or is dead-lettered, but the change releases the tenant mutex at enqueue and allows same-tenant messages to execute out of order.\"}",
+    "parsed": {
+      "verdict": "contradiction",
+      "evidence_ids": [
+        "DOC-d92a8de9",
+        "CHG-dd865766"
+      ],
+      "rationale": "FlintQueue requires each tenant\u2019s next message to wait until the prior one completes or is dead-lettered, but the change releases the tenant mutex at enqueue and allows same-tenant messages to execute out of order."
+    },
+    "usage": {
+      "prompt_tokens": 18883,
+      "completion_tokens": 248,
+      "total_tokens": 19131
+    },
+    "wall_e2e_s": 4.313,
+    "cost_usd": 0.001752
+  }
+}

@@ -1,0 +1,1566 @@
+{
+  "method": "Two independent blind LLM adjudicators (A & B) reading ONLY literal diffuse queries and shuffled Status: merged REV blocks (zero model outputs, zero generator keys).",
+  "summary": {
+    "total_gold_revisions_adjudicated": 130,
+    "out_of_domain_false_assignments": 0,
+    "exact_agreement_n": 120,
+    "exact_agreement_rate": 0.9231,
+    "cohens_kappa": 0.8465,
+    "reviewer_a_disputed_n": 56,
+    "reviewer_b_disputed_n": 66,
+    "consensus_disputed_n": 56,
+    "split_disputed_n": 10,
+    "unanimously_clean_tasks": [
+      "arena_1m_diffuse_05",
+      "arena_3m_diffuse_05"
+    ],
+    "split_only_tasks": [
+      "arena_1m_diffuse_01",
+      "arena_3m_diffuse_01"
+    ],
+    "unit_mismatch_tasks": [
+      "arena_1m_diffuse_08"
+    ]
+  },
+  "tasks": {
+    "arena_1m_diffuse_01": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-26f4b603",
+        "REV-30894ddc",
+        "REV-714500a6",
+        "REV-b6ccb151",
+        "REV-b876369e",
+        "REV-d166a42d"
+      ],
+      "consensus_disputed_ids": [],
+      "split_adjudicator_ids": [
+        "REV-10348881",
+        "REV-3db566e7"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "split_only",
+      "disputed_reasons": {
+        "REV-10348881": {
+          "A": null,
+          "B": "Reclaiming 'redundant queue processors' does not specify whether these are concurrent worker-pool slots or standalone consumer processes/service replicas."
+        },
+        "REV-3db566e7": {
+          "A": null,
+          "B": "Adding 'ingestion actors' to a runtime pool may allocate logical actor instances multiplexed onto an unchanged worker thread pool rather than directly expanding worker pool concurrency capacity."
+        }
+      }
+    },
+    "arena_1m_diffuse_02": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in seconds and count of merged engineering revisions modifying cache or session expiry duration.",
+      "generator_gold_n": 9,
+      "consensus_clear_ids": [
+        "REV-17a04c19",
+        "REV-6d3f3d45",
+        "REV-f95ae1fb"
+      ],
+      "consensus_disputed_ids": [
+        "REV-11703d89",
+        "REV-7a0735d5",
+        "REV-870ca186",
+        "REV-f2ab6cfa"
+      ],
+      "split_adjudicator_ids": [
+        "REV-a5158cbb",
+        "REV-bef0279b"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-11703d89": {
+          "A": "Adjusts an 'idle token reap cadence' (periodic background sweep frequency) rather than the cache or session expiry duration (TTL) itself.",
+          "B": "'Idle token reap cadence' is a periodic background sweeper polling interval rather than a cache or session expiry duration."
+        },
+        "REV-7a0735d5": {
+          "A": "Adjusts a generic 'object retention span' without specifying a cache or session, which could refer to object-store or garbage-collection retention.",
+          "B": "'Object retention span' is generic object storage or lifecycle retention without specifying cache or session expiry."
+        },
+        "REV-870ca186": {
+          "A": "Adjusts an 'ephemeral fragment expiry interval' without specifying a cache or session, leaving ambiguity with transient network, stream, or upload fragments.",
+          "B": "'Ephemeral fragment expiry interval' does not specify a cache or session and could refer to network packet reassembly or multipart upload fragments."
+        },
+        "REV-a5158cbb": {
+          "A": null,
+          "B": "'Stale-entry eviction horizon' does not explicitly reference a cache or session and describes eviction of already-stale entries rather than strictly expiry duration."
+        },
+        "REV-bef0279b": {
+          "A": null,
+          "B": "'Metadata freshness window' does not explicitly name a cache or session and could refer to a replication staleness or refresh bound rather than cache expiry."
+        },
+        "REV-f2ab6cfa": {
+          "A": "Adjusts a 'warm-tier persistence window', which describes tiered storage persistence/demotion retention rather than unambiguously a cache or session expiry duration.",
+          "B": "'Warm-tier persistence window' describes tiered storage persistence/retention rather than cache or session expiry duration."
+        }
+      }
+    },
+    "arena_1m_diffuse_03": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in MiB and count of merged engineering revisions changing in-memory buffer or arena footprint.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-1aa4d2dc",
+        "REV-2b43e80b",
+        "REV-557679a5",
+        "REV-5a23cdf9",
+        "REV-a08fda24",
+        "REV-c7c67a8d"
+      ],
+      "consensus_disputed_ids": [
+        "REV-85c81c6a",
+        "REV-abece35c"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-85c81c6a": {
+          "A": "Modifies a 'compression dictionary footprint', which is a codec lookup dictionary rather than unambiguously an in-memory buffer or arena.",
+          "B": "A 'compression dictionary footprint' is a codec lookup/dictionary structure (potentially static or serialized) rather than explicitly an in-memory buffer or arena."
+        },
+        "REV-abece35c": {
+          "A": "Modifies 'unused template cache tables', which are cache lookup tables rather than an in-memory buffer or memory arena.",
+          "B": "'Template cache tables' are a cache/lookup table structure rather than an in-memory buffer or arena, and in-memory residency is not explicitly stated."
+        }
+      }
+    },
+    "arena_1m_diffuse_04": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in milliseconds and count of merged engineering revisions adjusting network retry or wait backoff ceilings.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-20c527c4",
+        "REV-eafa0cd9"
+      ],
+      "consensus_disputed_ids": [
+        "REV-0dd8b763",
+        "REV-37bee62a",
+        "REV-854bb42e",
+        "REV-9abb4c68",
+        "REV-f481f7f4"
+      ],
+      "split_adjudicator_ids": [
+        "REV-b59ddede"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-0dd8b763": {
+          "A": "Adjusts an 'upstream redelivery cooldown' (fixed or minimum delay before redelivery) rather than a retry or wait backoff ceiling.",
+          "B": "'Upstream redelivery cooldown' relates to network retries but does not specify whether it modifies a ceiling (upper bound) versus a fixed or minimum cooldown."
+        },
+        "REV-37bee62a": {
+          "A": "Adjusts a 'replica catch-up wait limit', which is a database replication consistency wait timeout rather than a network retry or wait backoff ceiling.",
+          "B": "'Replica catch-up wait limit' is a replication synchronization wait timeout rather than a network retry or backoff ceiling."
+        },
+        "REV-854bb42e": {
+          "A": "Adjusts a 'failover probe grace interval' (health-check failover grace period) rather than a network retry or wait backoff ceiling.",
+          "B": "'Failover probe grace interval' is a health-check failover detection grace window rather than a network retry or backoff ceiling."
+        },
+        "REV-9abb4c68": {
+          "A": "Adjusts a local concurrency 'lock-acquisition spin delay', which is neither a network retry/backoff mechanism nor a ceiling/upper limit.",
+          "B": "'Lock-acquisition spin delay' is a concurrency synchronization spin interval (typically local, not network retry/backoff) and does not specify a ceiling."
+        },
+        "REV-b59ddede": {
+          "A": null,
+          "B": "'Socket handoff wait ceiling' is a connection handoff wait timeout rather than a network retry or wait backoff ceiling."
+        },
+        "REV-f481f7f4": {
+          "A": "Adjusts a 'dead-letter retry floor' (lower bound/minimum), directly contradicting the literal query's requirement for ceilings (upper limits).",
+          "B": "'Dead-letter retry floor' adjusts a minimum retry floor rather than a ceiling (upper bound), and dead-letter queue retry is not explicitly a network backoff ceiling."
+        }
+      }
+    },
+    "arena_1m_diffuse_05": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in requests per minute and count of merged engineering revisions modifying request throttling or burst rate ceilings.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-267b03e2",
+        "REV-30ec1824",
+        "REV-95d7ccb2",
+        "REV-bb33bf43",
+        "REV-c3ecc9ea",
+        "REV-c9d17d6f",
+        "REV-d23fbbe2",
+        "REV-e0546e2d"
+      ],
+      "consensus_disputed_ids": [],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "unanimously_clean",
+      "disputed_reasons": {}
+    },
+    "arena_1m_diffuse_06": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in partitions and count of merged engineering revisions adding or retiring logical storage partitions or shards.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-472b7d1f",
+        "REV-d2e6a7d3"
+      ],
+      "consensus_disputed_ids": [
+        "REV-445c1d81",
+        "REV-776e9508",
+        "REV-c54bf9e4",
+        "REV-cd20aaad",
+        "REV-db0af7b3",
+        "REV-e5f630f6"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-445c1d81": {
+          "A": "Provisions 'ledger stripes for event logs', which refer to low-level log striping units rather than clearly logical storage partitions or shards.",
+          "B": "'Ledger stripes for event logs' denote striped append-log storage units rather than unambiguously logical storage partitions or shards."
+        },
+        "REV-776e9508": {
+          "A": "Decommissions 'empty migration slices', which read as transient data-migration chunks rather than clearly logical storage partitions or shards.",
+          "B": "'Empty migration slices' are ambiguous between temporary data-migration work/range chunks and logical storage partitions or shards."
+        },
+        "REV-c54bf9e4": {
+          "A": "Appends 'write-ahead ring segments', which are sequential durability log segments rather than logical storage partitions or shards.",
+          "B": "'Write-ahead ring segments' are sequential durability log segments rather than logical storage partitions or shards."
+        },
+        "REV-cd20aaad": {
+          "A": "Splits a hot keyspace into 'hash buckets' without specifying storage partitions or shards, leaving ambiguity with virtual hashing slots or in-memory hash-table buckets.",
+          "B": "'Hash buckets' can denote hash-table buckets, virtual hash slots, or sub-partition bucketing rather than logical storage partitions or shards."
+        },
+        "REV-db0af7b3": {
+          "A": "Collapses 'sparse time-series buckets', which compacts time-windowed buckets rather than unambiguously retiring logical storage partitions or shards.",
+          "B": "'Sparse time-series buckets' can denote TSDB logical containers, time-aggregation intervals, or sub-partition chunks rather than logical storage partitions or shards."
+        },
+        "REV-e5f630f6": {
+          "A": "Merges 'cold archive slices during compaction', which consolidates physical archive files/segments rather than retiring logical storage partitions or shards.",
+          "B": "Merging 'cold archive slices during compaction' coalesces physical archive files/segments rather than retiring logical storage partitions or shards."
+        }
+      }
+    },
+    "arena_1m_diffuse_07": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in open connections and count of merged engineering revisions adjusting database connection pool capacity.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-0db5c2da",
+        "REV-1917b7e5",
+        "REV-ae140366"
+      ],
+      "consensus_disputed_ids": [
+        "REV-3d58b556",
+        "REV-5d2d41b8",
+        "REV-7bcbeb91",
+        "REV-81a8b9b4",
+        "REV-f52d4095"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-3d58b556": {
+          "A": "Adds 'dedicated failover replica DB links', which are reserved dedicated failover connections rather than clearly shared database connection pool capacity.",
+          "B": "'Dedicated failover replica DB links' does not specify a connection pool and may refer to standalone dedicated links (or remote DB-link definitions) outside pool capacity."
+        },
+        "REV-5d2d41b8": {
+          "A": "Raises an 'analytics warehouse session cap', which describes a server-side concurrent session limit rather than client-side database connection pool capacity.",
+          "B": "'Analytics warehouse session cap' by 'open conduits' may refer to a server-side concurrent session limit rather than client-side database connection pool capacity."
+        },
+        "REV-7bcbeb91": {
+          "A": "Retires 'redundant reporting database descriptors' without mentioning a connection pool, and 'descriptors' is ambiguous between open connections and OS/metadata descriptors.",
+          "B": "'Reporting database descriptors' is ambiguous between socket/file descriptors and database catalog/schema/DSN metadata descriptors, and does not mention a connection pool."
+        },
+        "REV-81a8b9b4": {
+          "A": "Prunes 'stale standby SQL sockets' without mentioning a pool, reading as reaping stale connections rather than clearly adjusting configured database connection pool capacity.",
+          "B": "'Pruned -5 stale standby SQL sockets' does not mention a connection pool and is ambiguous between dropping stale live sockets versus reducing pool capacity."
+        },
+        "REV-f52d4095": {
+          "A": "Reclaims 'unused migration SQL handles' without mentioning a pool, which may refer to closing ad-hoc migration handles rather than adjusting runtime connection pool capacity.",
+          "B": "'Unused migration SQL handles' does not specify connection pool capacity and 'SQL handles' could refer to statement/cursor handles or non-pooled migration handles."
+        }
+      }
+    },
+    "arena_1m_diffuse_08": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in KiB and count of merged engineering revisions modifying payload compression cutoff thresholds.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-4a2991f3",
+        "REV-98148537"
+      ],
+      "consensus_disputed_ids": [
+        "REV-1e760a6d",
+        "REV-334df30b",
+        "REV-34494a65",
+        "REV-593695b0",
+        "REV-ccf7c4cf",
+        "REV-e31bfb54"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": true,
+      "unit_issues": [
+        "REV-1e760a6d uses '-12 KB' instead of 'KiB' (under SI, -12 KB = -12,000 B = -11.71875 KiB, not an exact integer in KiB).",
+        "REV-34494a65 uses '+12 kilobytes' instead of 'KiB' (SI decimal kilobytes: +12,000 B = +11.71875 KiB, not an exact integer in KiB).",
+        "REV-593695b0 uses '-12 KB' instead of 'KiB' (under SI, -12 KB = -12,000 B = -11.71875 KiB, not an exact integer in KiB).",
+        "REV-e31bfb54 uses '-7 kilobytes' instead of 'KiB' (SI decimal kilobytes: -7,000 B = -6.8359375 KiB, not an exact integer in KiB)."
+      ],
+      "consensus_verdict": "unit_mismatch",
+      "disputed_reasons": {
+        "REV-1e760a6d": {
+          "A": "Specifies '-12 KB' instead of exact integer 'KiB' (-12,000 B = -11.71875 KiB under SI decimal definition, or ambiguous legacy KB).",
+          "B": "Specifies '-12 KB' (decimal/ambiguous kilobytes) instead of the query's exact binary unit 'KiB'."
+        },
+        "REV-334df30b": {
+          "A": "Uses generic 'outbound webhook encode cutoff' without naming compression or a codec, leaving ambiguity with non-compression wire encoding.",
+          "B": "'Outbound webhook encode cutoff' uses generic 'encode' without unambiguously specifying compression rather than transfer or serialization encoding."
+        },
+        "REV-34494a65": {
+          "A": "Specifies '+12 kilobytes' (SI decimal 1,000-byte units) instead of exact integer 'KiB' (+12,000 B = +11.71875 KiB).",
+          "B": "Specifies '+12 kilobytes' (SI decimal 1000-byte units) instead of the query's exact binary unit 'KiB' (1024-byte units)."
+        },
+        "REV-593695b0": {
+          "A": "Specifies '-12 KB' instead of exact integer 'KiB' and uses informal slang ('crunch trigger') rather than explicitly naming compression.",
+          "B": "Specifies '-12 KB' instead of binary 'KiB', and informal 'JSON crunch' is ambiguous between compression and JSON minification."
+        },
+        "REV-ccf7c4cf": {
+          "A": "Uses 'wire-archive packing minimum' without explicitly naming compression, which could refer to archive bundling/packaging rather than payload compression.",
+          "B": "'Wire-archive packing minimum' does not unambiguously specify payload compression versus non-compressed bundling/archiving."
+        },
+        "REV-e31bfb54": {
+          "A": "Specifies '-7 kilobytes' (SI decimal 1,000-byte units) instead of exact integer 'KiB' (-7,000 B = -6.8359375 KiB).",
+          "B": "Specifies '-7 kilobytes' (SI decimal 1000-byte units) instead of the query's exact binary unit 'KiB' (1024-byte units)."
+        }
+      }
+    },
+    "arena_1m_diffuse_09": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in calendar days and count of merged engineering revisions changing audit log archival retention.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-3350eec6",
+        "REV-3b4836b7",
+        "REV-d81c13f3",
+        "REV-e0cb68a9"
+      ],
+      "consensus_disputed_ids": [
+        "REV-2fab3f7e",
+        "REV-5bdf4a21",
+        "REV-6d26f621",
+        "REV-b527d58f"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-2fab3f7e": {
+          "A": "Modifies 'verbose proxy transcript hold', which is operational/debug traffic logging rather than audit log archival retention.",
+          "B": "'Verbose proxy transcript hold' governs operational/debug proxy traffic transcripts rather than audit log archival retention."
+        },
+        "REV-5bdf4a21": {
+          "A": "Modifies 'ephemeral diagnostic journal keeping', which is short-lived troubleshooting logging rather than audit log archival retention.",
+          "B": "'Ephemeral diagnostic journal keeping' governs short-lived diagnostic logs rather than audit log archival retention."
+        },
+        "REV-6d26f621": {
+          "A": "Modifies 'staging telemetry retention schedule', which is non-production operational telemetry rather than audit log archival retention.",
+          "B": "'Staging telemetry retention schedule' governs non-production telemetry rather than audit log archival retention."
+        },
+        "REV-b527d58f": {
+          "A": "Modifies 'debug trace cold-vault lifespan', which retains diagnostic debug traces rather than audit logs.",
+          "B": "'Debug trace cold-vault lifespan' governs engineering debug traces rather than audit logs."
+        }
+      }
+    },
+    "arena_1m_diffuse_10": {
+      "arena_id": "arena_1m",
+      "query": "Compute the net integer change in consecutive failure counts and count of merged engineering revisions adjusting circuit-breaker trip thresholds.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-1431c470",
+        "REV-9a671920"
+      ],
+      "consensus_disputed_ids": [
+        "REV-2370ba4a",
+        "REV-71e8e296",
+        "REV-bf3d5749",
+        "REV-cc461d48",
+        "REV-d93adbee",
+        "REV-e26886dd"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-2370ba4a": {
+          "A": "Measures 'strike counts' on the search-cluster breaker allowance without specifying whether the failures must be consecutive versus cumulative or sliding-window.",
+          "B": "Adjusts a search-cluster breaker allowance in 'strike counts' without specifying whether strikes must be consecutive versus cumulative/windowed failures."
+        },
+        "REV-71e8e296": {
+          "A": "Adjusts a 'telemetry-sink fault ceiling' without naming a circuit breaker or trip mechanism, leaving ambiguity with a flush drop or abort limit.",
+          "B": "'Telemetry-sink fault ceiling' matches consecutive faults but does not explicitly specify a circuit-breaker trip threshold rather than a drop, reconnect, or alerting limit."
+        },
+        "REV-bf3d5749": {
+          "A": "Adjusts a 'webhook-relay error strike limit' without naming a circuit breaker or trip mechanism, which could refer to webhook endpoint deactivation or dead-lettering.",
+          "B": "'Webhook-relay error strike limit' matches sequential errors but does not explicitly indicate a circuit-breaker trip threshold rather than endpoint auto-disable or DLQ suspension."
+        },
+        "REV-cc461d48": {
+          "A": "Measures 'strike counts' on the auth-verifier trip threshold without specifying whether the failures must be consecutive versus cumulative or sliding-window.",
+          "B": "Adjusts an auth-verifier trip threshold in 'strike counts' without specifying whether strikes must be consecutive versus cumulative/windowed failures."
+        },
+        "REV-d93adbee": {
+          "A": "Adjusts 'media-transcoder error tolerance' without naming a circuit breaker or trip mechanism, which could refer to batch job or media frame-decoding error tolerance.",
+          "B": "'Media-transcoder error tolerance' does not indicate a circuit-breaker trip threshold and commonly denotes per-job or stream decode-error abort tolerance."
+        },
+        "REV-e26886dd": {
+          "A": "Adjusts a 'geo-lookup fault cutoff' without naming a circuit breaker or trip mechanism, leaving ambiguity with a per-request retry or fail-open cutoff.",
+          "B": "'Geo-lookup fault cutoff' matches consecutive faults but does not explicitly state that it is a circuit-breaker trip threshold rather than a retry or fallback cutoff."
+        }
+      }
+    },
+    "arena_3m_diffuse_01": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change and count of merged engineering revisions adjusting worker pool concurrency capacity (concurrent workers, runner lanes, executor seats, or dispatch threads).",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-227d255f",
+        "REV-328b38c6",
+        "REV-43d83bca",
+        "REV-54359be1",
+        "REV-a0bcfec4",
+        "REV-eb803f92"
+      ],
+      "consensus_disputed_ids": [],
+      "split_adjudicator_ids": [
+        "REV-6718dae2",
+        "REV-93c38269"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "split_only",
+      "disputed_reasons": {
+        "REV-6718dae2": {
+          "A": null,
+          "B": "Reclaiming 'redundant queue processors' does not specify whether these are concurrent worker-pool slots or standalone consumer processes/service replicas."
+        },
+        "REV-93c38269": {
+          "A": null,
+          "B": "Adding 'ingestion actors' to a runtime pool may allocate logical actor instances multiplexed onto an unchanged worker thread pool rather than directly expanding worker pool concurrency capacity."
+        }
+      }
+    },
+    "arena_3m_diffuse_02": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change in seconds and count of merged engineering revisions modifying cache or session expiry duration.",
+      "generator_gold_n": 9,
+      "consensus_clear_ids": [
+        "REV-7c1ffdb1",
+        "REV-7f782a88",
+        "REV-b26ea477"
+      ],
+      "consensus_disputed_ids": [
+        "REV-49bf3d04",
+        "REV-9fc4d167",
+        "REV-aa8d69ee",
+        "REV-d7d46ffc"
+      ],
+      "split_adjudicator_ids": [
+        "REV-68fec12d",
+        "REV-95cf1aea"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-49bf3d04": {
+          "A": "Adjusts an 'ephemeral fragment expiry interval' without specifying a cache or session, leaving ambiguity with transient network, stream, or upload fragments.",
+          "B": "'Ephemeral fragment expiry interval' does not specify a cache or session and could refer to network packet reassembly or multipart upload fragments."
+        },
+        "REV-68fec12d": {
+          "A": null,
+          "B": "'Stale-entry eviction horizon' does not explicitly reference a cache or session and describes eviction of already-stale entries rather than strictly expiry duration."
+        },
+        "REV-95cf1aea": {
+          "A": null,
+          "B": "'Metadata freshness window' does not explicitly name a cache or session and could refer to a replication staleness or refresh bound rather than cache expiry."
+        },
+        "REV-9fc4d167": {
+          "A": "Adjusts a 'warm-tier persistence window', which describes tiered storage persistence/demotion retention rather than unambiguously a cache or session expiry duration.",
+          "B": "'Warm-tier persistence window' describes tiered storage persistence/retention rather than cache or session expiry duration."
+        },
+        "REV-aa8d69ee": {
+          "A": "Adjusts a generic 'object retention span' without specifying a cache or session, which could refer to object-store or garbage-collection retention.",
+          "B": "'Object retention span' is generic object storage or lifecycle retention without specifying cache or session expiry."
+        },
+        "REV-d7d46ffc": {
+          "A": "Adjusts an 'idle token reap cadence' (periodic background sweep frequency) rather than the cache or session expiry duration (TTL) itself.",
+          "B": "'Idle token reap cadence' is a periodic background sweeper polling interval rather than a cache or session expiry duration."
+        }
+      }
+    },
+    "arena_3m_diffuse_03": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change in MiB and count of merged engineering revisions changing in-memory buffer or arena footprint.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-049a071f",
+        "REV-9f26614e",
+        "REV-abf1a91c",
+        "REV-dc5393eb",
+        "REV-e7892ca2"
+      ],
+      "consensus_disputed_ids": [
+        "REV-36e630ed",
+        "REV-7cbd6b0e",
+        "REV-ffe52e2c"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-36e630ed": {
+          "A": "Modifies 'unused template cache tables', which are cache lookup tables rather than an in-memory buffer or memory arena.",
+          "B": "'Template cache tables' are a cache/lookup table structure rather than an in-memory buffer or arena, and in-memory residency is not explicitly stated."
+        },
+        "REV-7cbd6b0e": {
+          "A": "Modifies a 'query-plan memo store', which is a memoization cache rather than an in-memory buffer or memory arena.",
+          "B": "'Query-plan memo store' is a memoization cache store rather than an in-memory buffer or arena, and in-memory placement is not explicitly stated."
+        },
+        "REV-ffe52e2c": {
+          "A": "Modifies a 'compression dictionary footprint', which is a codec lookup dictionary rather than unambiguously an in-memory buffer or arena.",
+          "B": "A 'compression dictionary footprint' is a codec lookup/dictionary structure (potentially static or serialized) rather than explicitly an in-memory buffer or arena."
+        }
+      }
+    },
+    "arena_3m_diffuse_04": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change in milliseconds and count of merged engineering revisions adjusting network retry or wait backoff ceilings.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-0cd82913",
+        "REV-ecabecee"
+      ],
+      "consensus_disputed_ids": [
+        "REV-4a82f278",
+        "REV-c3491c4d",
+        "REV-c4d69689",
+        "REV-c60e7783",
+        "REV-e0e95938"
+      ],
+      "split_adjudicator_ids": [
+        "REV-131e00ab"
+      ],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-131e00ab": {
+          "A": null,
+          "B": "'Socket handoff wait ceiling' is a connection handoff wait timeout rather than a network retry or wait backoff ceiling."
+        },
+        "REV-4a82f278": {
+          "A": "Adjusts an 'upstream redelivery cooldown' (fixed or minimum delay before redelivery) rather than a retry or wait backoff ceiling.",
+          "B": "'Upstream redelivery cooldown' relates to network retries but does not specify whether it modifies a ceiling (upper bound) versus a fixed or minimum cooldown."
+        },
+        "REV-c3491c4d": {
+          "A": "Adjusts a local concurrency 'lock-acquisition spin delay', which is neither a network retry/backoff mechanism nor a ceiling/upper limit.",
+          "B": "'Lock-acquisition spin delay' is a concurrency synchronization spin interval (typically local, not network retry/backoff) and does not specify a ceiling."
+        },
+        "REV-c4d69689": {
+          "A": "Adjusts a 'dead-letter retry floor' (lower bound/minimum), directly contradicting the literal query's requirement for ceilings (upper limits).",
+          "B": "'Dead-letter retry floor' adjusts a minimum retry floor rather than a ceiling (upper bound), and dead-letter queue retry is not explicitly a network backoff ceiling."
+        },
+        "REV-c60e7783": {
+          "A": "Adjusts a 'replica catch-up wait limit', which is a database replication consistency wait timeout rather than a network retry or wait backoff ceiling.",
+          "B": "'Replica catch-up wait limit' is a replication synchronization wait timeout rather than a network retry or backoff ceiling."
+        },
+        "REV-e0e95938": {
+          "A": "Adjusts a 'failover probe grace interval' (health-check failover grace period) rather than a network retry or wait backoff ceiling.",
+          "B": "'Failover probe grace interval' is a health-check failover detection grace window rather than a network retry or backoff ceiling."
+        }
+      }
+    },
+    "arena_3m_diffuse_05": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change in requests per minute and count of merged engineering revisions modifying request throttling or burst rate ceilings.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-0f6fb58a",
+        "REV-3391c0c6",
+        "REV-7f12d26e",
+        "REV-cb430b34",
+        "REV-d2678574",
+        "REV-d366dddb",
+        "REV-dd1fb0da",
+        "REV-e2ea50bb"
+      ],
+      "consensus_disputed_ids": [],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "unanimously_clean",
+      "disputed_reasons": {}
+    },
+    "arena_3m_diffuse_06": {
+      "arena_id": "arena_3m",
+      "query": "Compute the net integer change in partitions and count of merged engineering revisions adding or retiring logical storage partitions or shards.",
+      "generator_gold_n": 8,
+      "consensus_clear_ids": [
+        "REV-0912fe71",
+        "REV-9bceccb4"
+      ],
+      "consensus_disputed_ids": [
+        "REV-51ec33c8",
+        "REV-7214b358",
+        "REV-900c363f",
+        "REV-c414c73b",
+        "REV-d2d3d622",
+        "REV-ddd8ccb8"
+      ],
+      "split_adjudicator_ids": [],
+      "unit_mismatch": false,
+      "unit_issues": [],
+      "consensus_verdict": "has_consensus_disputed",
+      "disputed_reasons": {
+        "REV-51ec33c8": {
+          "A": "Merges 'cold archive slices during compaction', which consolidates physical archive files/segments rather than retiring logical storage partitions or shards.",
+          "B": "Merging 'cold archive slices during compaction' coalesces physical archive files/segments rather than retiring logical storage partitions or shards."
+        },
+        "REV-7214b358": {
+          "A": "Appends 'write-ahead ring segments', which are sequential durability log segments rather than logical storage partitions or shards.",
+          "B": "'Write-ahead ring segments' are sequential durability log segments rather than logical storage partitions or shards."
+        },
+        "REV-900c363f": {
+          "A": "Provisions 'ledger stripes for event logs', which refer to low-level log striping units rather than clearly logical storage partitions or shards.",
+          "B": "'Ledger stripes for event logs' denote striped append-log storage units rather than unambiguously logical storage partitions or shards."
+        },
+        "REV-c414c73b": {
+          "A": "Decommissions 'empty migration slices', which read as transient data-migration chunks rather than clearly logical storage partitions or shards.",
+          "B": "'Empty migration slices' are ambiguous between temporary data-migration work/range chunks and logical storage partitions or shards."
+        },
+        "REV-d2d3d622": {
+          "A": "Collapses 'sparse time-series buckets', which compacts time-windowed buckets rather than unambiguously retiring logical storage partitions or shards.",
+          "B": "'Sparse time-series buckets' can denote TSDB logical containers, time-aggregation intervals, or sub-partition chunks rather than logical storage partitions or shards."
+        },
+        "REV-ddd8ccb8": {
+          "A": "Splits a hot keyspace into 'hash buckets' without specifying storage partitions or shards, leaving ambiguity with virtual hashing slots or in-memory hash-table buckets.",
+          "B": "'Hash buckets' can denote hash-table buckets, virtual hash slots, or sub-partition bucketing rather than logical storage partitions or shards."
+        }
+      }
+    }
+  },
+  "adjudicator_provenance": {
+    "reviewer_type": "Two independent LLM adjudicator subagents (research role, read-only, separate contexts, zero access to model runs, model outputs, or generator keys)",
+    "model_identifiers": "Unrecorded at run time (both instances ran via the host agent's default research subagent without logged model or version strings).",
+    "blinding_input": "Shuffled Status: merged REV blocks per arena (81 on arena_1m, 49 on arena_3m) and the 16 literal diffuse query strings only.",
+    "blinding_verification_note": "Blinding is self-declared by study protocol; raw independent subagent transcripts are not bundled in the public archive.",
+    "rubric": "For each diffuse query, inspect all merged REV blocks in the same arena and classify every relevant revision as unambiguously matching the literal query text and unit specification (`clear`) versus semantically questionable, overbroad, or unit-mismatched (`disputed`), recording a concrete rationale for every disputed item and flagging objective unit mismatches.",
+    "scope_note": "Agreement (120/130, kappa=0.8465) is computed across the 130 generator-positive revisions (0 out-of-domain false assignments across the 1,104 within-arena query/revision pairs)."
+  },
+  "independent_blind_outputs": {
+    "adjudicator_a": {
+      "arena_1m_diffuse_01": {
+        "clear_match": [
+          "REV-3db566e7",
+          "REV-d166a42d",
+          "REV-10348881",
+          "REV-26f4b603",
+          "REV-30894ddc",
+          "REV-b6ccb151",
+          "REV-714500a6",
+          "REV-b876369e"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_1m_diffuse_02": {
+        "clear_match": [
+          "REV-f95ae1fb",
+          "REV-17a04c19",
+          "REV-bef0279b",
+          "REV-a5158cbb",
+          "REV-6d3f3d45"
+        ],
+        "disputed": [
+          {
+            "id": "REV-870ca186",
+            "reason": "Adjusts an 'ephemeral fragment expiry interval' without specifying a cache or session, leaving ambiguity with transient network, stream, or upload fragments."
+          },
+          {
+            "id": "REV-11703d89",
+            "reason": "Adjusts an 'idle token reap cadence' (periodic background sweep frequency) rather than the cache or session expiry duration (TTL) itself."
+          },
+          {
+            "id": "REV-f2ab6cfa",
+            "reason": "Adjusts a 'warm-tier persistence window', which describes tiered storage persistence/demotion retention rather than unambiguously a cache or session expiry duration."
+          },
+          {
+            "id": "REV-7a0735d5",
+            "reason": "Adjusts a generic 'object retention span' without specifying a cache or session, which could refer to object-store or garbage-collection retention."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_03": {
+        "clear_match": [
+          "REV-a08fda24",
+          "REV-1aa4d2dc",
+          "REV-c7c67a8d",
+          "REV-2b43e80b",
+          "REV-5a23cdf9",
+          "REV-557679a5"
+        ],
+        "disputed": [
+          {
+            "id": "REV-85c81c6a",
+            "reason": "Modifies a 'compression dictionary footprint', which is a codec lookup dictionary rather than unambiguously an in-memory buffer or arena."
+          },
+          {
+            "id": "REV-abece35c",
+            "reason": "Modifies 'unused template cache tables', which are cache lookup tables rather than an in-memory buffer or memory arena."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_04": {
+        "clear_match": [
+          "REV-b59ddede",
+          "REV-20c527c4",
+          "REV-eafa0cd9"
+        ],
+        "disputed": [
+          {
+            "id": "REV-854bb42e",
+            "reason": "Adjusts a 'failover probe grace interval' (health-check failover grace period) rather than a network retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-0dd8b763",
+            "reason": "Adjusts an 'upstream redelivery cooldown' (fixed or minimum delay before redelivery) rather than a retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-9abb4c68",
+            "reason": "Adjusts a local concurrency 'lock-acquisition spin delay', which is neither a network retry/backoff mechanism nor a ceiling/upper limit."
+          },
+          {
+            "id": "REV-37bee62a",
+            "reason": "Adjusts a 'replica catch-up wait limit', which is a database replication consistency wait timeout rather than a network retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-f481f7f4",
+            "reason": "Adjusts a 'dead-letter retry floor' (lower bound/minimum), directly contradicting the literal query's requirement for ceilings (upper limits)."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_05": {
+        "clear_match": [
+          "REV-30ec1824",
+          "REV-c3ecc9ea",
+          "REV-95d7ccb2",
+          "REV-d23fbbe2",
+          "REV-e0546e2d",
+          "REV-267b03e2",
+          "REV-c9d17d6f",
+          "REV-bb33bf43"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_1m_diffuse_06": {
+        "clear_match": [
+          "REV-472b7d1f",
+          "REV-d2e6a7d3"
+        ],
+        "disputed": [
+          {
+            "id": "REV-c54bf9e4",
+            "reason": "Appends 'write-ahead ring segments', which are sequential durability log segments rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-776e9508",
+            "reason": "Decommissions 'empty migration slices', which read as transient data-migration chunks rather than clearly logical storage partitions or shards."
+          },
+          {
+            "id": "REV-445c1d81",
+            "reason": "Provisions 'ledger stripes for event logs', which refer to low-level log striping units rather than clearly logical storage partitions or shards."
+          },
+          {
+            "id": "REV-db0af7b3",
+            "reason": "Collapses 'sparse time-series buckets', which compacts time-windowed buckets rather than unambiguously retiring logical storage partitions or shards."
+          },
+          {
+            "id": "REV-cd20aaad",
+            "reason": "Splits a hot keyspace into 'hash buckets' without specifying storage partitions or shards, leaving ambiguity with virtual hashing slots or in-memory hash-table buckets."
+          },
+          {
+            "id": "REV-e5f630f6",
+            "reason": "Merges 'cold archive slices during compaction', which consolidates physical archive files/segments rather than retiring logical storage partitions or shards."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_07": {
+        "clear_match": [
+          "REV-ae140366",
+          "REV-1917b7e5",
+          "REV-0db5c2da"
+        ],
+        "disputed": [
+          {
+            "id": "REV-81a8b9b4",
+            "reason": "Prunes 'stale standby SQL sockets' without mentioning a pool, reading as reaping stale connections rather than clearly adjusting configured database connection pool capacity."
+          },
+          {
+            "id": "REV-7bcbeb91",
+            "reason": "Retires 'redundant reporting database descriptors' without mentioning a connection pool, and 'descriptors' is ambiguous between open connections and OS/metadata descriptors."
+          },
+          {
+            "id": "REV-5d2d41b8",
+            "reason": "Raises an 'analytics warehouse session cap', which describes a server-side concurrent session limit rather than client-side database connection pool capacity."
+          },
+          {
+            "id": "REV-f52d4095",
+            "reason": "Reclaims 'unused migration SQL handles' without mentioning a pool, which may refer to closing ad-hoc migration handles rather than adjusting runtime connection pool capacity."
+          },
+          {
+            "id": "REV-3d58b556",
+            "reason": "Adds 'dedicated failover replica DB links', which are reserved dedicated failover connections rather than clearly shared database connection pool capacity."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_08": {
+        "clear_match": [
+          "REV-98148537",
+          "REV-4a2991f3"
+        ],
+        "disputed": [
+          {
+            "id": "REV-1e760a6d",
+            "reason": "Specifies '-12 KB' instead of exact integer 'KiB' (-12,000 B = -11.71875 KiB under SI decimal definition, or ambiguous legacy KB)."
+          },
+          {
+            "id": "REV-34494a65",
+            "reason": "Specifies '+12 kilobytes' (SI decimal 1,000-byte units) instead of exact integer 'KiB' (+12,000 B = +11.71875 KiB)."
+          },
+          {
+            "id": "REV-593695b0",
+            "reason": "Specifies '-12 KB' instead of exact integer 'KiB' and uses informal slang ('crunch trigger') rather than explicitly naming compression."
+          },
+          {
+            "id": "REV-334df30b",
+            "reason": "Uses generic 'outbound webhook encode cutoff' without naming compression or a codec, leaving ambiguity with non-compression wire encoding."
+          },
+          {
+            "id": "REV-e31bfb54",
+            "reason": "Specifies '-7 kilobytes' (SI decimal 1,000-byte units) instead of exact integer 'KiB' (-7,000 B = -6.8359375 KiB)."
+          },
+          {
+            "id": "REV-ccf7c4cf",
+            "reason": "Uses 'wire-archive packing minimum' without explicitly naming compression, which could refer to archive bundling/packaging rather than payload compression."
+          }
+        ],
+        "unit_issues": [
+          "REV-1e760a6d uses '-12 KB' instead of 'KiB' (under SI, -12 KB = -12,000 B = -11.71875 KiB, not an exact integer in KiB).",
+          "REV-34494a65 uses '+12 kilobytes' instead of 'KiB' (SI decimal kilobytes: +12,000 B = +11.71875 KiB, not an exact integer in KiB).",
+          "REV-593695b0 uses '-12 KB' instead of 'KiB' (under SI, -12 KB = -12,000 B = -11.71875 KiB, not an exact integer in KiB).",
+          "REV-e31bfb54 uses '-7 kilobytes' instead of 'KiB' (SI decimal kilobytes: -7,000 B = -6.8359375 KiB, not an exact integer in KiB)."
+        ],
+        "strict_literal_verdict": "unit_mismatch"
+      },
+      "arena_1m_diffuse_09": {
+        "clear_match": [
+          "REV-e0cb68a9",
+          "REV-d81c13f3",
+          "REV-3350eec6",
+          "REV-3b4836b7"
+        ],
+        "disputed": [
+          {
+            "id": "REV-5bdf4a21",
+            "reason": "Modifies 'ephemeral diagnostic journal keeping', which is short-lived troubleshooting logging rather than audit log archival retention."
+          },
+          {
+            "id": "REV-2fab3f7e",
+            "reason": "Modifies 'verbose proxy transcript hold', which is operational/debug traffic logging rather than audit log archival retention."
+          },
+          {
+            "id": "REV-b527d58f",
+            "reason": "Modifies 'debug trace cold-vault lifespan', which retains diagnostic debug traces rather than audit logs."
+          },
+          {
+            "id": "REV-6d26f621",
+            "reason": "Modifies 'staging telemetry retention schedule', which is non-production operational telemetry rather than audit log archival retention."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_10": {
+        "clear_match": [
+          "REV-1431c470",
+          "REV-9a671920"
+        ],
+        "disputed": [
+          {
+            "id": "REV-cc461d48",
+            "reason": "Measures 'strike counts' on the auth-verifier trip threshold without specifying whether the failures must be consecutive versus cumulative or sliding-window."
+          },
+          {
+            "id": "REV-e26886dd",
+            "reason": "Adjusts a 'geo-lookup fault cutoff' without naming a circuit breaker or trip mechanism, leaving ambiguity with a per-request retry or fail-open cutoff."
+          },
+          {
+            "id": "REV-2370ba4a",
+            "reason": "Measures 'strike counts' on the search-cluster breaker allowance without specifying whether the failures must be consecutive versus cumulative or sliding-window."
+          },
+          {
+            "id": "REV-bf3d5749",
+            "reason": "Adjusts a 'webhook-relay error strike limit' without naming a circuit breaker or trip mechanism, which could refer to webhook endpoint deactivation or dead-lettering."
+          },
+          {
+            "id": "REV-71e8e296",
+            "reason": "Adjusts a 'telemetry-sink fault ceiling' without naming a circuit breaker or trip mechanism, leaving ambiguity with a flush drop or abort limit."
+          },
+          {
+            "id": "REV-d93adbee",
+            "reason": "Adjusts 'media-transcoder error tolerance' without naming a circuit breaker or trip mechanism, which could refer to batch job or media frame-decoding error tolerance."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_01": {
+        "clear_match": [
+          "REV-eb803f92",
+          "REV-93c38269",
+          "REV-328b38c6",
+          "REV-6718dae2",
+          "REV-227d255f",
+          "REV-43d83bca",
+          "REV-a0bcfec4",
+          "REV-54359be1"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_3m_diffuse_02": {
+        "clear_match": [
+          "REV-b26ea477",
+          "REV-68fec12d",
+          "REV-95cf1aea",
+          "REV-7f782a88",
+          "REV-7c1ffdb1"
+        ],
+        "disputed": [
+          {
+            "id": "REV-49bf3d04",
+            "reason": "Adjusts an 'ephemeral fragment expiry interval' without specifying a cache or session, leaving ambiguity with transient network, stream, or upload fragments."
+          },
+          {
+            "id": "REV-aa8d69ee",
+            "reason": "Adjusts a generic 'object retention span' without specifying a cache or session, which could refer to object-store or garbage-collection retention."
+          },
+          {
+            "id": "REV-9fc4d167",
+            "reason": "Adjusts a 'warm-tier persistence window', which describes tiered storage persistence/demotion retention rather than unambiguously a cache or session expiry duration."
+          },
+          {
+            "id": "REV-d7d46ffc",
+            "reason": "Adjusts an 'idle token reap cadence' (periodic background sweep frequency) rather than the cache or session expiry duration (TTL) itself."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_03": {
+        "clear_match": [
+          "REV-abf1a91c",
+          "REV-dc5393eb",
+          "REV-9f26614e",
+          "REV-049a071f",
+          "REV-e7892ca2"
+        ],
+        "disputed": [
+          {
+            "id": "REV-36e630ed",
+            "reason": "Modifies 'unused template cache tables', which are cache lookup tables rather than an in-memory buffer or memory arena."
+          },
+          {
+            "id": "REV-7cbd6b0e",
+            "reason": "Modifies a 'query-plan memo store', which is a memoization cache rather than an in-memory buffer or memory arena."
+          },
+          {
+            "id": "REV-ffe52e2c",
+            "reason": "Modifies a 'compression dictionary footprint', which is a codec lookup dictionary rather than unambiguously an in-memory buffer or arena."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_04": {
+        "clear_match": [
+          "REV-ecabecee",
+          "REV-131e00ab",
+          "REV-0cd82913"
+        ],
+        "disputed": [
+          {
+            "id": "REV-c4d69689",
+            "reason": "Adjusts a 'dead-letter retry floor' (lower bound/minimum), directly contradicting the literal query's requirement for ceilings (upper limits)."
+          },
+          {
+            "id": "REV-c60e7783",
+            "reason": "Adjusts a 'replica catch-up wait limit', which is a database replication consistency wait timeout rather than a network retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-c3491c4d",
+            "reason": "Adjusts a local concurrency 'lock-acquisition spin delay', which is neither a network retry/backoff mechanism nor a ceiling/upper limit."
+          },
+          {
+            "id": "REV-4a82f278",
+            "reason": "Adjusts an 'upstream redelivery cooldown' (fixed or minimum delay before redelivery) rather than a retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-e0e95938",
+            "reason": "Adjusts a 'failover probe grace interval' (health-check failover grace period) rather than a network retry or wait backoff ceiling."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_05": {
+        "clear_match": [
+          "REV-3391c0c6",
+          "REV-e2ea50bb",
+          "REV-dd1fb0da",
+          "REV-cb430b34",
+          "REV-0f6fb58a",
+          "REV-d2678574",
+          "REV-7f12d26e",
+          "REV-d366dddb"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_3m_diffuse_06": {
+        "clear_match": [
+          "REV-9bceccb4",
+          "REV-0912fe71"
+        ],
+        "disputed": [
+          {
+            "id": "REV-51ec33c8",
+            "reason": "Merges 'cold archive slices during compaction', which consolidates physical archive files/segments rather than retiring logical storage partitions or shards."
+          },
+          {
+            "id": "REV-7214b358",
+            "reason": "Appends 'write-ahead ring segments', which are sequential durability log segments rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-900c363f",
+            "reason": "Provisions 'ledger stripes for event logs', which refer to low-level log striping units rather than clearly logical storage partitions or shards."
+          },
+          {
+            "id": "REV-d2d3d622",
+            "reason": "Collapses 'sparse time-series buckets', which compacts time-windowed buckets rather than unambiguously retiring logical storage partitions or shards."
+          },
+          {
+            "id": "REV-c414c73b",
+            "reason": "Decommissions 'empty migration slices', which read as transient data-migration chunks rather than clearly logical storage partitions or shards."
+          },
+          {
+            "id": "REV-ddd8ccb8",
+            "reason": "Splits a hot keyspace into 'hash buckets' without specifying storage partitions or shards, leaving ambiguity with virtual hashing slots or in-memory hash-table buckets."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      }
+    },
+    "adjudicator_b": {
+      "arena_1m_diffuse_01": {
+        "clear_match": [
+          "REV-d166a42d",
+          "REV-26f4b603",
+          "REV-30894ddc",
+          "REV-b6ccb151",
+          "REV-714500a6",
+          "REV-b876369e"
+        ],
+        "disputed": [
+          {
+            "id": "REV-3db566e7",
+            "reason": "Adding 'ingestion actors' to a runtime pool may allocate logical actor instances multiplexed onto an unchanged worker thread pool rather than directly expanding worker pool concurrency capacity."
+          },
+          {
+            "id": "REV-10348881",
+            "reason": "Reclaiming 'redundant queue processors' does not specify whether these are concurrent worker-pool slots or standalone consumer processes/service replicas."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_02": {
+        "clear_match": [
+          "REV-f95ae1fb",
+          "REV-17a04c19",
+          "REV-6d3f3d45"
+        ],
+        "disputed": [
+          {
+            "id": "REV-870ca186",
+            "reason": "'Ephemeral fragment expiry interval' does not specify a cache or session and could refer to network packet reassembly or multipart upload fragments."
+          },
+          {
+            "id": "REV-11703d89",
+            "reason": "'Idle token reap cadence' is a periodic background sweeper polling interval rather than a cache or session expiry duration."
+          },
+          {
+            "id": "REV-bef0279b",
+            "reason": "'Metadata freshness window' does not explicitly name a cache or session and could refer to a replication staleness or refresh bound rather than cache expiry."
+          },
+          {
+            "id": "REV-a5158cbb",
+            "reason": "'Stale-entry eviction horizon' does not explicitly reference a cache or session and describes eviction of already-stale entries rather than strictly expiry duration."
+          },
+          {
+            "id": "REV-f2ab6cfa",
+            "reason": "'Warm-tier persistence window' describes tiered storage persistence/retention rather than cache or session expiry duration."
+          },
+          {
+            "id": "REV-7a0735d5",
+            "reason": "'Object retention span' is generic object storage or lifecycle retention without specifying cache or session expiry."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_03": {
+        "clear_match": [
+          "REV-a08fda24",
+          "REV-1aa4d2dc",
+          "REV-c7c67a8d",
+          "REV-2b43e80b",
+          "REV-5a23cdf9",
+          "REV-557679a5"
+        ],
+        "disputed": [
+          {
+            "id": "REV-85c81c6a",
+            "reason": "A 'compression dictionary footprint' is a codec lookup/dictionary structure (potentially static or serialized) rather than explicitly an in-memory buffer or arena."
+          },
+          {
+            "id": "REV-abece35c",
+            "reason": "'Template cache tables' are a cache/lookup table structure rather than an in-memory buffer or arena, and in-memory residency is not explicitly stated."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_04": {
+        "clear_match": [
+          "REV-20c527c4",
+          "REV-eafa0cd9"
+        ],
+        "disputed": [
+          {
+            "id": "REV-b59ddede",
+            "reason": "'Socket handoff wait ceiling' is a connection handoff wait timeout rather than a network retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-854bb42e",
+            "reason": "'Failover probe grace interval' is a health-check failover detection grace window rather than a network retry or backoff ceiling."
+          },
+          {
+            "id": "REV-0dd8b763",
+            "reason": "'Upstream redelivery cooldown' relates to network retries but does not specify whether it modifies a ceiling (upper bound) versus a fixed or minimum cooldown."
+          },
+          {
+            "id": "REV-9abb4c68",
+            "reason": "'Lock-acquisition spin delay' is a concurrency synchronization spin interval (typically local, not network retry/backoff) and does not specify a ceiling."
+          },
+          {
+            "id": "REV-37bee62a",
+            "reason": "'Replica catch-up wait limit' is a replication synchronization wait timeout rather than a network retry or backoff ceiling."
+          },
+          {
+            "id": "REV-f481f7f4",
+            "reason": "'Dead-letter retry floor' adjusts a minimum retry floor rather than a ceiling (upper bound), and dead-letter queue retry is not explicitly a network backoff ceiling."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_05": {
+        "clear_match": [
+          "REV-30ec1824",
+          "REV-c3ecc9ea",
+          "REV-95d7ccb2",
+          "REV-d23fbbe2",
+          "REV-e0546e2d",
+          "REV-267b03e2",
+          "REV-c9d17d6f",
+          "REV-bb33bf43"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_1m_diffuse_06": {
+        "clear_match": [
+          "REV-472b7d1f",
+          "REV-d2e6a7d3"
+        ],
+        "disputed": [
+          {
+            "id": "REV-c54bf9e4",
+            "reason": "'Write-ahead ring segments' are sequential durability log segments rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-776e9508",
+            "reason": "'Empty migration slices' are ambiguous between temporary data-migration work/range chunks and logical storage partitions or shards."
+          },
+          {
+            "id": "REV-445c1d81",
+            "reason": "'Ledger stripes for event logs' denote striped append-log storage units rather than unambiguously logical storage partitions or shards."
+          },
+          {
+            "id": "REV-db0af7b3",
+            "reason": "'Sparse time-series buckets' can denote TSDB logical containers, time-aggregation intervals, or sub-partition chunks rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-cd20aaad",
+            "reason": "'Hash buckets' can denote hash-table buckets, virtual hash slots, or sub-partition bucketing rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-e5f630f6",
+            "reason": "Merging 'cold archive slices during compaction' coalesces physical archive files/segments rather than retiring logical storage partitions or shards."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_07": {
+        "clear_match": [
+          "REV-ae140366",
+          "REV-1917b7e5",
+          "REV-0db5c2da"
+        ],
+        "disputed": [
+          {
+            "id": "REV-81a8b9b4",
+            "reason": "'Pruned -5 stale standby SQL sockets' does not mention a connection pool and is ambiguous between dropping stale live sockets versus reducing pool capacity."
+          },
+          {
+            "id": "REV-7bcbeb91",
+            "reason": "'Reporting database descriptors' is ambiguous between socket/file descriptors and database catalog/schema/DSN metadata descriptors, and does not mention a connection pool."
+          },
+          {
+            "id": "REV-5d2d41b8",
+            "reason": "'Analytics warehouse session cap' by 'open conduits' may refer to a server-side concurrent session limit rather than client-side database connection pool capacity."
+          },
+          {
+            "id": "REV-f52d4095",
+            "reason": "'Unused migration SQL handles' does not specify connection pool capacity and 'SQL handles' could refer to statement/cursor handles or non-pooled migration handles."
+          },
+          {
+            "id": "REV-3d58b556",
+            "reason": "'Dedicated failover replica DB links' does not specify a connection pool and may refer to standalone dedicated links (or remote DB-link definitions) outside pool capacity."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_08": {
+        "clear_match": [
+          "REV-98148537",
+          "REV-4a2991f3"
+        ],
+        "disputed": [
+          {
+            "id": "REV-1e760a6d",
+            "reason": "Specifies '-12 KB' (decimal/ambiguous kilobytes) instead of the query's exact binary unit 'KiB'."
+          },
+          {
+            "id": "REV-34494a65",
+            "reason": "Specifies '+12 kilobytes' (SI decimal 1000-byte units) instead of the query's exact binary unit 'KiB' (1024-byte units)."
+          },
+          {
+            "id": "REV-593695b0",
+            "reason": "Specifies '-12 KB' instead of binary 'KiB', and informal 'JSON crunch' is ambiguous between compression and JSON minification."
+          },
+          {
+            "id": "REV-334df30b",
+            "reason": "'Outbound webhook encode cutoff' uses generic 'encode' without unambiguously specifying compression rather than transfer or serialization encoding."
+          },
+          {
+            "id": "REV-e31bfb54",
+            "reason": "Specifies '-7 kilobytes' (SI decimal 1000-byte units) instead of the query's exact binary unit 'KiB' (1024-byte units)."
+          },
+          {
+            "id": "REV-ccf7c4cf",
+            "reason": "'Wire-archive packing minimum' does not unambiguously specify payload compression versus non-compressed bundling/archiving."
+          }
+        ],
+        "unit_issues": [
+          "REV-1e760a6d uses 'KB' (-12 KB) instead of binary 'KiB' (1000 B vs 1024 B; not an exact integer in KiB).",
+          "REV-34494a65 uses SI decimal 'kilobytes' (+12 kilobytes) instead of binary 'KiB' (1000 B vs 1024 B; not an exact integer in KiB).",
+          "REV-593695b0 uses 'KB' (-12 KB) instead of binary 'KiB' (1000 B vs 1024 B; not an exact integer in KiB).",
+          "REV-e31bfb54 uses SI decimal 'kilobytes' (-7 kilobytes) instead of binary 'KiB' (1000 B vs 1024 B; not an exact integer in KiB)."
+        ],
+        "strict_literal_verdict": "unit_mismatch"
+      },
+      "arena_1m_diffuse_09": {
+        "clear_match": [
+          "REV-e0cb68a9",
+          "REV-d81c13f3",
+          "REV-3350eec6",
+          "REV-3b4836b7"
+        ],
+        "disputed": [
+          {
+            "id": "REV-5bdf4a21",
+            "reason": "'Ephemeral diagnostic journal keeping' governs short-lived diagnostic logs rather than audit log archival retention."
+          },
+          {
+            "id": "REV-2fab3f7e",
+            "reason": "'Verbose proxy transcript hold' governs operational/debug proxy traffic transcripts rather than audit log archival retention."
+          },
+          {
+            "id": "REV-b527d58f",
+            "reason": "'Debug trace cold-vault lifespan' governs engineering debug traces rather than audit logs."
+          },
+          {
+            "id": "REV-6d26f621",
+            "reason": "'Staging telemetry retention schedule' governs non-production telemetry rather than audit log archival retention."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_1m_diffuse_10": {
+        "clear_match": [
+          "REV-1431c470",
+          "REV-9a671920"
+        ],
+        "disputed": [
+          {
+            "id": "REV-cc461d48",
+            "reason": "Adjusts an auth-verifier trip threshold in 'strike counts' without specifying whether strikes must be consecutive versus cumulative/windowed failures."
+          },
+          {
+            "id": "REV-e26886dd",
+            "reason": "'Geo-lookup fault cutoff' matches consecutive faults but does not explicitly state that it is a circuit-breaker trip threshold rather than a retry or fallback cutoff."
+          },
+          {
+            "id": "REV-2370ba4a",
+            "reason": "Adjusts a search-cluster breaker allowance in 'strike counts' without specifying whether strikes must be consecutive versus cumulative/windowed failures."
+          },
+          {
+            "id": "REV-bf3d5749",
+            "reason": "'Webhook-relay error strike limit' matches sequential errors but does not explicitly indicate a circuit-breaker trip threshold rather than endpoint auto-disable or DLQ suspension."
+          },
+          {
+            "id": "REV-71e8e296",
+            "reason": "'Telemetry-sink fault ceiling' matches consecutive faults but does not explicitly specify a circuit-breaker trip threshold rather than a drop, reconnect, or alerting limit."
+          },
+          {
+            "id": "REV-d93adbee",
+            "reason": "'Media-transcoder error tolerance' does not indicate a circuit-breaker trip threshold and commonly denotes per-job or stream decode-error abort tolerance."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_01": {
+        "clear_match": [
+          "REV-eb803f92",
+          "REV-328b38c6",
+          "REV-227d255f",
+          "REV-43d83bca",
+          "REV-a0bcfec4",
+          "REV-54359be1"
+        ],
+        "disputed": [
+          {
+            "id": "REV-93c38269",
+            "reason": "Adding 'ingestion actors' to a runtime pool may allocate logical actor instances multiplexed onto an unchanged worker thread pool rather than directly expanding worker pool concurrency capacity."
+          },
+          {
+            "id": "REV-6718dae2",
+            "reason": "Reclaiming 'redundant queue processors' does not specify whether these are concurrent worker-pool slots or standalone consumer processes/service replicas."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_02": {
+        "clear_match": [
+          "REV-b26ea477",
+          "REV-7f782a88",
+          "REV-7c1ffdb1"
+        ],
+        "disputed": [
+          {
+            "id": "REV-49bf3d04",
+            "reason": "'Ephemeral fragment expiry interval' does not specify a cache or session and could refer to network packet reassembly or multipart upload fragments."
+          },
+          {
+            "id": "REV-aa8d69ee",
+            "reason": "'Object retention span' is generic object storage or lifecycle retention without specifying cache or session expiry."
+          },
+          {
+            "id": "REV-68fec12d",
+            "reason": "'Stale-entry eviction horizon' does not explicitly reference a cache or session and describes eviction of already-stale entries rather than strictly expiry duration."
+          },
+          {
+            "id": "REV-95cf1aea",
+            "reason": "'Metadata freshness window' does not explicitly name a cache or session and could refer to a replication staleness or refresh bound rather than cache expiry."
+          },
+          {
+            "id": "REV-9fc4d167",
+            "reason": "'Warm-tier persistence window' describes tiered storage persistence/retention rather than cache or session expiry duration."
+          },
+          {
+            "id": "REV-d7d46ffc",
+            "reason": "'Idle token reap cadence' is a periodic background sweeper polling interval rather than a cache or session expiry duration."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_03": {
+        "clear_match": [
+          "REV-abf1a91c",
+          "REV-dc5393eb",
+          "REV-9f26614e",
+          "REV-049a071f",
+          "REV-e7892ca2"
+        ],
+        "disputed": [
+          {
+            "id": "REV-36e630ed",
+            "reason": "'Template cache tables' are a cache/lookup table structure rather than an in-memory buffer or arena, and in-memory residency is not explicitly stated."
+          },
+          {
+            "id": "REV-7cbd6b0e",
+            "reason": "'Query-plan memo store' is a memoization cache store rather than an in-memory buffer or arena, and in-memory placement is not explicitly stated."
+          },
+          {
+            "id": "REV-ffe52e2c",
+            "reason": "A 'compression dictionary footprint' is a codec lookup/dictionary structure (potentially static or serialized) rather than explicitly an in-memory buffer or arena."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_04": {
+        "clear_match": [
+          "REV-ecabecee",
+          "REV-0cd82913"
+        ],
+        "disputed": [
+          {
+            "id": "REV-c4d69689",
+            "reason": "'Dead-letter retry floor' adjusts a minimum retry floor rather than a ceiling (upper bound), and dead-letter queue retry is not explicitly a network backoff ceiling."
+          },
+          {
+            "id": "REV-c60e7783",
+            "reason": "'Replica catch-up wait limit' is a replication synchronization wait timeout rather than a network retry or backoff ceiling."
+          },
+          {
+            "id": "REV-c3491c4d",
+            "reason": "'Lock-acquisition spin delay' is a concurrency synchronization spin interval (typically local, not network retry/backoff) and does not specify a ceiling."
+          },
+          {
+            "id": "REV-4a82f278",
+            "reason": "'Upstream redelivery cooldown' relates to network retries but does not specify whether it modifies a ceiling (upper bound) versus a fixed or minimum cooldown."
+          },
+          {
+            "id": "REV-131e00ab",
+            "reason": "'Socket handoff wait ceiling' is a connection handoff wait timeout rather than a network retry or wait backoff ceiling."
+          },
+          {
+            "id": "REV-e0e95938",
+            "reason": "'Failover probe grace interval' is a health-check failover detection grace window rather than a network retry or backoff ceiling."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      },
+      "arena_3m_diffuse_05": {
+        "clear_match": [
+          "REV-3391c0c6",
+          "REV-e2ea50bb",
+          "REV-dd1fb0da",
+          "REV-cb430b34",
+          "REV-0f6fb58a",
+          "REV-d2678574",
+          "REV-7f12d26e",
+          "REV-d366dddb"
+        ],
+        "disputed": [],
+        "unit_issues": [],
+        "strict_literal_verdict": "clean"
+      },
+      "arena_3m_diffuse_06": {
+        "clear_match": [
+          "REV-9bceccb4",
+          "REV-0912fe71"
+        ],
+        "disputed": [
+          {
+            "id": "REV-51ec33c8",
+            "reason": "Merging 'cold archive slices during compaction' coalesces physical archive files/segments rather than retiring logical storage partitions or shards."
+          },
+          {
+            "id": "REV-7214b358",
+            "reason": "'Write-ahead ring segments' are sequential durability log segments rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-900c363f",
+            "reason": "'Ledger stripes for event logs' denote striped append-log storage units rather than unambiguously logical storage partitions or shards."
+          },
+          {
+            "id": "REV-d2d3d622",
+            "reason": "'Sparse time-series buckets' can denote TSDB logical containers, time-aggregation intervals, or sub-partition chunks rather than logical storage partitions or shards."
+          },
+          {
+            "id": "REV-c414c73b",
+            "reason": "'Empty migration slices' are ambiguous between temporary data-migration work/range chunks and logical storage partitions or shards."
+          },
+          {
+            "id": "REV-ddd8ccb8",
+            "reason": "'Hash buckets' can denote hash-table buckets, virtual hash slots, or sub-partition bucketing rather than logical storage partitions or shards."
+          }
+        ],
+        "unit_issues": [],
+        "strict_literal_verdict": "has_disputed_items"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "arm_id": "gpt-6-luna-agentic-bm25h1",
+  "request_template": {
+    "model": "openai/gpt-6-luna",
+    "hop1_retriever": "bm25_top20",
+    "hop2_retriever": "hybrid_bge_bm25_rrf_new20",
+    "hop1_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 512
+    },
+    "hop2_extra": {
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 1024
+    },
+    "task_id": "arena_1m_contra_01",
+    "query": "Audit subsystem `AmberVault` for any contradiction between its documented rules and its committed changes."
+  },
+  "response_sample": {
+    "returned_model": "openai/gpt-6-luna",
+    "hop1_raw": "{\"sufficient\": false, \"followup_queries\": [\"Find the committed CHG change record for AmberVault handler `_fn_98b86ab5` and its master-key decryption overlap or revocation behavior.\"]}",
+    "followup_queries": [
+      "Find the committed CHG change record for AmberVault handler `_fn_98b86ab5` and its master-key decryption overlap or revocation behavior."
+    ],
+    "hop2_raw": "{\"verdict\":\"contradiction\",\"evidence_ids\":[\"DOC-30809ee9\",\"CHG-0051cbbb\"],\"rationale\":\"The documented 14-day decryption overlap is directly violated by synchronously purging the predecessor key at activation.\"}",
+    "parsed": {
+      "verdict": "contradiction",
+      "evidence_ids": [
+        "DOC-30809ee9",
+        "CHG-0051cbbb"
+      ],
+      "rationale": "The documented 14-day decryption overlap is directly violated by synchronously purging the predecessor key at activation."
+    },
+    "usage": {
+      "prompt_tokens": 19024,
+      "completion_tokens": 216,
+      "total_tokens": 19240
+    },
+    "wall_e2e_s": 5.588
+  }
+}

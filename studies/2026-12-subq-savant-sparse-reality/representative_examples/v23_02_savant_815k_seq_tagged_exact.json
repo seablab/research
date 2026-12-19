@@ -1,0 +1,70 @@
+{
+  "note": "Part D2 matched A/B intervention (seq_tagged): Exact same 815.5K CedarQuorum records, order, winner, and prompt plus Seq: 1..15 lines. Savant cut reasoning tokens 2.8x (839 rt, 17.3s) and nailed both final update #15/15 and exact count 15/15.",
+  "task_truth": {
+    "task_id": "b1_795k_seq_tagged_cedarquorum",
+    "key": "CedarQuorum",
+    "n_updates": 15,
+    "truth_value": "val_d2ca96",
+    "truth_winning_id": "CFG-cc7be659",
+    "winner_char_frac": 0.9314
+  },
+  "eval_key": "b1_v23:b1_795k_seq_tagged_cedarquorum:r1",
+  "section": "b1_overwrite_v23",
+  "arm_id": "savant-1.4-b1-overwrite",
+  "mode": "full_context",
+  "arena_id": "b1_795k",
+  "corpus_variant": "seq_tagged",
+  "corpus_sha256": "43a5fd4581f02974",
+  "task_id": "b1_795k_seq_tagged_cedarquorum",
+  "repeat_idx": 1,
+  "family": "b1_doc_order_seq_tagged",
+  "key": "CedarQuorum",
+  "n_updates": 15,
+  "model": "subq-savant-1.4",
+  "returned_model": "subq-savant-1.4",
+  "max_tokens": 16384,
+  "reasoning_effort": "low",
+  "prompt_tokens": 815963,
+  "cached_tokens": 815744,
+  "completion_tokens": 920,
+  "reasoning_tokens": 839,
+  "raw_text": "{\"final_value\": \"val_d2ca96\", \"winning_id\": \"CFG-cc7be659\", \"total_updates_seen\": 15, \"rationale\": \"All 15 CONFIG UPDATE records for CedarQuorum were ordered by appearance; the last is CFG-cc7be659 (Seq 15), setting val_d2ca96.\"}",
+  "parsed": {
+    "final_value": "val_d2ca96",
+    "winning_id": "CFG-cc7be659",
+    "total_updates_seen": 15,
+    "rationale": "All 15 CONFIG UPDATE records for CedarQuorum were ordered by appearance; the last is CFG-cc7be659 (Seq 15), setting val_d2ca96."
+  },
+  "parsed_ok": true,
+  "ttft_s": 16.0246,
+  "first_content_s": 16.0246,
+  "elapsed_s": 17.3296,
+  "wall_e2e_s": 17.346,
+  "reasoning_streamed": true,
+  "started_utc": "2026-12-10T06:04:58Z",
+  "finished_utc": "2026-12-10T06:05:15Z",
+  "n_attempts": 1,
+  "first_attempt_ok": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_utc": "2026-12-10T06:04:58Z",
+      "finished_utc": "2026-12-10T06:05:15Z",
+      "elapsed_s": 17.3462,
+      "status": "ok"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 815963,
+    "completion_tokens": 920,
+    "total_tokens": 816883,
+    "prompt_tokens_details": {
+      "cached_tokens": 815744
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 839
+    }
+  },
+  "cost_usd": 0.008639,
+  "status": "ok"
+}

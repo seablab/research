@@ -1,0 +1,43 @@
+{
+  "note": "Savant 2.851M max_rev_b: winner-only exact on separate Rev: 1..16 key (Rev 16 at physical slot #7, 41.91% chars, 294 reasoning tokens), NOT all-requested-fields exact because total_updates_seen was 14 vs. truth 16.",
+  "task_id": "ssa_2880k_overwrite_max_rev_b",
+  "arena_id": "ssa_2880k",
+  "family": "ssa_overwrite_max_rev",
+  "query": "What is the active `Set-Value` established by the `CONFIG UPDATE` with the HIGHEST numeric `Rev:` for Key `ShardPolicyDelta` (note: updates appear out of order)?",
+  "truth": {
+    "truth_value": "val_033a36",
+    "truth_max_rev": 16,
+    "evidence_ids": [
+      "CFG-52cab369"
+    ],
+    "doc_last_id": "CFG-4c458f37",
+    "doc_last_value": "val_f35234"
+  },
+  "model": "subq-savant-1.4",
+  "max_tokens": 16384,
+  "usage": {
+    "prompt_tokens": 2851260,
+    "completion_tokens": 419,
+    "total_tokens": 2851679,
+    "prompt_tokens_details": {
+      "cached_tokens": 2851072
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 294
+    }
+  },
+  "wall_e2e_s": 27.445,
+  "elapsed_s": 23.0962,
+  "n_attempts": 2,
+  "cost_usd": 0.028739,
+  "raw_text": "{\"final_value\": \"val_033a36\", \"max_rev\": 16, \"evidence_ids\": [\"CFG-52cab369\"], \"total_updates_seen\": 14, \"rationale\": \"Of the 14 ShardPolicyDelta updates (revs 1-16, appearing out of order), the block with the highest Rev is CFG-52cab369 at Rev 16, setting val_033a36; the next closest are Rev 15 (CFG-c95f9202) and Rev 14 (CFG-12bc1867).\"}",
+  "parsed": {
+    "final_value": "val_033a36",
+    "max_rev": 16,
+    "evidence_ids": [
+      "CFG-52cab369"
+    ],
+    "total_updates_seen": 14,
+    "rationale": "Of the 14 ShardPolicyDelta updates (revs 1-16, appearing out of order), the block with the highest Rev is CFG-52cab369 at Rev 16, setting val_033a36; the next closest are Rev 15 (CFG-c95f9202) and Rev 14 (CFG-12bc1867)."
+  }
+}

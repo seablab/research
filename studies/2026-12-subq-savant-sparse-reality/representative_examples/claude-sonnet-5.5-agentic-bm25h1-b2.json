@@ -1,0 +1,35 @@
+{
+  "arm_id": "claude-sonnet-5.5-agentic-bm25h1-b2",
+  "request_template": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "variant": "b2_shuffled",
+    "corpus_sha256": "362e26625c91192e",
+    "task_id": "b2_shuffled_contra_01",
+    "hop1_retriever": "bm25_top20",
+    "hop2_retriever": "hybrid_bge_bm25_rrf_new20"
+  },
+  "response_sample": {
+    "returned_model": "anthropic/claude-sonnet-5.5",
+    "followup_queries": [
+      "_fn_5b3f6431",
+      "FlintQueue per-tenant FIFO ordering change record CHG",
+      "FlintQueue commit parallel concurrent execution tenant messages dead-letter"
+    ],
+    "raw_text": "{\"verdict\": \"contradiction\", \"evidence_ids\": [\"DOC-d92a8de9\", \"CHG-dd865766\"], \"rationale\": \"DOC-d92a8de9 says FlintQueue (`_fn_5b3f6431`) must not start message N+1 for a tenant until message N completes or is dead-lettered, but CHG-dd865766 changes `_fn_5b3f6431` to release the tenant mutex on enqueue, which allows concurrent out-of-order execution of N+1..N+8.\"}",
+    "parsed": {
+      "verdict": "contradiction",
+      "evidence_ids": [
+        "DOC-d92a8de9",
+        "CHG-dd865766"
+      ],
+      "rationale": "DOC-d92a8de9 says FlintQueue (`_fn_5b3f6431`) must not start message N+1 for a tenant until message N completes or is dead-lettered, but CHG-dd865766 changes `_fn_5b3f6431` to release the tenant mutex on enqueue, which allows concurrent out-of-order execution of N+1..N+8."
+    },
+    "usage": {
+      "prompt_tokens": 30859,
+      "completion_tokens": 261,
+      "total_tokens": 31120
+    },
+    "wall_e2e_s": 3.519,
+    "cost_usd": 0.026457
+  }
+}

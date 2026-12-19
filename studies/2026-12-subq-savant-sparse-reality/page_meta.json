@@ -1,0 +1,6 @@
+{
+  "kicker": "December 2026 · 983 Archived Result Rows",
+  "byline_note": "983 archived result rows ($31.017954 list-rate-equivalent fees), matched controls & offline scorer on GitHub",
+  "repo_url": "https://github.com/seablab/research/tree/study2-v2.3/studies/2026-12-subq-savant-sparse-reality",
+  "summary": "Independent long-context study (61.6K to 3.64M tokens) of Subquadratic's subq-savant-1.4 alongside dense 1M models and 1-hop / 2-hop chunked RAG over synthetic records planted in sampled Django text, including a 186-call matched overwrite tag-intervention sweep and a 12-call isolated wire and client-stream probe."
+}

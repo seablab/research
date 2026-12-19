@@ -1,0 +1,70 @@
+{
+  "note": "Part D2 matched A/B control (unnumbered): Savant on 815.5K CedarQuorum (N=15 updates) burned 2,371 reasoning tokens (52.7s), reported 14/15 updates, and selected physical rank #7/15 instead of final update #15/15.",
+  "task_truth": {
+    "task_id": "b1_795k_unnumbered_cedarquorum",
+    "key": "CedarQuorum",
+    "n_updates": 15,
+    "truth_value": "val_d2ca96",
+    "truth_winning_id": "CFG-cc7be659",
+    "winner_char_frac": 0.93139
+  },
+  "eval_key": "b1_v23:b1_795k_unnumbered_cedarquorum:r1",
+  "section": "b1_overwrite_v23",
+  "arm_id": "savant-1.4-b1-overwrite",
+  "mode": "full_context",
+  "arena_id": "b1_795k",
+  "corpus_variant": "unnumbered",
+  "corpus_sha256": "2a7b26fae11e013a",
+  "task_id": "b1_795k_unnumbered_cedarquorum",
+  "repeat_idx": 1,
+  "family": "b1_doc_order_unnumbered",
+  "key": "CedarQuorum",
+  "n_updates": 15,
+  "model": "subq-savant-1.4",
+  "returned_model": "subq-savant-1.4",
+  "max_tokens": 16384,
+  "reasoning_effort": "low",
+  "prompt_tokens": 815488,
+  "cached_tokens": 815360,
+  "completion_tokens": 2565,
+  "reasoning_tokens": 2371,
+  "raw_text": "{\"final_value\": \"val_6616c8\", \"winning_id\": \"CFG-f1f6adfe\", \"total_updates_seen\": 14, \"rationale\": \"Scanned all CONFIG UPDATE records for Key: CedarQuorum in document order (CFG-972c55d9, CFG-de886a38, CFG-9117869e, CFG-ff0e591e, CFG-3bf1276c, CFG-48e49d66, CFG-51bf21c3, CFG-38250944, CFG-cb4ceb26, CFG-cc7be659, CFG-7985cdae, CFG-b0c860da, CFG-1efc5c10, CFG-f1f6adfe); the last-appearing record sets val_6616c8.\"}",
+  "parsed": {
+    "final_value": "val_6616c8",
+    "winning_id": "CFG-f1f6adfe",
+    "total_updates_seen": 14,
+    "rationale": "Scanned all CONFIG UPDATE records for Key: CedarQuorum in document order (CFG-972c55d9, CFG-de886a38, CFG-9117869e, CFG-ff0e591e, CFG-3bf1276c, CFG-48e49d66, CFG-51bf21c3, CFG-38250944, CFG-cb4ceb26, CFG-cc7be659, CFG-7985cdae, CFG-b0c860da, CFG-1efc5c10, CFG-f1f6adfe); the last-appearing record sets val_6616c8."
+  },
+  "parsed_ok": true,
+  "ttft_s": 50.89,
+  "first_content_s": 50.89,
+  "elapsed_s": 52.6816,
+  "wall_e2e_s": 52.701,
+  "reasoning_streamed": true,
+  "started_utc": "2026-12-10T05:39:51Z",
+  "finished_utc": "2026-12-10T05:40:44Z",
+  "n_attempts": 1,
+  "first_attempt_ok": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_utc": "2026-12-10T05:39:51Z",
+      "finished_utc": "2026-12-10T05:40:44Z",
+      "elapsed_s": 52.7004,
+      "status": "ok"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 815488,
+    "completion_tokens": 2565,
+    "total_tokens": 818053,
+    "prompt_tokens_details": {
+      "cached_tokens": 815360
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2371
+    }
+  },
+  "cost_usd": 0.009449,
+  "status": "ok"
+}

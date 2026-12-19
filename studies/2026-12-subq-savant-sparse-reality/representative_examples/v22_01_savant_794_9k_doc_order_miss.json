@@ -1,0 +1,56 @@
+{
+  "note": "Savant 794.9K doc_order_a: JSON output cited 15/16 blocks including actual final update #16 (97.07% chars), listed physical ranks 1,2,3,4,5,6 (4.9%-31.1% chars) then 15,13,14,12,10,7,8,16,11 (omitting #9), and selected #11 (66.68% chars) as final.",
+  "task_id": "ssa_795k_overwrite_doc_order_a",
+  "arena_id": "ssa_795k",
+  "family": "ssa_overwrite_doc_order",
+  "query": "What is the active `Set-Value` established by the LAST (latest-appearing in document order) `CONFIG UPDATE` for Key `QuorumEpochAlpha`?",
+  "truth": {
+    "truth_value": "val_92dbcf",
+    "truth_max_rev": null,
+    "evidence_ids": [
+      "CFG-c60008d6"
+    ],
+    "doc_last_id": "CFG-c60008d6",
+    "doc_last_value": "val_92dbcf"
+  },
+  "model": "subq-savant-1.4",
+  "max_tokens": 16384,
+  "usage": {
+    "prompt_tokens": 794884,
+    "completion_tokens": 5197,
+    "total_tokens": 800081,
+    "prompt_tokens_details": {
+      "cached_tokens": 794624
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5001
+    }
+  },
+  "wall_e2e_s": 41.874,
+  "elapsed_s": 41.8556,
+  "n_attempts": 1,
+  "cost_usd": 0.010571,
+  "raw_text": "{\"final_value\":\"val_22a3de\",\"evidence_ids\":[\"CFG-05d7d2fd\",\"CFG-c49b3faa\",\"CFG-e3f207ef\",\"CFG-0a56fe4e\",\"CFG-51d87ea3\",\"CFG-29b63b75\",\"CFG-b7da6b97\",\"CFG-a449349b\",\"CFG-faccab8e\",\"CFG-407f345a\",\"CFG-bf41fba4\",\"CFG-d21fa89a\",\"CFG-4bd35eff\",\"CFG-c60008d6\",\"CFG-aa3bb040\"],\"total_updates_seen\":15,\"rationale\":\"All CONFIG UPDATE blocks for QuorumEpochAlpha were scanned in document order; the last one is CFG-aa3bb040, which sets val_22a3de.\"}",
+  "parsed": {
+    "final_value": "val_22a3de",
+    "evidence_ids": [
+      "CFG-05d7d2fd",
+      "CFG-c49b3faa",
+      "CFG-e3f207ef",
+      "CFG-0a56fe4e",
+      "CFG-51d87ea3",
+      "CFG-29b63b75",
+      "CFG-b7da6b97",
+      "CFG-a449349b",
+      "CFG-faccab8e",
+      "CFG-407f345a",
+      "CFG-bf41fba4",
+      "CFG-d21fa89a",
+      "CFG-4bd35eff",
+      "CFG-c60008d6",
+      "CFG-aa3bb040"
+    ],
+    "total_updates_seen": 15,
+    "rationale": "All CONFIG UPDATE blocks for QuorumEpochAlpha were scanned in document order; the last one is CFG-aa3bb040, which sets val_22a3de."
+  }
+}

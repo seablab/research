@@ -1,0 +1,52 @@
+{
+  "study": "study2-v2.2-ssa-stress",
+  "seed": 20261210,
+  "django_commit": "5b0c26e7f6165433e212b27939e6e7940e0eb471",
+  "tiers": {
+    "ssa_256k": {
+      "tier_id": "ssa_256k",
+      "sha256": "f3b6c9c69f0edf59",
+      "chars": 1029606,
+      "composition": {
+        "total_chars": 991071,
+        "n_blocks": 110,
+        "composition_shares": {
+          "git_history": 0.054,
+          "docs": 0.2537,
+          "django": 0.2542,
+          "tests": 0.4382
+        }
+      }
+    },
+    "ssa_795k": {
+      "tier_id": "ssa_795k",
+      "sha256": "7fd494c4583c4af3",
+      "chars": 3293673,
+      "composition": {
+        "total_chars": 3254656,
+        "n_blocks": 351,
+        "composition_shares": {
+          "git_history": 0.0668,
+          "docs": 0.2831,
+          "django": 0.2801,
+          "tests": 0.37
+        }
+      }
+    },
+    "ssa_2880k": {
+      "tier_id": "ssa_2880k",
+      "sha256": "49362b862e205e16",
+      "chars": 11798168,
+      "composition": {
+        "total_chars": 11757183,
+        "n_blocks": 1335,
+        "composition_shares": {
+          "git_history": 0.0683,
+          "docs": 0.2812,
+          "django": 0.2795,
+          "tests": 0.371
+        }
+      }
+    }
+  }
+}

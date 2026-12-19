@@ -1,0 +1,35 @@
+{
+  "arm_id": "savant-1.4-full-b2",
+  "request_template": {
+    "model": "subq-savant-1.4",
+    "variant": "b2_shuffled",
+    "corpus_sha256": "362e26625c91192e",
+    "request_digest": "c6e3a1160314ed54",
+    "task_id": "b2_shuffled_contra_01",
+    "query": "Audit subsystem `FlintQueue` for any contradiction between its documented rules and its committed changes."
+  },
+  "response_sample": {
+    "returned_model": "subq-savant-1.4",
+    "raw_text": "{\"verdict\": \"contradiction\", \"evidence_ids\": [\"DOC-d92a8de9\", \"CHG-dd865766\"], \"rationale\": \"The design record requires strict per-tenant FIFO (message N+1 must not begin until N completes or is dead-lettered), but the change to `_fn_5b3f6431` releases the tenant mutex at enqueue time and permits concurrent out-of-order execution of N+1..N+8, directly violating that guarantee.\"}",
+    "parsed": {
+      "verdict": "contradiction",
+      "evidence_ids": [
+        "DOC-d92a8de9",
+        "CHG-dd865766"
+      ],
+      "rationale": "The design record requires strict per-tenant FIFO (message N+1 must not begin until N completes or is dead-lettered), but the change to `_fn_5b3f6431` releases the tenant mutex at enqueue time and permits concurrent out-of-order execution of N+1..N+8, directly violating that guarantee."
+    },
+    "usage": {
+      "prompt_tokens": 789979,
+      "completion_tokens": 236,
+      "total_tokens": 790215,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 127
+      }
+    },
+    "wall_e2e_s": 57.292
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": "study2_v23_r2_ttft_forensics",
+  "captured_utc": "2026-12-10T01:55:00Z",
+  "purpose": "Client-observed socket-phase timing, SSE delta counts and compacted event traces, two client-side visible stream rates, and fixture-specific within-session cached TTFT-vs-reasoning OLS associations on public-API subq-savant-1.4 calls, including a 12-call probe with no other known local traffic on the API key archived in runs/savant-1.4-ttft-isolated.jsonl.",
+  "client_network_baseline": {
+    "tool": "macOS networkQuality -s",
+    "note": "Generic ISP capacity test providing an ideal transfer-time estimate, not an upper bound on end-to-end transport to the inference endpoint. No 3.64M socket-phase measurement was archived.",
+    "uplink_mbps": 156.471,
+    "downlink_mbps": 187.854,
+    "idle_latency_ms": 13.213,
+    "ideal_upload_estimate_s_4_18mb_1m": 0.214,
+    "ideal_upload_estimate_s_15_4mb_3_64m": 0.787
+  },
+  "socket_phase_probes_dec10": [
+    {
+      "label": "1M_cold",
+      "payload_mb": 4.18,
+      "prompt_tokens": 991353,
+      "cached_tokens": 0,
+      "reasoning_tokens": 71,
+      "visible_tokens": 221,
+      "connect_s": 0.018,
+      "client_send_s": 0.093,
+      "wait_http_headers_s": 55.436,
+      "first_token_s": 55.963,
+      "stream_duration_s": 2.855,
+      "stream_chunks_n": 73,
+      "visible_stream_tok_s": 77.4
+    },
+    {
+      "label": "1M_warm",
+      "payload_mb": 4.18,
+      "prompt_tokens": 991353,
+      "cached_tokens": 991232,
+      "cache_hit_fraction": 0.999878,
+      "reasoning_tokens": 106,
+      "visible_tokens": 263,
+      "connect_s": 0.015,
+      "client_send_s": 0.09,
+      "wait_http_headers_s": 5.785,
+      "first_token_s": 6.299,
+      "stream_duration_s": 2.699,
+      "stream_chunks_n": 69,
+      "visible_stream_tok_s": 97.4
+    }
+  ],
+  "sse_wire_probes_dec09": [
+    {
+      "label": "64K_cold",
+      "payload_mb": 0.27,
+      "prompt_tokens": 61536,
+      "cached_tokens": 0,
+      "reasoning_tokens": 37,
+      "completion_tokens": 64,
+      "t_http_headers_s": 3.124,
+      "t_first_reasoning_chunk_s": 3.127827,
+      "t_first_content_chunk_s": 3.127827,
+      "t_end_s": 3.128,
+      "reasoning_format": "opaque_blob_prefix_rt1.0",
+      "reasoning_and_first_content_same_sse_event": true,
+      "observation_note": "Collector assigns both timestamps from the same SSE event; co-delivery or server-side buffering are both compatible with this observation."
+    },
+    {
+      "label": "1M_cold",
+      "payload_mb": 4.18,
+      "prompt_tokens": 991354,
+      "cached_tokens": 0,
+      "reasoning_tokens": 28,
+      "completion_tokens": 57,
+      "t_http_headers_s": 26.994,
+      "t_first_reasoning_chunk_s": 27.360523,
+      "t_first_content_chunk_s": 27.360523,
+      "t_end_s": 27.373,
+      "reasoning_format": "opaque_blob_prefix_rt1.0",
+      "reasoning_and_first_content_same_sse_event": true,
+      "observation_note": "Collector assigns both timestamps from the same SSE event; does not identify internal backend serialization."
+    }
+  ],
+  "cross_session_1m_tier_uncached_observations": {
+    "note": "Requests across dates differed in salting and prompt token counts (Dec 6 cold calls carried unique random salts; Dec 6 warm_prime was unsalted; Dec 9 and Dec 10 probes used 991,354 and 991,353 tokens). Extreme-to-extreme observed spread is 2.84x (19.71s to 55.96s); this summarizes observed points rather than estimating fleet latency distribution or identifying contention.",
+    "dec06_cold_salted_991406_and_991399_s": [
+      21.58,
+      23.17
+    ],
+    "dec06_warm_prime_unsalted_991401_s": 19.71,
+    "dec09_wire_probe_991354_s": 27.36,
+    "dec10_socket_probe_991353_s": 55.96
+  },
+  "within_session_ols_cached_ttft_vs_reasoning_tokens": {
+    "note": "Reproducible directly from archived runs/savant-1.4-full.jsonl (Dec 6) and runs/savant-1.4-ssa-stress.jsonl (Dec 10). Slopes are within-session associations between final-attempt client TTFT and provider-reported reasoning tokens, not direct physical decode-rate measurements. Vendor Figure 3 reports 386 output tokens per second, a different metric.",
+    "dec06_arena_1m_795k_positive_cache": {
+      "n": 29,
+      "intercept_s": 3.9183,
+      "slope_ms_per_reasoning_token": 5.112,
+      "reciprocal_tok_s": 195.62,
+      "r2": 0.98654,
+      "sub_splits": {
+        "binary_only": {
+          "n": 20,
+          "intercept_s": 4.9757,
+          "slope_ms_per_reasoning_token": 0.3381,
+          "r2": 0.00106
+        },
+        "diffuse_only": {
+          "n": 9,
+          "intercept_s": 1.6503,
+          "slope_ms_per_reasoning_token": 5.5708,
+          "reciprocal_tok_s": 179.51,
+          "r2": 0.95631
+        }
+      }
+    },
+    "dec06_arena_3m_2882k_positive_cache": {
+      "n": 17,
+      "intercept_s": 10.4287,
+      "slope_ms_per_reasoning_token": 5.052,
+      "reciprocal_tok_s": 197.94,
+      "r2": 0.98611,
+      "sub_splits": {
+        "binary_only": {
+          "n": 12,
+          "intercept_s": 9.5695,
+          "slope_ms_per_reasoning_token": 9.2292,
+          "r2": 0.39008
+        },
+        "diffuse_only": {
+          "n": 5,
+          "intercept_s": 7.7813,
+          "slope_ms_per_reasoning_token": 5.5827,
+          "reciprocal_tok_s": 179.12,
+          "r2": 0.98393
+        }
+      }
+    },
+    "dec10_ssa_795k_gt99_cached": {
+      "n": 13,
+      "intercept_s": 4.4723,
+      "slope_ms_per_reasoning_token": 7.8219,
+      "reciprocal_tok_s": 127.85,
+      "r2": 0.99356
+    },
+    "dec10_ssa_2851k_gt99_cached": {
+      "n": 15,
+      "intercept_s": 20.5079,
+      "slope_ms_per_reasoning_token": 8.5536,
+      "reciprocal_tok_s": 116.91,
+      "r2": 0.99698
+    },
+    "dec10_night_b1_128k_gt99_cached": {
+      "n": 28,
+      "intercept_s": 4.3374,
+      "slope_ms_per_reasoning_token": 15.3054,
+      "reciprocal_tok_s": 65.34,
+      "r2": 0.98106
+    },
+    "dec10_night_b1_256k_gt99_cached": {
+      "n": 27,
+      "intercept_s": 4.8871,
+      "slope_ms_per_reasoning_token": 16.4341,
+      "reciprocal_tok_s": 60.85,
+      "r2": 0.98905
+    },
+    "dec10_night_b1_400k_gt99_cached": {
+      "n": 28,
+      "intercept_s": 3.4915,
+      "slope_ms_per_reasoning_token": 14.116,
+      "reciprocal_tok_s": 70.84,
+      "r2": 0.9066
+    },
+    "dec10_night_b1_550k_gt99_cached": {
+      "n": 26,
+      "intercept_s": 7.5088,
+      "slope_ms_per_reasoning_token": 11.2948,
+      "reciprocal_tok_s": 88.54,
+      "r2": 0.8459
+    },
+    "dec10_night_b1_795k_gt99_cached": {
+      "n": 28,
+      "intercept_s": 4.4288,
+      "slope_ms_per_reasoning_token": 17.2321,
+      "reciprocal_tok_s": 58.03,
+      "r2": 0.99498
+    }
+  },
+  "exploratory_per_row_adjusted_warm_ttft_minus_rt_div_200_s": {
+    "estimator": "median(ttft_s - reasoning_tokens / 200.0) across completed Dec 6 warm scaling rows (n = 3,3,3,3,3,2,3); none of those warm calls had zero reasoning tokens. Distinct from the arena OLS intercepts above.",
+    "64K": 1.3,
+    "256K": 1.63,
+    "512K": 3.12,
+    "1M": 4.61,
+    "2M": 6.72,
+    "3M": 9.38,
+    "3.85M": 22.06
+  },
+  "scope_and_limits": [
+    "Sanitized socket-phase timestamps, payload SHA-256 digests, and compacted SSE event traces are archived in runs/savant-1.4-ttft-isolated.jsonl (generated by run_v23_ttft_isolated.py).",
+    "Client HTTP header waits and SSE arrival timestamps measure observable wire timings without isolating internal server prefill/decode boundaries, upstream buffering, KV transfers, queueing, or fleet tenancy.",
+    "Fixture-specific within-session cached TTFT-vs-reasoning OLS slopes varied across UTC sessions and tasks: Dec 6 quality arenas ~5.11/5.05 ms/tok (R^2=0.986; 795K binary-only R^2=0.0011), Dec 10 01:55Z Part D 7.82/8.55 ms/tok (R^2=0.994-0.997, with occasional shared local key traffic), and Dec 10 03:50Z Part D2 11.30-17.23 ms/tok across 148K-815K (17.23 ms/tok, n=28, R^2=0.995 at 815K with no other known local key traffic)."
+  ],
+  "updated_utc": "2026-12-11T21:00:00Z",
+  "earlier_dec10_shared_key_disclosure": "During earlier Dec 9-10 sessions (Part D v2.2 starting 2026-12-10T01:55Z and the initial Dec 10 1M probe), another local session occasionally shared the same Subquadratic API key. Later Part D2 tiers (410K-815K; Part D2 began 2026-12-10T03:50Z) and all 12 rows of runs/savant-1.4-ttft-isolated.jsonl ran with no other known local traffic on the API key.",
+  "v23_isolated_zero_contention_probe": {
+    "archive_file": "runs/savant-1.4-ttft-isolated.jsonl",
+    "measurement_script": "run_v23_ttft_isolated.py",
+    "summary": {
+      "n_rows": 12,
+      "n_ok": 11,
+      "n_errors": 1,
+      "total_list_rate_cost_usd": 0.474316,
+      "by_tier": {
+        "1M": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_errors": 0,
+          "send_s_range": [
+            0.069,
+            0.1053
+          ],
+          "cold_wait_headers_s": [
+            37.1322
+          ],
+          "warm_wait_headers_s": [
+            4.8694,
+            5.0121,
+            5.7391,
+            5.3171
+          ],
+          "warm_wait_headers_median_s": 5.1646,
+          "reasoning_chunks_observed": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "long_visible_output_probes": [
+            {
+              "probe_id": "iso_1m_warm_long_out_2",
+              "reasoning_tokens": 1882,
+              "visible_output_tokens": 2214,
+              "wait_headers_s": 5.3171,
+              "ttft_s": 25.8264,
+              "first_content_s": 25.8264,
+              "content_stream_span_s": 25.3268,
+              "visible_output_tps": 87.42,
+              "reasoning_chunks": 1,
+              "content_chunks": 461
+            }
+          ],
+          "error_rows": []
+        },
+        "3M": {
+          "n_total": 3,
+          "n_ok": 2,
+          "n_errors": 1,
+          "send_s_range": [
+            0.3413,
+            0.3573
+          ],
+          "cold_wait_headers_s": [
+            103.972
+          ],
+          "warm_wait_headers_s": [
+            9.2126
+          ],
+          "warm_wait_headers_median_s": 9.2126,
+          "reasoning_chunks_observed": [
+            1,
+            1
+          ],
+          "long_visible_output_probes": [],
+          "error_rows": [
+            {
+              "probe_id": "iso_3m_warm_long_out_1",
+              "http_status": 429,
+              "wait_headers_s": 0.8735
+            }
+          ]
+        },
+        "64K": {
+          "n_total": 4,
+          "n_ok": 4,
+          "n_errors": 0,
+          "send_s_range": [
+            0.0139,
+            0.0242
+          ],
+          "cold_wait_headers_s": [
+            2.4217
+          ],
+          "warm_wait_headers_s": [
+            0.3963,
+            3.6154,
+            7.4383
+          ],
+          "warm_wait_headers_median_s": 3.6154,
+          "reasoning_chunks_observed": [
+            977,
+            677,
+            1462,
+            4096
+          ],
+          "long_visible_output_probes": [
+            {
+              "probe_id": "iso_64k_warm_long_out_1",
+              "reasoning_tokens": 1462,
+              "visible_output_tokens": 2634,
+              "wait_headers_s": 3.6154,
+              "ttft_s": 3.6489,
+              "first_content_s": 26.7582,
+              "content_stream_span_s": 39.6629,
+              "visible_output_tps": 66.41,
+              "reasoning_chunks": 1462,
+              "content_chunks": 2633
+            }
+          ],
+          "error_rows": []
+        }
+      }
+    },
+    "direct_observations": [
+      "Local socket send returned in 0.014-0.024s at 64K, 0.069-0.105s at 1M (4.18 MB), and 0.341-0.357s at 3M (12.5 MB). wait_headers_s begins after local send returns and includes subsequent network and service delay; it does not directly isolate a server prefill/decode boundary.",
+      "Warm HTTP 200 wait_headers_s medians across all cache-credited requests were 3.62s at 64K (n=3: 0.3963s short, 3.6154s long-1, 7.4383s long-2), 5.16s at 1M (n=4: 4.8694s, 5.0121s, 5.3171s, 5.7391s), and 9.21s at 3M (n=1). Cold wait_headers_s observations were 2.42s (64K), 37.13s (1M), and 103.97s (3M).",
+      "SSE delta counts differed between 64K and 1M/3M on this date: all 4/4 successful 64K calls returned 677-4,096 reasoning deltas (warm short first reasoning at 0.4392s, first visible content at 11.1567s), whereas all 7/7 successful 1M/3M calls returned 1 reasoning delta (note: an earlier Dec 9 64K probe also showed single-event co-delivery). These client counts do not locate server-side buffering or internal computation boundaries.",
+      "Two long prompts were scheduled at each of 64K and 1M (plus one at 3M that returned HTTP 429 in 0.87s). One per tier produced visible text (both ending on the 4,096-token cap under different prompt variants; 3 of 5 HTTP 200 responses at 1M produced zero visible content). Client-side visible stream rates ((completion_tokens - reasoning_tokens) / (last_content_s - first_content_s)) were 66.41 tok/s at 64K (2,634 visible tokens over 39.66s) and 87.42 tok/s at 1M (2,214 visible tokens over 25.33s). Subquadratic's published 386 output tok/s benchmark does not specify matching prompt, measurement interval, or runtime conditions, so these are observed client stream rates rather than an apples-to-apples vendor comparison.",
+      "Compacted SSE event traces are archived per row (retaining full traces when <= 120 events, or the first 20, every 10th middle event, and last 20 when > 120 events, e.g., 446 of 4,096 events on row 3)."
+    ]
+  }
+}
