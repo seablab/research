@@ -1,0 +1,38 @@
+{
+  "order": 3,
+  "paper_number": "Paper III",
+  "slug": "answer-substitution",
+  "alias_slugs": [
+    "answer-substitution-inline-provenance"
+  ],
+  "title": "Answer Substitution in Multi-Agent Systems",
+  "subtitle": "Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance",
+  "full_title": "Answer Substitution in Multi-Agent Systems: Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance",
+  "author": "Andrew Seabrook",
+  "date": "2026-12-18",
+  "date_display": "18 December 2026",
+  "date_short": "18 Dec 2026",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25397729",
+  "doi_url": "https://doi.org/10.5281/zenodo.25397729",
+  "pdf_file": "Seabrook-2026-Paper3-Answer-Substitution-in-Multi-Agent-Systems-v1.0.pdf",
+  "pdf_md5": "ac63fbba9ad65c8f23aec3b09bd34ffd",
+  "bibtex_key": "seabrook2026substitution",
+  "bibtex_title": "Answer Substitution in Multi-Agent Systems: Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance",
+  "bib_filename": "seabrook-2026-substitution.bib",
+  "description": "Isolates downstream answer substitution across 1,128 tool-equipped coding-agent sessions spanning five model families and tests candidate framing and inline verbatim provenance.",
+  "companions": [
+    "inference-workspace",
+    "staged-prefix-fusion"
+  ],
+  "toc_labels": {
+    "abstract": "Abstract",
+    "sec-1": "Introduction",
+    "sec-2": "Background & literature",
+    "sec-3": "Benchmark & handoffs",
+    "sec-4": "Causal isolation",
+    "sec-5": "Cross-family synthesis",
+    "sec-6": "Implications & verification",
+    "references": "References"
+  }
+}

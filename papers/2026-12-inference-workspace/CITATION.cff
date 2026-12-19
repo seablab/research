@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this research or verification code, please cite it using the metadata below."
+type: report
+title: "The Inference Workspace: Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window"
+authors:
+  - family-names: Seabrook
+    given-names: Andrew
+version: "1.0"
+date-released: "2026-12-18"
+doi: 10.5281/zenodo.25335403
+url: "https://doi.org/10.5281/zenodo.25335403"
+references:
+  - type: report
+    title: "Staged Prefix Fusion: Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs"
+    authors:
+      - family-names: Seabrook
+        given-names: Andrew
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25396207
+    url: "https://doi.org/10.5281/zenodo.25396207"
+  - type: report
+    title: "Answer Substitution in Multi-Agent Systems: Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance"
+    authors:
+      - family-names: Seabrook
+        given-names: Andrew
+    year: 2026
+    month: 12
+    doi: 10.5281/zenodo.25397729
+    url: "https://doi.org/10.5281/zenodo.25397729"

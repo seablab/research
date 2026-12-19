@@ -59,3 +59,25 @@ python3 score.py --runs-dir runs --out-json scored.json --charts-dir charts
 ```
 
 See each study's `README.md` for live API replay flags.
+
+---
+
+## Publishing to `lab.seabrook.co/research/`
+
+GitHub Actions (`.github/workflows/pages.yml`) runs:
+
+```bash
+python3 -B tools/build_pages.py --out-dir _site
+```
+
+with Python 3.12 standard library only and deploys `_site/` to `https://lab.seabrook.co/research/`.
+
+- **Adding a preprint:** create `papers/YYYY-MM-<slug>/` containing `paper_meta.json`, `WHITEPAPER.md`, `CITATION.cff`, any `figures/*`, and a byte-identical copy of the deposited Zenodo PDF (named `<pdf_file>` with its MD5 recorded in `pdf_md5`).
+- **Adding a field report:** create `studies/YYYY-MM-<slug>/` containing `FIELD_REPORT.md`, `page_meta.json`, and `charts/*.png`. Every discovered `studies/*/FIELD_REPORT.md` is built and listed automatically.
+- **Keeping the homepage (`seablab-hub`) in sync:** after building, run:
+
+```bash
+python3 -B tools/build_pages.py --out-dir _site --sync-hub ../seablab-hub/index.html
+```
+
+This updates the `<!-- BEGIN:RESEARCH_ENTRIES -->` block on the homepage from the exact same catalog that builds `/research/`, without adding cross-repository dependencies to CI.

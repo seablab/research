@@ -1,75 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research — Andrew Seabrook</title>
-<meta name="description" content="Benchmarks, system evaluations, and technical reports published alongside archived data, task builders, and offline verification scripts on GitHub.">
+<title>Research · Andrew Seabrook · Seabrook Lab</title>
+<meta name="description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
+<link rel="canonical" href="https://lab.seabrook.co/research/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Research — Andrew Seabrook">
-<meta property="og:description" content="Benchmarks, system evaluations, and technical reports published alongside archived data, task builders, and offline verification scripts on GitHub.">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="Research · Seabrook Lab">
+<meta property="og:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
 <meta property="og:url" content="https://lab.seabrook.co/research/">
-<style>
-  :root { --bg:#fafaf9; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; }
-  * { box-sizing:border-box; }
-  body {
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased;
-  }
-  .wrap { max-width:780px; margin:0 auto; padding:64px 24px 80px; }
-  .kicker { font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
-  .kicker a { color:var(--accent); text-decoration:none; }
-  .kicker a:hover { text-decoration:underline; }
-  h1 { font-size:36px; line-height:1.15; letter-spacing:-0.025em; font-weight:850; margin:0 0 12px; }
-  .lead { font-size:17px; color:var(--muted); margin:0 0 32px; max-width:660px; }
-  .card {
-    background:#fff; border:1px solid var(--border); border-radius:12px;
-    padding:24px 26px; margin-bottom:18px;
-    box-shadow:0 2px 10px rgba(15,23,42,.03);
-  }
-  .card-date { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
-  .card h2 { font-size:21px; line-height:1.3; margin:0 0 8px; }
-  .card h2 a { color:var(--ink); text-decoration:none; }
-  .card h2 a:hover { color:var(--accent); }
-  .card p { margin:0 0 16px; color:#334155; font-size:15.5px; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; }
-  .btn {
-    display:inline-block; padding:8px 14px; border-radius:8px; font-size:13.5px;
-    font-weight:700; text-decoration:none;
-  }
-  .btn-primary { background:#1d4ed8; color:#fff; }
-  .btn-primary:hover { background:#1e40af; }
-  .btn-ghost { background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; }
-  .btn-ghost:hover { background:#e2e8f0; }
-  footer {
-    margin-top:44px; padding-top:20px; border-top:1px solid var(--border);
-    font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }
-  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
-  footer a:hover { text-decoration:underline; }
-</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Research · Seabrook Lab">
+<meta name="twitter:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
+<link rel="stylesheet" href="assets/seabrook.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfbf7'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23164f83'%3ES%3C/text%3E%3C/svg%3E">
 </head>
-<body>
-  <main class="wrap">
-    <div class="kicker"><a href="https://lab.seabrook.co/">&larr; lab.seabrook.co</a> &middot; Andrew Seabrook</div>
+<body id="top">
+<a class="skip" href="#bibliography">Skip to content</a>
+<header class="frame top">
+  <a class="nameplate" href="/"><span>Seabrook Lab</span></a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="/research/" aria-current="page">Research</a>
+    <a href="/#software">Software</a>
+    <a href="/#writing">Writing</a>
+    <a href="/#about">About</a>
+  </nav>
+</header>
+<main class="frame index-body" id="front">
+  <header class="index-head">
+    <div class="eyeline"><a href="/">Seabrook Lab</a><span class="slash">/</span>Bibliography</div>
     <h1>Research</h1>
-    <p class="lead">Benchmarks, system evaluations, and technical reports — published alongside archived data, task builders, and offline verification scripts on GitHub.</p>
-
-    <section class="card">
-      <div class="card-date">December 2026 · 8,540 Archived Calls</div>
-      <h2><a href="./decision-models-audit/">Decision Models vs. Generative LLMs: Testing Six Late-2026 Endpoints</a></h2>
-      <p>Head-to-head long-context audit (16K–352K tokens) of six dedicated decision endpoints alongside Claude Sonnet 5.5, GPT-6 Luna Chat, and local Qwen 3.6 across option-order stability, confidence calibration, live two-tier cascade routing, and 50-rule batching.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="./decision-models-audit/">Read Report &rarr;</a>
-        <a class="btn btn-ghost" href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit" target="_blank" rel="noopener">Data &amp; Scorer on GitHub &#8599;</a>
+    <p>Preprints and field reports on inference workspaces, multi-agent systems, and how language models find, retain, and use information.</p>
+  </header>
+  <section id="bibliography">
+    <div class="shelf">
+      <h2>Publications</h2>
+      <div class="filters" role="group" aria-label="Show research by type">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="paper" aria-pressed="false">Papers</button>
+        <button type="button" data-show="report" aria-pressed="false">Field reports</button>
       </div>
-    </section>
-
-    <footer>
-      <span>Andrew Seabrook</span>
-      <span><a href="https://lab.seabrook.co/">Lab Home</a> &middot; <a href="https://github.com/seablab/research" target="_blank" rel="noopener">GitHub Repository</a> &middot; <a href="https://andrewseabrook.substack.com" target="_blank" rel="noopener">Substack</a></span>
-    </footer>
-  </main>
+    </div>
+    <div class="bibliography">
+      <article class="entry" data-kind="paper">
+        <div class="biblio-label"><span>Paper I</span><time datetime="2026-12-18">18 Dec 2026</time></div>
+        <div class="entry-info">
+          <h3><a href="/research/inference-workspace/">The Inference Workspace</a></h3>
+          <p>Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window</p>
+        </div>
+        <div class="entry-links">
+        <a href="/research/inference-workspace/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Read</a>
+        <a href="/research/inference-workspace/Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf" download="Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf" aria-label="Download PDF of The Inference Workspace"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M8 12h8m-8 4h6"/></svg> PDF</a>
+        <a href="https://doi.org/10.5281/zenodo.25335403" aria-label="DOI for The Inference Workspace">DOI</a>
+        </div>
+      </article>
+      <article class="entry" data-kind="paper">
+        <div class="biblio-label"><span>Paper II</span><time datetime="2026-12-18">18 Dec 2026</time></div>
+        <div class="entry-info">
+          <h3><a href="/research/staged-prefix-fusion/">Staged Prefix Fusion</a></h3>
+          <p>Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs</p>
+        </div>
+        <div class="entry-links">
+        <a href="/research/staged-prefix-fusion/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Read</a>
+        <a href="/research/staged-prefix-fusion/Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf" download="Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf" aria-label="Download PDF of Staged Prefix Fusion"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M8 12h8m-8 4h6"/></svg> PDF</a>
+        <a href="https://doi.org/10.5281/zenodo.25396207" aria-label="DOI for Staged Prefix Fusion">DOI</a>
+        </div>
+      </article>
+      <article class="entry" data-kind="paper">
+        <div class="biblio-label"><span>Paper III</span><time datetime="2026-12-18">18 Dec 2026</time></div>
+        <div class="entry-info">
+          <h3><a href="/research/answer-substitution/">Answer Substitution in Multi-Agent Systems</a></h3>
+          <p>Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance</p>
+        </div>
+        <div class="entry-links">
+        <a href="/research/answer-substitution/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Read</a>
+        <a href="/research/answer-substitution/Seabrook-2026-Paper3-Answer-Substitution-in-Multi-Agent-Systems-v1.0.pdf" download="Seabrook-2026-Paper3-Answer-Substitution-in-Multi-Agent-Systems-v1.0.pdf" aria-label="Download PDF of Answer Substitution in Multi-Agent Systems"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M8 12h8m-8 4h6"/></svg> PDF</a>
+        <a href="https://doi.org/10.5281/zenodo.25397729" aria-label="DOI for Answer Substitution in Multi-Agent Systems">DOI</a>
+        </div>
+      </article>
+      <article class="entry" data-kind="report">
+        <div class="biblio-label"><span>Field report</span><time datetime="2026-12">Dec 2026</time></div>
+        <div class="entry-info">
+          <h3><a href="/research/subq-savant-sparse-reality/">Sparse Full-Context Attention vs. RAG and 1M Dense Models</a></h3>
+          <p>Testing subq-savant-1.4 up to 3.64M Tokens</p>
+        </div>
+        <div class="entry-links">
+        <a href="/research/subq-savant-sparse-reality/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Read</a>
+        <a href="https://github.com/seablab/research/tree/study2-v2.3/studies/2026-12-subq-savant-sparse-reality">Data</a>
+        </div>
+      </article>
+      <article class="entry" data-kind="report">
+        <div class="biblio-label"><span>Field report</span><time datetime="2026-12">Dec 2026</time></div>
+        <div class="entry-info">
+          <h3><a href="/research/decision-models-audit/">Decision Models vs. Generative LLMs</a></h3>
+          <p>Testing Six Late-2026 Endpoints</p>
+        </div>
+        <div class="entry-links">
+        <a href="/research/decision-models-audit/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Read</a>
+        <a href="https://github.com/seablab/research/tree/main/studies/2026-12-decision-models-audit">Data</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="frame">
+  <a class="foot-brand" href="/">Seabrook Lab</a>
+  <span>Andrew Seabrook</span>
+  <div>
+    <a href="https://github.com/seablab">GitHub</a>
+    <a href="https://andrewseabrook.substack.com/">Substack</a>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+<script src="assets/reader.js"></script>
 </body>
 </html>

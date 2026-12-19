@@ -1,766 +1,1565 @@
-"""Build the static GitHub Pages site for `seablab/research`.
+#!/usr/bin/env python3
+"""Static site generator for Seabrook Lab Research (lab.seabrook.co/research/).
 
-Zero third-party dependencies (Python 3.11+ standard library only).
-Auto-discovers every study directory under `studies/` that contains a
-`FIELD_REPORT.md`. Studies without a `FIELD_REPORT.md` stay unpublished on the
-web index until their report is added.
+Builds:
+  - /research/                              Chronological bibliography (papers + field reports)
+  - /research/<paper-slug>/                 Published v1.0 preprints (HTML + verified PDF + .bib)
+  - /research/<alias-slug>/                 Canonical redirect pages for alternate published slugs
+  - /research/<study-slug>/                 Field reports discovered from studies/*/FIELD_REPORT.md
+  - /research/assets/                       Self-hosted STIX Two Text fonts, license, CSS, and JS
 
-Runs cleanly both locally (`python3 tools/build_pages.py --out-dir docs`)
-and inside GitHub Actions (`python3 tools/build_pages.py --out-dir _site`).
-
-For each `studies/YYYY-MM-<slug>/FIELD_REPORT.md`, generates:
-  - <out>/<slug>/index.html        (Full report rendered from FIELD_REPORT.md)
-  - <out>/<slug>/charts/*.png      (All PNG charts from study's charts/ dir)
-  - <out>/<slug>/cover.png         (Optional social preview from charts/cover.png)
-And builds:
-  - <out>/.nojekyll
-  - <out>/index.html               (Research index listing all published reports)
+Uses Python 3.11+ standard library only (zero third-party dependencies, works offline).
 """
+
+from __future__ import annotations
+
 import argparse
-import calendar
+import hashlib
 import html
 import json
 import re
 import shutil
-from dataclasses import dataclass
+import sys
 from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
-REPO = Path(__file__).resolve().parent.parent
-STUDIES_DIR = REPO / "studies"
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
 
-PAGES_BASE = "https://lab.seabrook.co/research"
-HUB_URL = "https://lab.seabrook.co/"
-REPO_TREE_BASE = "https://github.com/seablab/research/tree/main/studies"
-SUBSTACK_URL = "https://andrewseabrook.substack.com"
+import tex_mathml  # noqa: E402
 
+REPO_ROOT = TOOLS_DIR.parent
+STUDIES_DIR = REPO_ROOT / "studies"
+PAPERS_DIR = REPO_ROOT / "papers"
+SITE_ASSETS_DIR = REPO_ROOT / "site_assets"
+
+SITE_ORIGIN = "https://lab.seabrook.co"
+PAGES_BASE = f"{SITE_ORIGIN}/research"
+REPO_BLOB_BASE = "https://github.com/seablab/research/tree/main/studies"
+
+ICON_READ = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/>'
+    "</svg>"
+)
+ICON_PDF = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M8 12h8m-8 4h6"/></svg>'
+)
+ICON_DOWNLOAD = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
+)
+ICON_CITE = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M10 5H4v8h4a5 5 0 0 1-4 5M10 5v8a7 7 0 0 1-5.5 7M20 5h-6v8h4a5 5 0 0 1-4 5m6-13v8a7 7 0 0 1-5.5 7"/></svg>'
+)
+ICON_CODE = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'
+)
+ICON_TOC = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M8 6h14M8 12h14M8 18h14M2 6h1M2 12h1M2 18h1"/></svg>'
+)
+ICON_ZOOM = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>'
+)
+ICON_CLOSE = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="m6 6 12 12M6 18 18 6"/></svg>'
+)
+ICON_COPY = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 5V3H4v13h1"/></svg>'
+)
+
+FAVICON_LINK = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' fill=\'%23fcfbf7\'/%3E%3Ctext x=\'16\' y=\'23\' text-anchor=\'middle\' font-family=\'Georgia,serif\' font-size=\'22\' fill=\'%23164f83\'%3ES%3C/text%3E%3C/svg%3E">'
+
+# Preserved from existing build_pages.py diff: identifiers styled as code in field reports.
+NUMERIC_RATE_RE = re.compile(r"^[~$±<>≤≥+-]*\d[\d,.]*(?:[KMBkmb%s×x]+)?(?:/[\dA-Za-z]+)?$")
 CODE_IDENT_RE = re.compile(
-    r'^(?:/v1/[\w/.-]+|subq-[\w.-]+|pplx-[\w:.-]+|perplexity/[\w:.-]+|typesafe/[\w.-]+|'
-    r'microsoft/[\w.-]+|openai/[\w.-]+|jev-[\w.-]+|microsoft-decision-[\w.-]+|'
-    r'gpt-6-[\w.-]+|claude-[\w.-]+|qwen[\w.-]+|v1\.[23](?::free)?|'
-    r'response_format:\s*json_schema|json_schema|strict:\s*True|logprobs|probabilities\[choice\]|'
-    r'reasoning(?::\s*low)?|max_tokens\s*=\s*\d+|choice|prob_true|verdict|noul|remove_notice|add_notice|'
-    r'abstention_swap|evidence_swap|packet_count_bucket|packet_internal_extremum|perm_idx=0|'
-    r'python/peps|11c90dd|batch_240k\.txt|build_tasks\.py|score\.py|render_social_charts\.py|replay\.py|'
-    r'--mode\s+\w+|Packet-Review-Track|Packet-Intake-Date|Created:|Status:|d16k_0|d352k_[01]|fresh_\d+|'
-    r'systemone|\{"verdict".*|\{"choice".*|false|unanswerable|true)$'
+    r"(^/|[/_{}]|^--|\.py$|\.jsonl?$|\.txt$|\.md$|\.tsv$|\.csv$|"
+    r"^[a-z0-9]+-[a-z0-9.-]+$|^(subq|gpt|pplx|claude|qwen|jev|microsoft|openai|anthropic|perplexity|typesafe|deepseek|gemini|grok|llama)[-_/.]|"
+    r"^(json_schema|response_format|perm_idx|max_tokens|cost_usd|cached_tokens|reasoning_tokens|wait_headers_s|strict_whole_json|archived_extractor|last_complete_json|"
+    r"multi_turn|single_user|system_prefix|reopen\(\)|sendall\(\)|frozen|mutable-tail|local_private|"
+    r"abstention_swap|evidence_swap|remove_notice|add_notice|packet_count_bucket|packet_internal_extremum|"
+    r"noul|logprobs|batch_240k|fresh_\d+|d\d+k_\d+|arena_1m|arena_3m|b2_shuffled|b2_remapped|ssa_\w+|"
+    r"Seq:|Rev:|BM25|RRF|SSE|HBM|KV|NVMe|DRAM|FP8|JSONL?|HTTP|API|CLI|SHA-256|UTC))"
+)
+
+# Paper backtick classification (matching approved Seabrook Lab typography):
+# 1. Numeric / measurement values -> <span class="measure">
+MEASURE_RE = re.compile(
+    r"^(?:[~$±<>≤≥+-]*\s*)?(?:\d[\d,.]*(?:\s*[/–-]\s*[~$±<>≤≥+-]*\d[\d,.]*)?(?:\s*(?:%|pp|s|ms|min|hr|h|M|K|B|KB|KiB|MB|GiB|TB|x|×|tok|tokens|c|cents))?(?:\s*/\s*(?:1K|K|M|q|query|fix|s|min|dec|tok|bank|turn|call))?)$"
+)
+
+# 2. Actual code / paths / API literals / identifiers / model slugs -> <code>
+PAPER_CODE_RE = re.compile(
+    r"[/_{}]|--|\(\)$|\.(?:py|json|jsonl|tsv|csv|md|txt|sh|bib)$|"
+    r"^(?:frozen|mutable-tail|openai/|anthropic/|google/|x-ai/|deepseek/|qwen|gpt-|subq-|claude-|gemini-|grok-|"
+    r"Q\d+\.\.Q\d+|STAGE\d|RESTRICTED_|SPXF_|HTTP\s+\d|Seq:|Rev:|B_\w+|U_\w+|A\d\d|K\s*=|alpha_|p\s*=|"
+    r"compiler_rejected|UNSUPPORTED|UNRESOLVED|insufficient_scope|BORDERLINE|VERIFIED|PARTIAL|HYPOTHESIS|"
+    r"cached_tokens|resident_tier|cache_ttl|kv_blocks|workspace_id|bank_id|expectedLastSeq|"
+    r"rfc_catalog|errata_catalog|all_files|read_file|group_by|lowercase_only|spxf_|verify_paper|"
+    r"gate_[a-z0-9_]+|exp_[a-z0-9_]+|reasoning_context|stage2_|terra_|receipts_v2|\.sealed|studies/)"
 )
 
 
-@dataclass
-class StudyPage:
-    folder: Path
-    slug: str
-    title: str
-    date_label: str
-    kicker: str
-    byline_note: str
-    summary: str
-    repo_url: str
-    page_url: str
-    has_cover: bool
-    body_html: str
+def strip_date_prefix(dirname: str) -> str:
+    return re.sub(r"^\d{4}-\d{2}-", "", dirname)
 
 
-def fmt_inline(text: str) -> str:
-    tokens: list[str] = []
+def slugify_id(text: str) -> str:
+    clean = re.sub(r"[`*_]", "", text)
+    clean = re.sub(r"[^a-zA-Z0-9\s.-]+", "", clean).strip().lower()
+    # Numbered sections: "1. Introduction" -> "sec-1", "3.2 The five-stage..." -> "sec-3-2"
+    m = re.match(r"^(\d+(?:\.\d+)*)\b", clean)
+    if m:
+        return "sec-" + m.group(1).replace(".", "-")
+    if clean == "abstract":
+        return "abstract"
+    if clean == "references":
+        return "references"
+    slug = re.sub(r"[\s.]+", "-", clean).strip("-")
+    return slug or "section"
 
-    def stash(h: str) -> str:
-        idx = len(tokens)
-        tokens.append(h)
-        return f"\x00T{idx}\x00"
 
-    def repl_link(m):
-        lbl, url = m.group(1), m.group(2).strip()
-        return stash(f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{fmt_inline(lbl)}</a>')
-    text = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', repl_link, text)
+def normalize_site_href(url: str) -> str:
+    """Convert same-origin lab.seabrook.co URLs to root-relative paths.
 
-    def repl_code(m):
+    Root-relative paths (/research/..., /tornus/, /) work identically on
+    https://lab.seabrook.co and in the local interconnected preview server.
+    """
+    if url == SITE_ORIGIN or url == f"{SITE_ORIGIN}/":
+        return "/"
+    if url.startswith(f"{SITE_ORIGIN}/"):
+        return url[len(SITE_ORIGIN) :]
+    return url
+
+
+def split_title_subtitle(full_title: str) -> Tuple[str, str]:
+    if ": " in full_title:
+        t, sub = full_title.split(": ", 1)
+        return t.strip(), sub.strip()
+    return full_title.strip(), ""
+
+
+def format_subtitle_html(subtitle: str) -> str:
+    escaped = html.escape(subtitle)
+    escaped = escaped.replace("Multi-Bank", '<span class="nowrap">Multi-Bank</span>')
+    return escaped
+
+
+def find_inline_math_spans(text: str) -> List[Tuple[int, int, str]]:
+    """Locate genuine inline TeX math spans $...$ while ignoring currency amounts."""
+    out: List[Tuple[int, int, str]] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] == "$":
+            if i + 1 < n and text[i + 1] == "$":
+                i += 2
+                continue
+            j = text.find("$", i + 1)
+            if j != -1 and "\n" not in text[i + 1 : j]:
+                inner = text[i + 1 : j]
+                if inner and not inner[0].isspace() and not inner[-1].isspace():
+                    inner_notext = re.sub(r"\\text\{[^}]*\}", "", inner)
+                    inner_nocmd = re.sub(r"\\[A-Za-z]+", "", inner_notext)
+                    is_currency = False
+                    if inner[0].isdigit():
+                        has_math_op = any(ch in inner_notext for ch in ("\\", "^", "_", "="))
+                        has_prose = bool(re.search(r"\b[a-z]{3,}\b", inner_nocmd))
+                        if not has_math_op or has_prose:
+                            is_currency = True
+                    else:
+                        if re.search(
+                            r"\b(the|and|for|with|from|across|under|calls|tokens|cents|warm|cold|total|cost|per|vs)\b",
+                            inner_nocmd,
+                        ):
+                            is_currency = True
+                    if not is_currency:
+                        out.append((i, j + 1, inner))
+                        i = j + 1
+                        continue
+        i += 1
+    return out
+
+
+def format_paper_inline(
+    text: str,
+    known_ids: Optional[set[str]] = None,
+    is_reference: bool = False,
+) -> str:
+    """Render inline Markdown + TeX math for published papers."""
+    tokens: Dict[str, str] = {}
+
+    def stash(fragment: str) -> str:
+        key = f"\x00T{len(tokens)}\x00"
+        tokens[key] = fragment
+        return key
+
+    # 1. Backtick spans first (so math/emphasis never touches code)
+    def repl_code(m: re.Match[str]) -> str:
+        raw = m.group(1)
+        esc = html.escape(raw)
+        if MEASURE_RE.match(raw.strip()):
+            return stash(f'<span class="measure">{esc}</span>')
+        if PAPER_CODE_RE.search(raw):
+            return stash(f"<code>{esc}</code>")
+        # Short model/system/label names kept in crisp serif like the approved mockup
+        if re.match(r"^[0-9.,~<>≤≥±+-]+(?:\s*(?:s|ms|c|cents|tok|M|K|%|x|×))", raw):
+            return stash(f"<code>{esc}</code>")
+        return stash(f"<span>{esc}</span>")
+
+    text = re.sub(r"`([^`]+)`", repl_code, text)
+
+    # 2. Inline TeX math ($...$)
+    math_spans = find_inline_math_spans(text)
+    if math_spans:
+        parts: List[str] = []
+        last = 0
+        for a, b, expr in math_spans:
+            parts.append(text[last:a])
+            parts.append(stash(tex_mathml.render_inline_math(expr)))
+            last = b
+        parts.append(text[last:])
+        text = "".join(parts)
+
+    # 3. Markdown links [label](url)
+    def repl_link(m: re.Match[str]) -> str:
+        label = format_paper_inline(m.group(1), known_ids=known_ids, is_reference=is_reference)
+        raw_url = m.group(2).strip()
+        url = normalize_site_href(raw_url)
+        ext = url.startswith("http://") or url.startswith("https://")
+        cls = ' class="refurl"' if (is_reference and raw_url == m.group(1).strip()) else ""
+        target = ' target="_blank" rel="noopener"' if ext else ""
+        return stash(f'<a href="{html.escape(url, quote=True)}"{cls}{target}>{label}</a>')
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
+
+    # 4. Bare URLs and arXiv IDs (especially inside References)
+    if is_reference:
+        def repl_arxiv(m: re.Match[str]) -> str:
+            aid = m.group(1)
+            return stash(
+                f'<a href="https://arxiv.org/abs/{aid}" target="_blank" rel="noopener">arXiv:{aid}</a>'
+            )
+
+        def repl_bare_url(m: re.Match[str]) -> str:
+            url = m.group(0)
+            trail = ""
+            while url and url[-1] in ".,;:)":
+                trail = url[-1] + trail
+                url = url[:-1]
+            return (
+                stash(
+                    f'<a href="{html.escape(url, quote=True)}" class="refurl" target="_blank" rel="noopener">{html.escape(url)}</a>'
+                )
+                + trail
+            )
+
+        text = re.sub(r"https?://[^\s<>)]+", repl_bare_url, text)
+        text = re.sub(r"\barXiv:(\d{4}\.\d{4,5}(?:v\d+)?)\b", repl_arxiv, text)
+
+    # 5. Escape remaining plain text, then stash Markdown backslash escapes (\*)
+    text = html.escape(text)
+    text = re.sub(r"\\([*_`])", lambda m: stash(m.group(1)), text)
+
+    # 6. Bold & italics
+    text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
+
+    # 7. Internal cross-references (§3.2, Table 4.1, Figure 1) when targets exist
+    if known_ids and not is_reference:
+        def repl_sec(m: re.Match[str]) -> str:
+            num = m.group(1)
+            tid = "sec-" + num.replace(".", "-")
+            if tid in known_ids:
+                return f'<a class="xref" href="#{tid}">§{num}</a>'
+            return m.group(0)
+
+        def repl_table(m: re.Match[str]) -> str:
+            num = m.group(1)
+            tid = "table-" + num.replace(".", "-")
+            if tid in known_ids:
+                return f'<a class="xref" href="#{tid}">Table {num}</a>'
+            return m.group(0)
+
+        def repl_fig(m: re.Match[str]) -> str:
+            num = m.group(1)
+            tid = f"fig-{num}"
+            if tid in known_ids:
+                return f'<a class="xref" href="#{tid}">Figure {num}</a>'
+            return m.group(0)
+
+        text = re.sub(r"§(\d+(?:\.\d+)*)", repl_sec, text)
+        text = re.sub(r"\bTable\s+(\d+(?:\.\d+)*)\b", repl_table, text)
+        text = re.sub(r"\bFigure\s+(\d+)\b", repl_fig, text)
+
+    # 8. Unstash placeholders (nested links may contain stashed tokens)
+    for _ in range(3):
+        if "\x00T" not in text:
+            break
+        for k, v in tokens.items():
+            if k in text:
+                text = text.replace(k, v)
+    return text
+
+
+def format_report_inline(text: str) -> str:
+    """Render inline Markdown for field reports, preserving existing Study 1 & 2 style."""
+    tokens: Dict[str, str] = {}
+
+    def stash(fragment: str) -> str:
+        key = f"\x00R{len(tokens)}\x00"
+        tokens[key] = fragment
+        return key
+
+    def repl_code(m: re.Match[str]) -> str:
         inner = m.group(1)
         esc = html.escape(inner)
-        if CODE_IDENT_RE.match(inner.strip()):
+        if not NUMERIC_RATE_RE.match(inner.strip()) and CODE_IDENT_RE.search(inner):
             return stash(f"<code>{esc}</code>")
-        return stash(f'<span class="num">{esc}</span>')
-    text = re.sub(r'`([^`]+)`', repl_code, text)
+        return stash(f'<span class="measure">{esc}</span>')
 
-    def repl_url(m):
-        u = m.group(0)
-        return stash(f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener">{html.escape(u)}</a>')
-    text = re.sub(r'https?://[^\s<>]+', repl_url, text)
+    text = re.sub(r"`([^`]+)`", repl_code, text)
+
+    def repl_link(m: re.Match[str]) -> str:
+        label = format_report_inline(m.group(1))
+        raw_url = m.group(2).strip()
+        url = normalize_site_href(raw_url)
+        ext = url.startswith("http://") or url.startswith("https://")
+        target = ' target="_blank" rel="noopener"' if ext else ""
+        return stash(f'<a href="{html.escape(url, quote=True)}"{target}>{label}</a>')
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
+
+    # Bare URLs
+    def repl_bare(m: re.Match[str]) -> str:
+        raw_url = m.group(0)
+        url = normalize_site_href(raw_url)
+        ext = url.startswith("http://") or url.startswith("https://")
+        target = ' target="_blank" rel="noopener"' if ext else ""
+        return stash(f'<a href="{html.escape(url, quote=True)}"{target}>{html.escape(raw_url)}</a>')
+
+    text = re.sub(r"https?://[^\s<>)]+", repl_bare, text)
 
     text = html.escape(text)
-    text = re.sub(r'\*\*\*([^*]+)\*\*\*', r'<strong><em>\1</em></strong>', text)
-    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
-    text = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', text)
+    text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
 
-    def restore(m):
-        return tokens[int(m.group(1))]
-    return re.sub(r'\x00T(\d+)\x00', restore, text)
-
-
-def _strip_md(text: str) -> str:
-    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
-    text = re.sub(r'[*_`]', '', text)
-    return re.sub(r'\s+', ' ', text).strip()
-
-
-def _parse_ul(lines: list[str], i: int, indent: int) -> tuple[str, int]:
-    cls = "prose-list" if indent == 0 else ("sub-list" if indent == 2 else "sub-list-2")
-    items: list[str] = []
-    prefix = " " * indent + "- "
-    while i < len(lines):
-        raw = lines[i]
-        if not raw.startswith(prefix):
+    for _ in range(3):
+        if "\x00R" not in text:
             break
-        if raw[indent:indent+2] != "- ":
-            break
-        content = fmt_inline(raw[indent+2:].strip())
-        i += 1
-        if i < len(lines) and lines[i].startswith(" " * (indent + 2) + "- "):
-            sub_html, i = _parse_ul(lines, i, indent + 2)
-            content += "\n" + sub_html
-        items.append(f"<li>{content}</li>")
-    return f'<ul class="{cls}">\n' + "\n".join(items) + "\n</ul>", i
+        for k, v in tokens.items():
+            if k in text:
+                text = text.replace(k, v)
+    return text
 
 
-def parse_field_report(md: str, repo_url: str) -> tuple[str, str, str]:
-    lines = md.splitlines()
-    title = ""
-    first_para = ""
-    out: list[str] = []
+def split_md_table_row(line: str) -> List[str]:
+    """Split a Markdown pipe table row while respecting escaped pipes and backticks."""
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    cells: List[str] = []
+    cur: List[str] = []
+    in_code = False
     i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch == "\\" and i + 1 < len(s) and s[i + 1] == "|":
+            cur.append("|")
+            i += 2
+            continue
+        if ch == "`":
+            in_code = not in_code
+            cur.append(ch)
+            i += 1
+            continue
+        if ch == "|" and not in_code:
+            cells.append("".join(cur).strip())
+            cur = []
+            i += 1
+            continue
+        cur.append(ch)
+        i += 1
+    cells.append("".join(cur).strip())
+    return cells
 
-    while i < len(lines):
-        raw = lines[i]
-        s = raw.strip()
 
-        if not s:
+def parse_table_alignments(sep_line: str) -> List[str]:
+    cells = split_md_table_row(sep_line)
+    aligns: List[str] = []
+    for c in cells:
+        c = c.strip()
+        if c.startswith(":") and c.endswith(":"):
+            aligns.append("center")
+        elif c.endswith(":"):
+            aligns.append("right")
+        else:
+            aligns.append("left")
+    return aligns
+
+
+def is_table_sep(line: str) -> bool:
+    s = line.strip()
+    if "|" not in s:
+        return False
+    cells = split_md_table_row(s)
+    return bool(cells) and all(re.match(r"^:?-{2,}:?$", c.strip()) for c in cells)
+
+
+def parse_paper_markdown(
+    md_text: str,
+    meta: Dict[str, Any],
+) -> Tuple[str, List[Dict[str, str]]]:
+    """Parse a published WHITEPAPER.md into semantic HTML and TOC entries."""
+    # Strip the top print header block before ## Abstract
+    idx_abs = md_text.find("\n## Abstract")
+    if idx_abs != -1:
+        body_md = md_text[idx_abs + 1 :]
+    elif md_text.startswith("## Abstract"):
+        body_md = md_text
+    else:
+        body_md = md_text
+
+    lines = body_md.splitlines()
+
+    # Pass 1: collect all heading IDs, table IDs, and figure IDs for cross-references
+    known_ids: set[str] = set()
+    in_fence = False
+    for line in lines:
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        hm = re.match(r"^(#{2,4})\s+(.+)$", line)
+        if hm:
+            known_ids.add(slugify_id(hm.group(2).strip()))
+        tm = re.match(r"^\*Table\s+(\d+(?:\.\d+)*)\.", line.strip())
+        if tm:
+            known_ids.add("table-" + tm.group(1).replace(".", "-"))
+    for fig in meta.get("mermaid_figures", []):
+        if fig.get("id"):
+            known_ids.add(fig["id"])
+
+    # Pass 2: render blocks
+    out: List[str] = []
+    toc: List[Dict[str, str]] = []
+    toc_labels: Dict[str, str] = meta.get("toc_labels", {})
+    mermaid_figs = list(meta.get("mermaid_figures", []))
+    mermaid_idx = 0
+
+    in_abstract = False
+    in_references = False
+    pending_table_caption: Optional[str] = None
+
+    i = 0
+    n = len(lines)
+
+    def close_abstract_if_open() -> None:
+        nonlocal in_abstract
+        if in_abstract:
+            out.append("</section>")
+            in_abstract = False
+
+    def flush_pending_caption() -> None:
+        nonlocal pending_table_caption
+        if pending_table_caption is not None:
+            out.append(f"<p>{format_paper_inline(pending_table_caption, known_ids=known_ids)}</p>")
+            pending_table_caption = None
+
+    def parse_list(start: int) -> Tuple[str, int]:
+        """Parse nested unordered/ordered Markdown lists."""
+        def item_info(line: str) -> Optional[Tuple[int, str, str]]:
+            m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
+            if m_ul:
+                return (len(m_ul.group(1)), "ul", m_ul.group(2))
+            m_ol = re.match(r"^(\s*)\d+\.\s+(.*)$", line)
+            if m_ol:
+                return (len(m_ol.group(1)), "ol", m_ol.group(2))
+            return None
+
+        first = item_info(lines[start])
+        assert first is not None
+        base_indent, list_tag, _ = first
+        buf: List[str] = [f"<{list_tag}>"]
+        j = start
+        while j < n:
+            if not lines[j].strip():
+                # Peek ahead: if next non-blank line continues same list level, consume blank
+                k = j + 1
+                while k < n and not lines[k].strip():
+                    k += 1
+                nxt = item_info(lines[k]) if k < n else None
+                if nxt is not None and nxt[0] >= base_indent and (nxt[0] > base_indent or nxt[1] == list_tag):
+                    j = k
+                    continue
+                break
+            info = item_info(lines[j])
+            if info is None or info[0] < base_indent:
+                break
+            if info[0] == base_indent and info[1] != list_tag:
+                break
+            if info[0] > base_indent:
+                sub_html, j = parse_list(j)
+                if buf and buf[-1].endswith("</li>"):
+                    buf[-1] = buf[-1][:-5] + sub_html + "</li>"
+                else:
+                    buf.append(sub_html)
+                continue
+            # Regular item at base_indent
+            item_text_lines = [info[2]]
+            j += 1
+            while j < n:
+                if not lines[j].strip():
+                    break
+                nxt = item_info(lines[j])
+                if nxt is not None:
+                    break
+                # Continuation line indented
+                if re.match(r"^\s+\S", lines[j]) and not lines[j].strip().startswith(("```", "|", "$$")):
+                    item_text_lines.append(lines[j].strip())
+                    j += 1
+                else:
+                    break
+            item_html = format_paper_inline(
+                " ".join(item_text_lines),
+                known_ids=known_ids,
+                is_reference=in_references,
+            )
+            # Check for immediate nested list
+            sub_html = ""
+            if j < n:
+                nxt = item_info(lines[j])
+                if nxt is not None and nxt[0] > base_indent:
+                    sub_html, j = parse_list(j)
+            buf.append(f"<li>{item_html}{sub_html}</li>")
+        buf.append(f"</{list_tag}>")
+        return "".join(buf), j
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
             i += 1
             continue
 
-        if s.startswith("# ") and not title:
-            title = s[2:].strip()
+        # Horizontal rule
+        if stripped == "---":
+            flush_pending_caption()
             i += 1
             continue
 
-        if s == "---":
-            out.append('<hr class="section-rule">')
+        # Display math block $$...$$
+        if stripped.startswith("$$"):
+            flush_pending_caption()
+            if stripped.endswith("$$") and len(stripped) > 4:
+                tex = stripped[2:-2].strip()
+                i += 1
+            else:
+                math_lines = [stripped[2:]]
+                i += 1
+                while i < n and not lines[i].strip().endswith("$$"):
+                    math_lines.append(lines[i])
+                    i += 1
+                if i < n:
+                    tail = lines[i].strip()[:-2]
+                    if tail:
+                        math_lines.append(tail)
+                    i += 1
+                tex = "\n".join(math_lines).strip()
+            out.append(tex_mathml.render_display_math(tex))
+            continue
+
+        # Fenced code block (mermaid or shell/code)
+        if stripped.startswith("```"):
+            flush_pending_caption()
+            lang = stripped[3:].strip().lower()
+            code_lines: List[str] = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < n:
+                i += 1
+            code_text = "\n".join(code_lines)
+            if lang == "mermaid" and mermaid_idx < len(mermaid_figs):
+                fig = mermaid_figs[mermaid_idx]
+                mermaid_idx += 1
+                fid = html.escape(fig["id"])
+                img_src = html.escape(fig["image"])
+                alt = html.escape(fig["alt"])
+                w = fig.get("width", "")
+                h = fig.get("height", "")
+                dims = f' width="{w}" height="{h}"' if (w and h) else ""
+                fig_label = html.escape(fig.get("label", "Figure."))
+                fig_cap = fig.get("caption", "")
+                out.append(
+                    f'<figure id="{fid}" class="diagram">'
+                    f'<button type="button" data-zoom="figure" aria-label="Enlarge {fig_label.rstrip(".")}">'
+                    f'<img alt="{alt}"{dims} src="{img_src}">'
+                    f"<span>{ICON_ZOOM} Enlarge</span>"
+                    f"</button>"
+                    f"<details><summary>Text version of figure</summary>"
+                    f"<pre>{html.escape(code_text)}</pre></details>"
+                    f"<figcaption><b>{fig_label}</b> {fig_cap}</figcaption>"
+                    f"</figure>"
+                )
+            else:
+                cls = ' class="commands"' if lang in ("sh", "bash", "shell") else ""
+                out.append(f'<pre{cls} tabindex="0"><code>{html.escape(code_text)}</code></pre>')
+            continue
+
+        # Headings ##, ###, ####
+        hm = re.match(r"^(#{2,4})\s+(.+)$", line)
+        if hm:
+            flush_pending_caption()
+            level = len(hm.group(1))
+            raw_heading = hm.group(2).strip()
+            hid = slugify_id(raw_heading)
+            heading_html = format_paper_inline(raw_heading, known_ids=known_ids)
+            if level == 2:
+                close_abstract_if_open()
+                in_references = hid == "references"
+                if hid == "abstract":
+                    in_abstract = True
+                    out.append(f'<section class="abstract"><h2 id="{hid}">{heading_html}</h2>')
+                else:
+                    out.append(f'<h2 id="{hid}">{heading_html}</h2>')
+                # Build TOC entry
+                num_match = re.match(r"^(\d+)\.\s+(.+)$", re.sub(r"[`*_]", "", raw_heading))
+                full_title_attr = re.sub(r"[`*_]", "", raw_heading)
+                short_label = toc_labels.get(hid, num_match.group(2) if num_match else full_title_attr)
+                toc.append(
+                    {
+                        "id": hid,
+                        "num": num_match.group(1) if num_match else "",
+                        "label": short_label,
+                        "title": full_title_attr,
+                    }
+                )
+            else:
+                out.append(f'<h{level} id="{hid}">{heading_html}</h{level}>')
             i += 1
             continue
 
-        if re.match(r'^#{2,4}\s+', s):
-            heading = re.sub(r'^#{2,4}\s+', '', s)
-            out.append(f"<h2>{fmt_inline(heading)}</h2>")
-            i += 1
-            continue
+        # Table caption right before a Markdown table: *Table X.Y. ...*
+        if re.match(r"^\*Table\s+\d+(?:\.\d+)*\..*\*$", stripped):
+            flush_pending_caption()
+            # Look ahead to confirm a table follows within 2 lines
+            k = i + 1
+            while k < n and not lines[k].strip():
+                k += 1
+            if k + 1 < n and lines[k].strip().startswith("|") and is_table_sep(lines[k + 1]):
+                pending_table_caption = stripped[1:-1]
+                i += 1
+                continue
 
-        m_img = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', s)
-        if m_img:
-            alt = m_img.group(1)
-            rel_path = m_img.group(2)
+        # Markdown pipe table
+        if stripped.startswith("|") and i + 1 < n and is_table_sep(lines[i + 1]):
+            headers = split_md_table_row(lines[i])
+            aligns = parse_table_alignments(lines[i + 1])
+            i += 2
+            rows: List[List[str]] = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append(split_md_table_row(lines[i]))
+                i += 1
+            ncols = len(headers)
+            while len(aligns) < ncols:
+                aligns.append("left")
+
+            # Caption & IDs
+            cap_text = pending_table_caption or ""
+            pending_table_caption = None
+            tab_id = ""
+            tab_label = "Table"
+            cap_html = ""
+            m_cap = re.match(r"^(Table\s+(\d+(?:\.\d+)*)\.)\s*(.*)$", cap_text)
+            if m_cap:
+                tab_label = f"Table {m_cap.group(2)}"
+                tab_id = "table-" + m_cap.group(2).replace(".", "-")
+                cap_html = f"<b>{html.escape(m_cap.group(1))}</b> {format_paper_inline(m_cap.group(3), known_ids=known_ids)}"
+            elif cap_text:
+                tab_id = f"table-{len(out)}"
+                cap_html = format_paper_inline(cap_text, known_ids=known_ids)
+            else:
+                tab_id = f"table-{len(out)}"
+
+            cap_id = f"caption-{tab_id}"
+            ths = []
+            for ci, cell in enumerate(headers):
+                al = aligns[ci]
+                ths.append(f'<th scope="col" align="{al}">{format_paper_inline(cell, known_ids=known_ids)}</th>')
+            trs = []
+            for row in rows:
+                tds = []
+                for ci in range(ncols):
+                    cell = row[ci] if ci < len(row) else ""
+                    al = aligns[ci]
+                    tds.append(f'<td align="{al}">{format_paper_inline(cell, known_ids=known_ids)}</td>')
+                trs.append(f"<tr>{''.join(tds)}</tr>")
+
+            figcaption = f'<figcaption id="{cap_id}">{cap_html}</figcaption>' if cap_html else ""
+            aria_ref = f' aria-labelledby="{cap_id}"' if cap_html else ""
             out.append(
-                f'<figure class="chart-figure">'
-                f'<div class="chart-frame">'
-                f'<a href="{html.escape(rel_path, quote=True)}" target="_blank" rel="noopener" title="Click to open full-resolution chart">'
-                f'<img src="{html.escape(rel_path, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
-                f'</a></div>'
-                f'<figcaption>{html.escape(alt)} <span class="zoom-hint">(click chart to enlarge)</span></figcaption>'
-                f'</figure>'
+                f'<figure class="table-figure" id="{tab_id}">'
+                f"{figcaption}"
+                f'<div class="table-tools"><button type="button" class="expand" data-zoom="table" aria-label="Expand {html.escape(tab_label)}">'
+                f"{ICON_ZOOM} Expand table</button></div>"
+                f'<div class="tabscroll" tabindex="0" role="region"{aria_ref}>'
+                f'<table class="cols-{ncols}"><thead><tr>{"".join(ths)}</tr></thead>'
+                f"<tbody>{''.join(trs)}</tbody></table></div></figure>"
+            )
+            continue
+
+        # Lists (unordered or ordered)
+        if re.match(r"^\s*(?:[-*]|\d+\.)\s+", line):
+            flush_pending_caption()
+            list_html, i = parse_list(i)
+            out.append(list_html)
+            continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            flush_pending_caption()
+            q_lines: List[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            out.append(
+                f'<blockquote class="author-note"><p>{format_paper_inline(" ".join(q_lines), known_ids=known_ids)}</p></blockquote>'
+            )
+            continue
+
+        # Paragraph
+        flush_pending_caption()
+        p_lines = [stripped]
+        i += 1
+        while i < n:
+            nxt = lines[i]
+            nxt_s = nxt.strip()
+            if (
+                not nxt_s
+                or nxt_s == "---"
+                or nxt_s.startswith(("#", ">", "```", "$$", "|"))
+                or re.match(r"^\s*(?:[-*]|\d+\.)\s+", nxt)
+            ):
+                break
+            p_lines.append(nxt_s)
+            i += 1
+        para_text = " ".join(p_lines)
+        out.append(f"<p>{format_paper_inline(para_text, known_ids=known_ids, is_reference=in_references)}</p>")
+
+    close_abstract_if_open()
+    return "\n".join(out), toc
+
+
+def parse_report_markdown(
+    md_text: str,
+    repo_url: str,
+) -> Tuple[str, str, List[Dict[str, str]]]:
+    """Parse a study FIELD_REPORT.md into (title, body_html, toc)."""
+    lines = md_text.splitlines()
+    title = "Field Report"
+    body_start = 0
+    for idx, line in enumerate(lines):
+        if line.startswith("# "):
+            title = line[2:].strip()
+            body_start = idx + 1
+            break
+
+    lines = lines[body_start:]
+    out: List[str] = []
+    toc: List[Dict[str, str]] = []
+    seen_ids: Dict[str, int] = {}
+
+    def unique_id(raw: str) -> str:
+        base = slugify_id(raw)
+        if base not in seen_ids:
+            seen_ids[base] = 1
+            return base
+        seen_ids[base] += 1
+        return f"{base}-{seen_ids[base]}"
+
+    i = 0
+    n = len(lines)
+
+    def parse_list(start: int) -> Tuple[str, int]:
+        def item_info(line: str) -> Optional[Tuple[int, str, str]]:
+            m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
+            if m_ul:
+                return (len(m_ul.group(1)), "ul", m_ul.group(2))
+            m_ol = re.match(r"^(\s*)\d+\.\s+(.*)$", line)
+            if m_ol:
+                return (len(m_ol.group(1)), "ol", m_ol.group(2))
+            return None
+
+        first = item_info(lines[start])
+        assert first is not None
+        base_indent, list_tag, _ = first
+        buf: List[str] = [f"<{list_tag}>"]
+        j = start
+        while j < n:
+            if not lines[j].strip():
+                k = j + 1
+                while k < n and not lines[k].strip():
+                    k += 1
+                nxt = item_info(lines[k]) if k < n else None
+                if nxt is not None and nxt[0] >= base_indent and (nxt[0] > base_indent or nxt[1] == list_tag):
+                    j = k
+                    continue
+                break
+            info = item_info(lines[j])
+            if info is None or info[0] < base_indent:
+                break
+            if info[0] == base_indent and info[1] != list_tag:
+                break
+            if info[0] > base_indent:
+                sub_html, j = parse_list(j)
+                if buf and buf[-1].endswith("</li>"):
+                    buf[-1] = buf[-1][:-5] + sub_html + "</li>"
+                else:
+                    buf.append(sub_html)
+                continue
+            item_html = format_report_inline(info[2])
+            j += 1
+            sub_html = ""
+            if j < n:
+                nxt = item_info(lines[j])
+                if nxt is not None and nxt[0] > base_indent:
+                    sub_html, j = parse_list(j)
+            buf.append(f"<li>{item_html}{sub_html}</li>")
+        buf.append(f"</{list_tag}>")
+        return "".join(buf), j
+
+    fig_count = 0
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        if stripped == "---":
+            # Headings carry their own top rule; emit <hr> only if not followed by a heading
+            k = i + 1
+            while k < n and not lines[k].strip():
+                k += 1
+            if k < n and not re.match(r"^#{2,4}\s+", lines[k]):
+                out.append("<hr>")
+            i += 1
+            continue
+
+        # Field report headings (#### used as major section headers in existing reports)
+        hm = re.match(r"^(#{2,4})\s+(.+)$", line)
+        if hm:
+            raw_heading = hm.group(2).strip()
+            hid = unique_id(raw_heading)
+            heading_html = format_report_inline(raw_heading)
+            out.append(f'<h2 id="{hid}">{heading_html}</h2>')
+            clean_label = re.sub(r"[`*_]", "", raw_heading)
+            num_m = re.match(r"^(\d+)\.\s+(.+)$", clean_label)
+            short = num_m.group(2) if num_m else clean_label
+            # Keep sidebar TOC labels concise while putting full heading in title=""
+            if ":" in short and len(short) > 42:
+                short = short.split(":", 1)[0].strip()
+            toc.append(
+                {
+                    "id": hid,
+                    "num": num_m.group(1) if num_m else "",
+                    "label": short,
+                    "title": clean_label,
+                }
             )
             i += 1
             continue
 
-        if s.startswith(">"):
-            q_lines = []
-            while i < len(lines) and lines[i].strip().startswith(">"):
-                q_lines.append(re.sub(r'^>\s?', '', lines[i].strip()))
+        # Image figure ![caption](charts/...)
+        im = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if im:
+            fig_count += 1
+            cap = im.group(1).strip()
+            src = im.group(2).strip()
+            out.append(
+                f'<figure class="report-figure" id="fig-{fig_count}">'
+                f'<button type="button" data-zoom="chart" aria-label="Enlarge Figure {fig_count}: {html.escape(cap)}">'
+                f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(cap)}" loading="lazy">'
+                f'<span class="zoom-cue">{ICON_ZOOM} Enlarge figure</span>'
+                f"</button>"
+                f"<figcaption><b>Figure {fig_count}.</b> {format_report_inline(cap)}</figcaption>"
+                f"</figure>"
+            )
+            i += 1
+            continue
+
+        # Blockquote / GitHub-style callout (> [!NOTE], > [!TIP], or > *Author's note:...*)
+        if stripped.startswith(">"):
+            q_lines: List[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
                 i += 1
-            first = q_lines[0].strip() if q_lines else ""
-            if first in ("[!NOTE]", "[!TIP]"):
-                kind = "note" if first == "[!NOTE]" else "tip"
-                badge = "Metric Guide" if kind == "note" else "Methodological Catch"
+            first_q = q_lines[0].strip() if q_lines else ""
+            cm = re.match(r"^\[!(NOTE|TIP|IMPORTANT|WARNING)\]$", first_q, re.I)
+            if cm:
+                kind = cm.group(1).upper()
+                label = "Method note" if kind == "NOTE" else ("Practical tip" if kind == "TIP" else kind.title())
                 body_lines = q_lines[1:]
-                inner_parts = []
-                li_buf = []
+                inner_parts: List[str] = []
+                list_buf: List[str] = []
                 for bl in body_lines:
                     bs = bl.strip()
                     if not bs:
                         continue
                     if bs.startswith("- "):
-                        li_buf.append(f"<li>{fmt_inline(bs[2:].strip())}</li>")
+                        list_buf.append(f"<li>{format_report_inline(bs[2:].strip())}</li>")
                     else:
-                        if li_buf:
-                            inner_parts.append("<ul>" + "".join(li_buf) + "</ul>")
-                            li_buf = []
-                        inner_parts.append(f"<p>{fmt_inline(bs)}</p>")
-                if li_buf:
-                    inner_parts.append("<ul>" + "".join(li_buf) + "</ul>")
+                        if list_buf:
+                            inner_parts.append(f"<ul>{''.join(list_buf)}</ul>")
+                            list_buf = []
+                        inner_parts.append(f"<p>{format_report_inline(bs)}</p>")
+                if list_buf:
+                    inner_parts.append(f"<ul>{''.join(list_buf)}</ul>")
                 out.append(
-                    f'<aside class="callout callout-{kind}">'
-                    f'<div class="callout-badge">{badge}</div>'
-                    f'{"".join(inner_parts)}</aside>'
+                    f'<aside class="callout"><div class="callout-label">{label}</div>{"".join(inner_parts)}</aside>'
                 )
             else:
-                q_text = " ".join(l for l in q_lines if l.strip())
-                out.append(f'<blockquote class="author-note"><p>{fmt_inline(q_text)}</p></blockquote>')
+                out.append(
+                    f'<aside class="author-note"><p>{format_report_inline(" ".join(q_lines))}</p></aside>'
+                )
             continue
 
-        if s.startswith("Every archived artifact is public"):
-            p_lines = [s]
+        # Artifact repository tail paragraph ("Every archived artifact is public..." + arrow link)
+        if stripped.startswith("Every archived artifact is public"):
+            p_lines = [stripped]
             i += 1
-            while i < len(lines) and lines[i].strip():
-                p_lines.append(lines[i].strip())
+            arrow_url = repo_url
+            while i < n and lines[i].strip():
+                ln = lines[i].strip()
+                m_arrow = re.match(r"^→\s*\*\*(https?://[^*]+)\*\*$", ln)
+                if m_arrow:
+                    arrow_url = m_arrow.group(1).strip()
+                else:
+                    p_lines.append(ln)
                 i += 1
-            desc = p_lines[0]
-            short_repo = repo_url.replace("https://", "")
             out.append(
-                f'<section class="repo-card">'
-                f'<div class="repo-card-eyebrow">Open Data &amp; Reproducibility</div>'
-                f'<p>{fmt_inline(desc)}</p>'
-                f'<div class="repo-card-link">'
-                f'<a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener">{html.escape(short_repo)} &rarr;</a>'
-                f'</div></section>'
+                f'<section class="artifact-box">'
+                f'<div class="aside-label">Public Artifacts &amp; Offline Verification</div>'
+                f'<p>{format_report_inline(" ".join(p_lines))}</p>'
+                f'<div class="links">'
+                f'<a href="{html.escape(arrow_url, quote=True)}" target="_blank" rel="noopener">Browse study data &amp; scripts on GitHub</a>'
+                f"</div>"
+                f"</section>"
             )
             continue
 
-        if re.match(r'^-\s+', raw):
-            html_list, i = _parse_ul(lines, i, 0)
-            out.append(html_list)
+        # Lists
+        if re.match(r"^\s*(?:[-*]|\d+\.)\s+", line):
+            list_html, i = parse_list(i)
+            out.append(list_html)
             continue
 
-        if re.match(r'^\d+\.\s+', s):
-            items = []
-            while i < len(lines) and re.match(r'^\d+\.\s+', lines[i].strip()):
-                items.append(f"<li>{fmt_inline(re.sub(r'^\d+\.\s+', '', lines[i].strip()))}</li>")
-                i += 1
-            out.append('<ol class="prose-list">\n' + "\n".join(items) + "\n</ol>")
-            continue
-
-        p_lines = []
-        while i < len(lines):
-            cur = lines[i]
-            cs = cur.strip()
-            if not cs or cs == "---" or cs.startswith(("#", ">", "![")) or re.match(r'^-\s+', cur) or re.match(r'^\d+\.\s+', cs):
+        # Regular paragraph
+        p_lines = [stripped]
+        i += 1
+        while i < n:
+            nxt = lines[i]
+            nxt_s = nxt.strip()
+            if (
+                not nxt_s
+                or nxt_s == "---"
+                or nxt_s.startswith(("#", ">", "!["))
+                or re.match(r"^\s*(?:[-*]|\d+\.)\s+", nxt)
+            ):
                 break
-            p_lines.append(cs)
+            p_lines.append(nxt_s)
             i += 1
-        joined = " ".join(p_lines)
-        if not first_para:
-            plain = _strip_md(joined)
-            first_para = plain if len(plain) <= 240 else plain[:237].rsplit(" ", 1)[0] + "..."
-        out.append(f"<p>{fmt_inline(joined)}</p>")
+        out.append(f"<p>{format_report_inline(' '.join(p_lines))}</p>")
 
-    return title, first_para, "\n".join(out)
+    return title, "\n".join(out), toc
 
 
-def parse_date_and_slug(folder_name: str) -> tuple[str, str]:
-    m = re.match(r'^(\d{4})-(\d{2})-(.+)$', folder_name)
-    if not m:
-        return "", folder_name
-    year, month_num, slug = int(m.group(1)), int(m.group(2)), m.group(3)
-    month_name = calendar.month_name[month_num] if 1 <= month_num <= 12 else ""
-    date_label = f"{month_name} {year}".strip()
-    return date_label, slug
+def render_site_header(active_nav: str = "research") -> str:
+    def nav_link(label: str, href: str, key: str) -> str:
+        cur = ' aria-current="page"' if key == active_nav else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+
+    return (
+        '<header class="frame top">\n'
+        '  <a class="nameplate" href="/"><span>Seabrook Lab</span></a>\n'
+        '  <nav class="main-nav" aria-label="Primary">\n'
+        f'    {nav_link("Research", "/research/", "research")}\n'
+        f'    {nav_link("Software", "/#software", "software")}\n'
+        f'    {nav_link("Writing", "/#writing", "writing")}\n'
+        f'    {nav_link("About", "/#about", "about")}\n'
+        "  </nav>\n"
+        "</header>"
+    )
 
 
-def discover_studies() -> list[StudyPage]:
-    studies: list[StudyPage] = []
-    if not STUDIES_DIR.exists():
-        return studies
+def render_site_footer(top_label: str = "Back to title") -> str:
+    return (
+        '<footer class="frame">\n'
+        '  <a class="foot-brand" href="/">Seabrook Lab</a>\n'
+        "  <span>Andrew Seabrook</span>\n"
+        "  <div>\n"
+        '    <a href="https://github.com/seablab">GitHub</a>\n'
+        '    <a href="https://andrewseabrook.substack.com/">Substack</a>\n'
+        f'    <a href="#top">{html.escape(top_label)}</a>\n'
+        "  </div>\n"
+        "</footer>"
+    )
 
-    # Newest folder prefix first (YYYY-MM-*)
-    for folder in sorted(STUDIES_DIR.iterdir(), key=lambda p: p.name, reverse=True):
-        if not folder.is_dir():
-            continue
-        report_md = folder / "FIELD_REPORT.md"
-        if not report_md.exists():
-            continue
 
-        date_label, default_slug = parse_date_and_slug(folder.name)
-        meta: dict = {}
-        meta_file = folder / "page_meta.json"
-        if meta_file.exists():
-            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+def render_toc_links(toc: List[Dict[str, str]]) -> str:
+    links: List[str] = []
+    for item in toc:
+        num = f"<span>{html.escape(item['num'])}</span>" if item["num"] else ""
+        links.append(
+            f'<a href="#{html.escape(item["id"])}" title="{html.escape(item["title"])}" '
+            f'data-sec="{html.escape(item["id"])}">{num}{html.escape(item["label"])}</a>'
+        )
+    return "".join(links)
 
-        slug = meta.get("slug") or default_slug
-        repo_url = f"{REPO_TREE_BASE}/{folder.name}"
-        page_url = f"{PAGES_BASE}/{slug}/"
-        md = report_md.read_text(encoding="utf-8")
-        title, first_para, body_html = parse_field_report(md, repo_url)
-        assert title, f"Failed to parse H1 title from {report_md}"
 
-        kicker = meta.get("kicker") or date_label or "Report"
-        byline_note = meta.get("byline_note") or "Archived data & offline scorer on GitHub"
-        summary = meta.get("summary") or first_para
-        has_cover = (folder / "charts" / "cover.png").exists()
+def build_bibtex(meta: Dict[str, Any]) -> str:
+    return (
+        f"@misc{{{meta['bibtex_key']},\n"
+        f"  author = {{Seabrook, Andrew}},\n"
+        f"  title = {{{meta['bibtex_title']}}},\n"
+        f"  year = {{{meta['date'][:4]}}},\n"
+        f"  publisher = {{Zenodo}},\n"
+        f"  doi = {{{meta['doi']}}},\n"
+        f"  url = {{{meta['doi_url']}}},\n"
+        f"  note = {{Preprint, version {meta['version']}}}\n"
+        f"}}"
+    )
 
-        studies.append(
-            StudyPage(
-                folder=folder,
-                slug=slug,
-                title=title,
-                date_label=date_label,
-                kicker=kicker,
-                byline_note=byline_note,
-                summary=summary,
-                repo_url=repo_url,
-                page_url=page_url,
-                has_cover=has_cover,
-                body_html=body_html,
+
+def build_plain_citation_html(meta: Dict[str, Any]) -> str:
+    year = meta["date"][:4]
+    return (
+        f"Seabrook, A. ({year}). "
+        f"<i>{html.escape(meta['full_title'])}</i> "
+        f"(Version {html.escape(meta['version'])}) [Preprint]. Zenodo. "
+        f"{html.escape(meta['doi_url'])}"
+    )
+
+
+def build_paper_page(
+    paper_dir: Path,
+    meta: Dict[str, Any],
+    all_papers_by_slug: Dict[str, Dict[str, Any]],
+    out_dir: Path,
+) -> Dict[str, Any]:
+    slug = meta["slug"]
+    page_dir = out_dir / slug
+    page_dir.mkdir(parents=True, exist_ok=True)
+
+    # Copy & verify byte-identical deposited PDF
+    src_pdf = paper_dir / meta["pdf_file"]
+    dst_pdf = page_dir / meta["pdf_file"]
+    if not src_pdf.exists():
+        raise FileNotFoundError(f"Missing deposited PDF: {src_pdf}")
+    shutil.copy2(src_pdf, dst_pdf)
+    actual_md5 = hashlib.md5(dst_pdf.read_bytes()).hexdigest()
+    expected_md5 = meta.get("pdf_md5")
+    if expected_md5 and actual_md5 != expected_md5:
+        raise ValueError(f"PDF checksum mismatch for {src_pdf}: got {actual_md5}, expected {expected_md5}")
+
+    # Copy any figures
+    fig_src_dir = paper_dir / "figures"
+    if fig_src_dir.is_dir():
+        fig_dst_dir = page_dir / "figures"
+        fig_dst_dir.mkdir(exist_ok=True)
+        for f in fig_src_dir.iterdir():
+            if f.is_file():
+                shutil.copy2(f, fig_dst_dir / f.name)
+
+    # Write static .bib file so download works even with JavaScript disabled
+    bib_text = build_bibtex(meta)
+    bib_filename = meta["bib_filename"]
+    (page_dir / bib_filename).write_text(bib_text + "\n", encoding="utf-8")
+
+    # Parse manuscript
+    md_text = (paper_dir / "WHITEPAPER.md").read_text(encoding="utf-8")
+    body_html, toc = parse_paper_markdown(md_text, meta)
+    toc_html = render_toc_links(toc)
+
+    canonical_url = f"{PAGES_BASE}/{slug}/"
+    pdf_abs_url = f"{PAGES_BASE}/{slug}/{meta['pdf_file']}"
+    pub_date_scholar = meta["date"].replace("-", "/")
+    plain_cite_html = build_plain_citation_html(meta)
+
+    companion_links = []
+    for cslug in meta.get("companions", []):
+        cmeta = all_papers_by_slug.get(cslug)
+        if cmeta:
+            companion_links.append(
+                f'<a href="/research/{html.escape(cslug)}/">{html.escape(cmeta["title"])}</a>'
             )
-        )
-    return studies
 
-
-def render_field_report_page(study: StudyPage) -> str:
-    og_img_tags = ""
-    if study.has_cover:
-        og_img_tags = (
-            f'\n<meta property="og:image" content="{study.page_url}cover.png">'
-            f'\n<meta name="twitter:card" content="summary_large_image">'
-            f'\n<meta name="twitter:image" content="{study.page_url}cover.png">'
-        )
-    else:
-        og_img_tags = '\n<meta name="twitter:card" content="summary">'
-
-    report_kicker = f"Report &middot; {html.escape(study.date_label)}" if study.date_label else "Report"
-    return f"""<!DOCTYPE html>
+    page_html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(study.title)} — Andrew Seabrook</title>
-<meta name="description" content="{html.escape(study.summary)}">
+<title>{html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<meta name="description" content="{html.escape(meta['description'])}">
+<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{html.escape(study.title)}">
-<meta property="og:description" content="{html.escape(study.summary)}">
-<meta property="og:url" content="{study.page_url}">{og_img_tags}
-<meta name="twitter:title" content="{html.escape(study.title)}">
-<meta name="twitter:description" content="{html.escape(study.summary)}">
-<style>
-  :root {{
-    --bg: #fafaf9;
-    --surface: #ffffff;
-    --ink: #14171f;
-    --ink-soft: #374151;
-    --muted: #64748b;
-    --border: #e5e7eb;
-    --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --tip-bg: #f0fdf4;
-    --tip-border: #15803d;
-    --code-bg: #f1f5f9;
-  }}
-  * {{ box-sizing: border-box; }}
-  html {{ background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }}
-  body {{
-    margin: 0;
-    font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
-    font-size: 18px;
-    line-height: 1.72;
-    color: var(--ink);
-    background: var(--bg);
-  }}
-  .num {{ font-variant-numeric: tabular-nums; }}
-  .top-nav {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    border-bottom: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }}
-  .top-nav-inner {{
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 13.5px;
-  }}
-  .brand-link {{
-    font-weight: 750;
-    color: #0f172a;
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }}
-  .brand-link:hover {{ color: var(--accent); }}
-  .nav-links {{ display: flex; align-items: center; gap: 18px; }}
-  .nav-links a {{
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 600;
-  }}
-  .nav-links a:hover {{ color: var(--accent); }}
-  .article-shell {{ max-width: 960px; margin: 0 auto; padding: 44px 24px 80px; }}
-  .hero {{
-    max-width: 740px;
-    margin: 0 auto 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-  }}
-  .hero-kicker {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }}
-  h1 {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 38px;
-    line-height: 1.15;
-    letter-spacing: -0.028em;
-    font-weight: 850;
-    margin: 0 0 12px;
-    color: #0b1220;
-  }}
-  .hero-byline {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 14px;
-    color: var(--muted);
-  }}
-  .hero-byline a {{ color: var(--accent); text-decoration: none; font-weight: 600; }}
-  .hero-byline a:hover {{ text-decoration: underline; }}
-
-  .prose > p,
-  .prose > h2,
-  .prose > h3,
-  .prose > ul,
-  .prose > ol,
-  .prose > aside,
-  .prose > blockquote,
-  .prose > hr,
-  .prose > .repo-card {{
-    max-width: 740px;
-    margin-left: auto;
-    margin-right: auto;
-  }}
-  .prose > p {{ margin-top: 0; margin-bottom: 1.15em; }}
-  .prose h2 {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 24px;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    font-weight: 800;
-    color: #0f172a;
-    margin-top: 2.0em;
-    margin-bottom: 0.7em;
-    break-after: avoid;
-  }}
-  .prose a {{
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: rgba(29, 78, 216, 0.35);
-    text-underline-offset: 2px;
-  }}
-  .prose a:hover {{ text-decoration-color: var(--accent); }}
-  .prose strong {{ color: #0b1220; font-weight: 700; }}
-  .prose code {{
-    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-    font-size: 0.82em;
-    background: var(--code-bg);
-    color: #1e293b;
-    padding: 1.5px 5px;
-    border-radius: 4px;
-    border: 1px solid #e2e8f0;
-  }}
-  .author-note {{
-    margin: 1.4em auto;
-    padding: 14px 20px;
-    border-left: 3px solid #94a3b8;
-    background: #f5f5f4;
-    border-radius: 0 8px 8px 0;
-    color: var(--ink-soft);
-    font-size: 16px;
-    line-height: 1.62;
-  }}
-  .author-note p {{ margin: 0; }}
-  .prose-list {{ padding-left: 1.35em; margin-top: 0; margin-bottom: 1.25em; }}
-  .prose-list > li {{ margin-bottom: 0.72em; }}
-  .sub-list {{ padding-left: 1.25em; margin-top: 0.42em; margin-bottom: 0.25em; list-style-type: circle; }}
-  .sub-list > li {{ margin-bottom: 0.38em; font-size: 0.96em; }}
-  .sub-list-2 {{ padding-left: 1.25em; margin-top: 0.35em; margin-bottom: 0.2em; list-style-type: square; }}
-  .sub-list-2 > li {{ margin-bottom: 0.30em; font-size: 0.95em; }}
-  .section-rule {{ border: 0; border-top: 1px solid var(--border); margin: 2.1em auto; }}
-
-  .chart-figure {{
-    max-width: 920px;
-    margin: 1.7em auto 1.9em;
-    break-inside: avoid;
-  }}
-  .chart-frame {{
-    background: #ffffff;
-    border: 1px solid #d9e1ec;
-    border-radius: 12px;
-    padding: 10px;
-    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-  }}
-  .chart-frame img {{ display: block; width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; }}
-  .chart-figure figcaption {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--muted);
-    margin-top: 10px;
-    padding: 0 6px;
-  }}
-  .zoom-hint {{ color: #94a3b8; font-size: 12px; }}
-
-  .callout {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin: 1.4em auto;
-    break-inside: avoid;
-  }}
-  .callout-note {{
-    background: var(--accent-soft);
-    border: 1px solid #bfdbfe;
-    border-left: 4px solid var(--accent);
-  }}
-  .callout-tip {{
-    background: var(--tip-bg);
-    border: 1px solid #bbf7d0;
-    border-left: 4px solid var(--tip-border);
-  }}
-  .callout-badge {{
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
-  }}
-  .callout-note .callout-badge {{ color: var(--accent); }}
-  .callout-tip .callout-badge {{ color: var(--tip-border); }}
-  .callout p {{ margin: 0 0 0.55em; }}
-  .callout p:last-child {{ margin-bottom: 0; }}
-  .callout ul {{ margin: 0.4em 0 0; padding-left: 1.25em; }}
-  .callout li {{ margin-bottom: 0.25em; }}
-
-  .repo-card {{
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
-    border-radius: 12px;
-    padding: 22px 24px;
-    margin: 2em auto 1.2em;
-    break-inside: avoid;
-  }}
-  .repo-card-eyebrow {{
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #93c5fd;
-    margin-bottom: 8px;
-  }}
-  .repo-card p {{ font-size: 14.5px; line-height: 1.6; margin: 0 0 14px; color: #e2e8f0; }}
-  .repo-card strong {{ color: #ffffff; }}
-  .repo-card code {{
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.18);
-    color: #f8fafc;
-  }}
-  .repo-card-link a {{
-    display: inline-block;
-    background: #2563eb;
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 13.5px;
-    padding: 9px 15px;
-    border-radius: 8px;
-    text-decoration: none;
-  }}
-  .repo-card-link a:hover {{ background: #1d4ed8; }}
-  .site-footer {{
-    max-width: 740px;
-    margin: 36px auto 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-    font-size: 13.5px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-  }}
-  .site-footer a {{ color: var(--accent); text-decoration: none; font-weight: 600; }}
-  .site-footer a:hover {{ text-decoration: underline; }}
-
-  @media (max-width: 680px) {{
-    body {{ font-size: 16.5px; }}
-    h1 {{ font-size: 29px; }}
-    .article-shell {{ padding: 26px 16px 56px; }}
-    .top-nav-inner {{ padding: 10px 16px; }}
-  }}
-  @media print {{
-    .top-nav, .zoom-hint {{ display: none !important; }}
-    html, body {{ background: #ffffff !important; font-size: 10.4pt; line-height: 1.52; }}
-    .article-shell {{ max-width: 100%; padding: 0; }}
-  }}
-</style>
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="{html.escape(meta['full_title'])}">
+<meta property="og:description" content="{html.escape(meta['description'])}">
+<meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:description" content="{html.escape(meta['description'])}">
+<meta name="citation_title" content="{html.escape(meta['full_title'])}">
+<meta name="citation_author" content="Seabrook, Andrew">
+<meta name="citation_publication_date" content="{html.escape(pub_date_scholar)}">
+<meta name="citation_doi" content="{html.escape(meta['doi'])}">
+<meta name="citation_pdf_url" content="{html.escape(pdf_abs_url, quote=True)}">
+<link rel="stylesheet" href="../assets/seabrook.css">
+<link rel="stylesheet" href="../assets/site.css">
+{FAVICON_LINK}
 </head>
-<body>
-  <nav class="top-nav">
-    <div class="top-nav-inner">
-      <a class="brand-link" href="../">&larr; Research &middot; lab.seabrook.co</a>
-      <div class="nav-links">
-        <a href="{HUB_URL}">Lab Home</a>
-        <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">GitHub Data &amp; Code &#8599;</a>
-        <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack &#8599;</a>
+<body id="top">
+<a class="skip" href="#fulltext">Skip to content</a>
+{render_site_header("research")}
+<main class="frame" id="{html.escape(slug)}">
+  <header class="paper-title">
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span>Preprint<span class="lightdot">·</span>{html.escape(meta['paper_number'])}</div>
+    <h1>{html.escape(meta['title'])}<span class="visuallyhidden">:</span></h1>
+    <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
+    <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
+    <div class="tools">
+      <a href="{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>
+      <button type="button" class="citebutton" data-cite>{ICON_CITE} Cite</button>
+      <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
+    </div>
+  </header>
+  <div class="readgrid">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Contents">{toc_html}</nav>
+      <div class="aside-links">
+        <a href="#top">Back to title</a>
+        <a href="/research/">All research</a>
+        <a href="/tornus/">Tornus</a>
+      </div>
+    </aside>
+    <details class="mobile-toc">
+      <summary>{ICON_TOC} Contents</summary>
+      <nav aria-label="Contents">{toc_html}</nav>
+    </details>
+    <article id="fulltext" aria-label="{html.escape(meta['title'])}">
+{body_html}
+      <noscript>
+        <div class="nojs-cite-note">
+          <strong>Cite this paper:</strong> {plain_cite_html} · <a href="{html.escape(bib_filename, quote=True)}" download="{html.escape(bib_filename, quote=True)}">Download BibTeX (.bib)</a>
+        </div>
+      </noscript>
+    </article>
+  </div>
+  <div class="companions">
+    <div class="companions-grid">
+      <div class="companions-col">
+        <h2>Companion papers</h2>
+        {"".join(companion_links)}
+      </div>
+      <div class="companions-col">
+        <h2>Related software</h2>
+        <a href="/tornus/">Tornus</a>
+        <p class="companions-sub">Live malleable software built with multi-bank prefix workspaces</p>
       </div>
     </div>
-  </nav>
-
-  <main class="article-shell">
-    <header class="hero">
-      <div class="hero-kicker">{report_kicker}</div>
-      <h1>{html.escape(study.title)}</h1>
-      <div class="hero-byline">Andrew Seabrook &middot; Full technical report &middot; <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">{html.escape(study.byline_note)}</a></div>
-    </header>
-
-    <article class="prose">
-{study.body_html}
-    </article>
-
-    <footer class="site-footer">
-      <span>Andrew Seabrook</span>
-      <span><a href="{HUB_URL}">Lab Home</a> &middot; <a href="../">All Research</a> &middot; <a href="{html.escape(study.repo_url, quote=True)}" target="_blank" rel="noopener">GitHub Repo</a> &middot; <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack</a></span>
-    </footer>
-  </main>
+  </div>
+</main>
+{render_site_footer("Back to title")}
+<dialog id="citation" aria-labelledby="citeTitle">
+  <div class="modal-title"><h2 id="citeTitle">Cite this paper</h2><button aria-label="Close" type="button" data-close>{ICON_CLOSE}</button></div>
+  <div class="formats" role="group" aria-label="Citation format"><button type="button" aria-pressed="true" data-format="plain">Plain text</button><button type="button" data-format="bib" aria-pressed="false">BibTeX</button></div>
+  <p id="plain">{plain_cite_html}</p>
+  <pre id="bib" hidden>{html.escape(bib_text)}</pre>
+  <div class="tools"><button data-copy type="button">{ICON_COPY} <span>Copy citation</span></button><a id="downloadbib" download="{html.escape(bib_filename, quote=True)}" href="{html.escape(bib_filename, quote=True)}">Download .bib</a><span role="status" class="copy-status"></span></div>
+</dialog>
+<dialog id="zoom" aria-label="Expanded view">
+  <div class="modal-title"><h2>Expanded view</h2><button aria-label="Close" type="button" data-close>{ICON_CLOSE}</button></div>
+  <div id="expanded"></div>
+</dialog>
+<script src="../assets/reader.js"></script>
 </body>
-</html>"""
+</html>
+"""
+    (page_dir / "index.html").write_text(page_html, encoding="utf-8")
+
+    # Build canonical redirect pages for any alternate published slugs
+    for alias in meta.get("alias_slugs", []):
+        if alias and alias != slug:
+            build_redirect_page(out_dir / alias, canonical_url, f"../{slug}/", meta["title"])
+
+    return {
+        "kind": "paper",
+        "label": meta["paper_number"],
+        "date": meta["date"],
+        "date_short": meta["date_short"],
+        "slug": slug,
+        "title": meta["title"],
+        "subtitle": meta["subtitle"],
+        "url": f"/research/{slug}/",
+        "pdf_url": f"/research/{slug}/{meta['pdf_file']}",
+        "pdf_file": meta["pdf_file"],
+        "doi_url": meta["doi_url"],
+        "order": meta.get("order", 99),
+    }
 
 
-def render_portal_index(studies: list[StudyPage]) -> str:
-    cards: list[str] = []
-    for st in studies:
-        cards.append(
-            f"""    <section class="card">
-      <div class="card-date">{html.escape(st.kicker)}</div>
-      <h2><a href="./{html.escape(st.slug, quote=True)}/">{html.escape(st.title)}</a></h2>
-      <p>{html.escape(st.summary)}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="./{html.escape(st.slug, quote=True)}/">Read Report &rarr;</a>
-        <a class="btn btn-ghost" href="{html.escape(st.repo_url, quote=True)}" target="_blank" rel="noopener">Data &amp; Scorer on GitHub &#8599;</a>
-      </div>
-    </section>"""
-        )
-    cards_html = "\n\n".join(cards)
-
-    return f"""<!DOCTYPE html>
+def build_redirect_page(alias_dir: Path, canonical_abs: str, rel_target: str, title: str) -> None:
+    alias_dir.mkdir(parents=True, exist_ok=True)
+    redirect_html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research — Andrew Seabrook</title>
-<meta name="description" content="Benchmarks, system evaluations, and technical reports published alongside archived data, task builders, and offline verification scripts on GitHub.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Research — Andrew Seabrook">
-<meta property="og:description" content="Benchmarks, system evaluations, and technical reports published alongside archived data, task builders, and offline verification scripts on GitHub.">
-<meta property="og:url" content="{PAGES_BASE}/">
-<style>
-  :root {{ --bg:#fafaf9; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; }}
-  * {{ box-sizing:border-box; }}
-  body {{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased;
-  }}
-  .wrap {{ max-width:780px; margin:0 auto; padding:64px 24px 80px; }}
-  .kicker {{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }}
-  .kicker a {{ color:var(--accent); text-decoration:none; }}
-  .kicker a:hover {{ text-decoration:underline; }}
-  h1 {{ font-size:36px; line-height:1.15; letter-spacing:-0.025em; font-weight:850; margin:0 0 12px; }}
-  .lead {{ font-size:17px; color:var(--muted); margin:0 0 32px; max-width:660px; }}
-  .card {{
-    background:#fff; border:1px solid var(--border); border-radius:12px;
-    padding:24px 26px; margin-bottom:18px;
-    box-shadow:0 2px 10px rgba(15,23,42,.03);
-  }}
-  .card-date {{ font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }}
-  .card h2 {{ font-size:21px; line-height:1.3; margin:0 0 8px; }}
-  .card h2 a {{ color:var(--ink); text-decoration:none; }}
-  .card h2 a:hover {{ color:var(--accent); }}
-  .card p {{ margin:0 0 16px; color:#334155; font-size:15.5px; }}
-  .actions {{ display:flex; flex-wrap:wrap; gap:10px; }}
-  .btn {{
-    display:inline-block; padding:8px 14px; border-radius:8px; font-size:13.5px;
-    font-weight:700; text-decoration:none;
-  }}
-  .btn-primary {{ background:#1d4ed8; color:#fff; }}
-  .btn-primary:hover {{ background:#1e40af; }}
-  .btn-ghost {{ background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; }}
-  .btn-ghost:hover {{ background:#e2e8f0; }}
-  footer {{
-    margin-top:44px; padding-top:20px; border-top:1px solid var(--border);
-    font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }}
-  footer a {{ color:var(--accent); text-decoration:none; font-weight:600; }}
-  footer a:hover {{ text-decoration:underline; }}
-</style>
+<title>{html.escape(title)} · Seabrook Lab</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{html.escape(canonical_abs, quote=True)}">
+<meta http-equiv="refresh" content="0; url={html.escape(rel_target, quote=True)}">
+<link rel="stylesheet" href="../assets/seabrook.css">
+<script>location.replace({json.dumps(rel_target)});</script>
 </head>
 <body>
-  <main class="wrap">
-    <div class="kicker"><a href="{HUB_URL}">&larr; lab.seabrook.co</a> &middot; Andrew Seabrook</div>
-    <h1>Research</h1>
-    <p class="lead">Benchmarks, system evaluations, and technical reports — published alongside archived data, task builders, and offline verification scripts on GitHub.</p>
-
-{cards_html}
-
-    <footer>
-      <span>Andrew Seabrook</span>
-      <span><a href="{HUB_URL}">Lab Home</a> &middot; <a href="https://github.com/seablab/research" target="_blank" rel="noopener">GitHub Repository</a> &middot; <a href="{SUBSTACK_URL}" target="_blank" rel="noopener">Substack</a></span>
-    </footer>
-  </main>
+<main class="frame" style="padding:4rem 0">
+  <p>This paper lives at <a href="{html.escape(rel_target, quote=True)}">{html.escape(canonical_abs)}</a>.</p>
+</main>
 </body>
-</html>"""
+</html>
+"""
+    (alias_dir / "index.html").write_text(redirect_html, encoding="utf-8")
 
 
-def build(out_dir: Path) -> None:
-    studies = discover_studies()
-    assert studies, "No studies containing FIELD_REPORT.md found under studies/"
+def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str, Any]]:
+    report_md = study_dir / "FIELD_REPORT.md"
+    if not report_md.exists():
+        return None
 
+    meta_path = study_dir / "page_meta.json"
+    meta: Dict[str, Any] = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+
+    slug = strip_date_prefix(study_dir.name)
+    page_dir = out_dir / slug
+    charts_out = page_dir / "charts"
+    charts_out.mkdir(parents=True, exist_ok=True)
+
+    charts_src = study_dir / "charts"
+    cover_rel = ""
+    if charts_src.exists():
+        for p in sorted(charts_src.glob("*.png")):
+            if p.name == "cover.png":
+                shutil.copy2(p, page_dir / "cover.png")
+                cover_rel = "cover.png"
+            else:
+                shutil.copy2(p, charts_out / p.name)
+
+    repo_url = meta.get("repo_url", f"{REPO_BLOB_BASE}/{study_dir.name}")
+    full_title, body_html, toc = parse_report_markdown(report_md.read_text(encoding="utf-8"), repo_url=repo_url)
+    short_title, subtitle = split_title_subtitle(full_title)
+    toc_html = render_toc_links(toc)
+
+    kicker = meta.get("kicker", "December 2026")
+    summary = meta.get("summary", full_title)
+    byline_note = meta.get("byline_note", "Archived receipts & offline scorer on GitHub")
+    date_match = re.match(r"^(\d{4})-(\d{2})", study_dir.name)
+    iso_date = f"{date_match.group(1)}-{date_match.group(2)}" if date_match else "2026-12"
+    month_names = {
+        "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
+        "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
+        "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec",
+    }
+    date_short = (
+        f"{month_names.get(date_match.group(2), date_match.group(2))} {date_match.group(1)}"
+        if date_match
+        else "Dec 2026"
+    )
+
+    canonical_url = f"{PAGES_BASE}/{slug}/"
+    og_image_meta = ""
+    if cover_rel:
+        og_img = f"{PAGES_BASE}/{slug}/{cover_rel}"
+        og_image_meta = (
+            f'\n<meta property="og:image" content="{html.escape(og_img, quote=True)}">'
+            f'\n<meta name="twitter:card" content="summary_large_image">'
+            f'\n<meta name="twitter:image" content="{html.escape(og_img, quote=True)}">'
+        )
+    else:
+        og_image_meta = '\n<meta name="twitter:card" content="summary">'
+
+    subtitle_html = f'\n    <p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else ""
+
+    page_html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(short_title)} · Andrew Seabrook · Seabrook Lab</title>
+<meta name="description" content="{html.escape(summary)}">
+<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="{html.escape(full_title)}">
+<meta property="og:description" content="{html.escape(summary)}">
+<meta property="og:url" content="{html.escape(canonical_url, quote=True)}">{og_image_meta}
+<meta name="twitter:title" content="{html.escape(full_title)}">
+<meta name="twitter:description" content="{html.escape(summary)}">
+<link rel="stylesheet" href="../assets/seabrook.css">
+<link rel="stylesheet" href="../assets/site.css">
+{FAVICON_LINK}
+</head>
+<body id="top">
+<a class="skip" href="#fulltext">Skip to content</a>
+{render_site_header("research")}
+<main class="frame" id="{html.escape(slug)}">
+  <header class="paper-title">
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span>Field report</div>
+    <h1>{html.escape(short_title)}{'<span class="visuallyhidden">:</span>' if subtitle else ''}</h1>{subtitle_html}
+    <div class="meta"><a class="author" href="/#about">Andrew Seabrook</a><span class="lightdot">·</span><span>{html.escape(kicker)}</span></div>
+    <div class="tools">
+      <a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Data &amp; code on GitHub</a>
+      <span style="color:var(--muted);font-weight:400">{html.escape(byline_note)}</span>
+    </div>
+  </header>
+  <div class="readgrid">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Contents">{toc_html}</nav>
+      <div class="aside-links">
+        <a href="#top">Back to title</a>
+        <a href="/research/">All research</a>
+        <a href="/tornus/">Tornus</a>
+      </div>
+    </aside>
+    <details class="mobile-toc">
+      <summary>{ICON_TOC} Contents</summary>
+      <nav aria-label="Contents">{toc_html}</nav>
+    </details>
+    <article id="fulltext" aria-label="{html.escape(full_title)}">
+{body_html}
+    </article>
+  </div>
+</main>
+{render_site_footer("Back to title")}
+<dialog id="zoom" aria-label="Expanded view">
+  <div class="modal-title"><h2>Expanded view</h2><button aria-label="Close" type="button" data-close>{ICON_CLOSE}</button></div>
+  <div id="expanded"></div>
+</dialog>
+<script src="../assets/reader.js"></script>
+</body>
+</html>
+"""
+    (page_dir / "index.html").write_text(page_html, encoding="utf-8")
+
+    return {
+        "kind": "report",
+        "label": "Field report",
+        "date": iso_date,
+        "date_short": date_short,
+        "slug": slug,
+        "title": short_title,
+        "subtitle": subtitle or summary,
+        "url": f"/research/{slug}/",
+        "repo_url": repo_url,
+        "study_dir_name": study_dir.name,
+    }
+
+
+def render_bibliography_entries(entries: List[Dict[str, Any]], indent: str = "      ") -> str:
+    blocks: List[str] = []
+    for e in entries:
+        if e["kind"] == "paper":
+            links_html = (
+                f'{indent}  <a href="{html.escape(e["url"], quote=True)}">{ICON_READ} Read</a>\n'
+                f'{indent}  <a href="{html.escape(e["pdf_url"], quote=True)}" '
+                f'download="{html.escape(e["pdf_file"], quote=True)}" '
+                f'aria-label="Download PDF of {html.escape(e["title"])}">{ICON_PDF} PDF</a>\n'
+                f'{indent}  <a href="{html.escape(e["doi_url"], quote=True)}" '
+                f'aria-label="DOI for {html.escape(e["title"])}">DOI</a>'
+            )
+        else:
+            links_html = (
+                f'{indent}  <a href="{html.escape(e["url"], quote=True)}">{ICON_READ} Read</a>\n'
+                f'{indent}  <a href="{html.escape(e["repo_url"], quote=True)}">Data</a>'
+            )
+        blocks.append(
+            f'{indent}<article class="entry" data-kind="{e["kind"]}">\n'
+            f'{indent}  <div class="biblio-label"><span>{html.escape(e["label"])}</span>'
+            f'<time datetime="{html.escape(e["date"])}">{html.escape(e["date_short"])}</time></div>\n'
+            f'{indent}  <div class="entry-info">\n'
+            f'{indent}    <h3><a href="{html.escape(e["url"], quote=True)}">{html.escape(e["title"])}</a></h3>\n'
+            f'{indent}    <p>{html.escape(e["subtitle"])}</p>\n'
+            f'{indent}  </div>\n'
+            f'{indent}  <div class="entry-links">\n'
+            f"{links_html}\n"
+            f"{indent}  </div>\n"
+            f"{indent}</article>"
+        )
+    return "\n".join(blocks)
+
+
+def build_index_page(entries: List[Dict[str, Any]], out_dir: Path) -> None:
+    entries_html = render_bibliography_entries(entries, indent="      ")
+    index_html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Andrew Seabrook · Seabrook Lab</title>
+<meta name="description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
+<link rel="canonical" href="{PAGES_BASE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="Research · Seabrook Lab">
+<meta property="og:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
+<meta property="og:url" content="{PAGES_BASE}/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Research · Seabrook Lab">
+<meta name="twitter:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
+<link rel="stylesheet" href="assets/seabrook.css">
+<link rel="stylesheet" href="assets/site.css">
+{FAVICON_LINK}
+</head>
+<body id="top">
+<a class="skip" href="#bibliography">Skip to content</a>
+{render_site_header("research")}
+<main class="frame index-body" id="front">
+  <header class="index-head">
+    <div class="eyeline"><a href="/">Seabrook Lab</a><span class="slash">/</span>Bibliography</div>
+    <h1>Research</h1>
+    <p>Preprints and field reports on inference workspaces, multi-agent systems, and how language models find, retain, and use information.</p>
+  </header>
+  <section id="bibliography">
+    <div class="shelf">
+      <h2>Publications</h2>
+      <div class="filters" role="group" aria-label="Show research by type">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="paper" aria-pressed="false">Papers</button>
+        <button type="button" data-show="report" aria-pressed="false">Field reports</button>
+      </div>
+    </div>
+    <div class="bibliography">
+{entries_html}
+    </div>
+  </section>
+</main>
+{render_site_footer("Back to top")}
+<script src="assets/reader.js"></script>
+</body>
+</html>
+"""
+    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+
+def sync_hub_homepage(hub_index: Path, entries: List[Dict[str, Any]]) -> None:
+    """Update the delimited research entries block in seablab-hub/index.html."""
+    content = hub_index.read_text(encoding="utf-8")
+    begin_marker = "<!-- BEGIN:RESEARCH_ENTRIES -->"
+    end_marker = "<!-- END:RESEARCH_ENTRIES -->"
+    if begin_marker not in content or end_marker not in content:
+        raise ValueError(f"Sync markers not found in {hub_index}")
+    pre, rest = content.split(begin_marker, 1)
+    _, post = rest.split(end_marker, 1)
+    new_entries = render_bibliography_entries(entries, indent="      ")
+    updated = f"{pre}{begin_marker}\n{new_entries}\n{end_marker}{post}"
+    hub_index.write_text(updated, encoding="utf-8")
+
+
+def copy_site_assets(out_dir: Path) -> None:
+    dst_assets = out_dir / "assets"
+    if dst_assets.exists():
+        shutil.rmtree(dst_assets)
+    shutil.copytree(SITE_ASSETS_DIR, dst_assets)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build Seabrook Lab Research GitHub Pages site")
+    parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "docs", help="Output directory (e.g. _site or docs)")
+    parser.add_argument(
+        "--sync-hub",
+        type=Path,
+        default=None,
+        help="Optional path to seablab-hub/index.html to synchronize the homepage research list",
+    )
+    args = parser.parse_args()
+
+    out_dir: Path = args.out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    for st in studies:
-        page_dir = out_dir / st.slug
-        charts_out = page_dir / "charts"
-        page_dir.mkdir(parents=True, exist_ok=True)
-        charts_out.mkdir(parents=True, exist_ok=True)
+    # 1. Ship self-hosted styles, fonts, license, and reader script
+    copy_site_assets(out_dir)
 
-        charts_src = st.folder / "charts"
-        if charts_src.exists():
-            for img in sorted(charts_src.glob("*.png")):
-                if img.name == "cover.png":
-                    shutil.copy2(img, page_dir / "cover.png")
-                else:
-                    shutil.copy2(img, charts_out / img.name)
+    # 2. Discover & build published papers (chronological newest-first; same-date in reading order)
+    paper_records: List[Tuple[Path, Dict[str, Any]]] = []
+    if PAPERS_DIR.is_dir():
+        for pdir in sorted(PAPERS_DIR.iterdir()):
+            meta_file = pdir / "paper_meta.json"
+            wp_file = pdir / "WHITEPAPER.md"
+            if pdir.is_dir() and meta_file.exists() and wp_file.exists():
+                pmeta = json.loads(meta_file.read_text(encoding="utf-8"))
+                paper_records.append((pdir, pmeta))
 
-        (page_dir / "index.html").write_text(render_field_report_page(st), encoding="utf-8")
+    paper_records.sort(key=lambda item: (-int(item[1]["date"].replace("-", "")), item[1].get("order", 99)))
+    all_papers_by_slug = {m["slug"]: m for _, m in paper_records}
 
-    (out_dir / "index.html").write_text(render_portal_index(studies), encoding="utf-8")
+    paper_entries: List[Dict[str, Any]] = []
+    for pdir, pmeta in paper_records:
+        entry = build_paper_page(pdir, pmeta, all_papers_by_slug, out_dir)
+        paper_entries.append(entry)
+        print(f"Built paper:  {out_dir / entry['slug'] / 'index.html'} (PDF verified)")
 
-    print(f"Built GitHub Pages site in: {out_dir} ({len(studies)} published report(s))")
-    for st in studies:
-        print(f"  /{st.slug}/ -> {st.title}")
+    # 3. Discover & build all studies/*/FIELD_REPORT.md field reports (no special exclusions)
+    report_entries: List[Dict[str, Any]] = []
+    if STUDIES_DIR.is_dir():
+        for study_dir in sorted(STUDIES_DIR.iterdir(), reverse=True):
+            if not study_dir.is_dir():
+                continue
+            entry = build_field_report_page(study_dir, out_dir)
+            if entry is not None:
+                report_entries.append(entry)
+                print(f"Built report: {out_dir / entry['slug'] / 'index.html'}")
 
+    # 4. Chronological bibliography: 18 Dec 2026 papers in reading order, then field reports
+    all_entries = paper_entries + report_entries
+    build_index_page(all_entries, out_dir)
+    print(f"Built index:  {out_dir / 'index.html'} ({len(paper_entries)} papers, {len(report_entries)} field reports)")
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Build static GitHub Pages site for seablab/research")
-    parser.add_argument("--out-dir", type=Path, default=REPO / "docs", help="Output directory (default: docs/)")
-    args = parser.parse_args()
-    build(args.out_dir)
+    if args.sync_hub is not None:
+        sync_hub_homepage(args.sync_hub.resolve(), all_entries)
+        print(f"Synced hub:   {args.sync_hub.resolve()}")
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

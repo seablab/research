@@ -1,0 +1,38 @@
+{
+  "order": 1,
+  "paper_number": "Paper I",
+  "slug": "inference-workspace",
+  "alias_slugs": [
+    "inference-workspace-capacity"
+  ],
+  "title": "The Inference Workspace",
+  "subtitle": "Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window",
+  "full_title": "The Inference Workspace: Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window",
+  "author": "Andrew Seabrook",
+  "date": "2026-12-18",
+  "date_display": "18 December 2026",
+  "date_short": "18 Dec 2026",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25335403",
+  "doi_url": "https://doi.org/10.5281/zenodo.25335403",
+  "pdf_file": "Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf",
+  "pdf_md5": "41f47520d440e3c740561d5ba7e3e778",
+  "bibtex_key": "seabrook2026workspace",
+  "bibtex_title": "The Inference Workspace: Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window",
+  "bib_filename": "seabrook-2026-workspace.bib",
+  "description": "Separates a model\u2019s context window from a system\u2019s inference workspace and derives the Workspace Capacity Law across KV memory, context limits, cached-read quotas, and queueing.",
+  "companions": [
+    "staged-prefix-fusion",
+    "answer-substitution"
+  ],
+  "toc_labels": {
+    "abstract": "Abstract",
+    "sec-1": "Introduction",
+    "sec-2": "Workspace abstraction",
+    "sec-3": "Capacity & retention theory",
+    "sec-4": "Local 96 GiB GPU study",
+    "sec-5": "Cloud scaling & retention",
+    "sec-6": "Implications & verification",
+    "references": "References"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "order": 2,
+  "paper_number": "Paper II",
+  "slug": "staged-prefix-fusion",
+  "alias_slugs": [],
+  "title": "Staged Prefix Fusion",
+  "subtitle": "Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs",
+  "full_title": "Staged Prefix Fusion: Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs",
+  "author": "Andrew Seabrook",
+  "date": "2026-12-18",
+  "date_display": "18 December 2026",
+  "date_short": "18 Dec 2026",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25396207",
+  "doi_url": "https://doi.org/10.5281/zenodo.25396207",
+  "pdf_file": "Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf",
+  "pdf_md5": "c11fa8ad2778bc87dce7c6ce2b864d95",
+  "bibtex_key": "seabrook2026staged",
+  "bibtex_title": "Staged Prefix Fusion: Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified {APIs}",
+  "bib_filename": "seabrook-2026-staged.bib",
+  "description": "A client-side reference architecture over unmodified HTTP APIs separating frozen reference banks from mutable-tail working banks through a five-stage execution cascade.",
+  "companions": [
+    "inference-workspace",
+    "answer-substitution"
+  ],
+  "toc_labels": {
+    "abstract": "Abstract",
+    "sec-1": "Introduction",
+    "sec-2": "Background & related systems",
+    "sec-3": "The architecture",
+    "sec-4": "Semantic discovery",
+    "sec-5": "Mixed traffic",
+    "sec-6": "Code editing & scale",
+    "sec-7": "Guidance & limitations",
+    "references": "References"
+  },
+  "mermaid_figures": [
+    {
+      "id": "fig-1",
+      "image": "figures/figure-1-cascade.png",
+      "width": 1498,
+      "height": 2429,
+      "label": "Figure 1.",
+      "caption": "Request flow through the unified five-stage Staged Prefix Fusion cascade (<code>spxf_cascade.py</code>).",
+      "alt": "The five-stage execution cascade. A request can exit early through a local answer or proceed to a warm bank before a verified commit."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+/* Additive editorial styles extending the approved seabrook.css */
+
+/* Display equations (Paper I) */
+.math-display{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  margin:1.55em 0;
+  padding:.35rem 0;
+  max-width:100%;
+}
+.math-display .math-eq{
+  flex:1 1 auto;
+  text-align:center;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:.3rem .25rem;
+}
+.math-display math{
+  font-family:"STIX Two Math",math,"STIX Two Text",serif;
+  font-size:.93em;
+}
+.math-display .eq-tag{
+  flex:0 0 auto;
+  font:400 .95rem/1.4 var(--ui);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  padding-left:.4rem;
+}
+
+/* Keep long inline equations inside viewport on narrow screens */
+#fulltext .katex{
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  vertical-align:bottom;
+}
+@media(min-width:40rem){
+  #fulltext .katex{
+    overflow:visible;
+    vertical-align:baseline;
+  }
+}
+
+/* Level-4 headings (Paper I §4.3 sub-subsections) */
+#fulltext h4{
+  font-size:1.34rem;
+  line-height:1.3;
+  letter-spacing:-.015em;
+  font-weight:600;
+  margin:1.75rem 0 .75rem;
+  color:var(--ink);
+}
+
+/* Horizontal rules inside narrative reports */
+#fulltext hr{
+  border:0;
+  border-top:1px solid var(--faint);
+  margin:2.2rem 0;
+}
+
+/* Nested lists inside field reports and papers */
+#fulltext ul ul,#fulltext ol ul,#fulltext ul ol{
+  margin-top:.45rem;
+  margin-bottom:.35rem;
+}
+
+/* Editorial callouts and author notes in field reports */
+.author-note{
+  margin:1.5em 0;
+  padding:.95rem 1.25rem;
+  border-left:2px solid var(--rule);
+  background:#f5f4ee;
+  color:var(--text);
+  font-size:1.09rem;
+  line-height:1.58;
+}
+.author-note p:last-child{margin-bottom:0}
+
+.callout{
+  margin:1.65em 0;
+  padding:1rem 1.3rem;
+  border-left:2px solid var(--blue);
+  background:#f3f5f6;
+  color:var(--text);
+  font-size:1.06rem;
+  line-height:1.58;
+}
+.callout-label{
+  font:600 .76rem/1.4 var(--ui);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--blue);
+  margin-bottom:.4rem;
+}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+/* Enlargeable chart figures inside field reports */
+.report-figure{
+  margin:1.9em 0 2.1em;
+}
+.report-figure button{
+  display:block;
+  width:100%;
+  cursor:zoom-in;
+  text-align:left;
+}
+.report-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  background:#ffffff;
+  border:1px solid var(--faint);
+}
+.report-figure button .zoom-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:.42rem;
+  font:500 .88rem/1.5 var(--ui);
+  color:var(--blue);
+  margin-top:.6rem;
+}
+.report-figure figcaption{
+  margin-top:.45rem;
+}
+#expanded img.chart-expanded{
+  mix-blend-mode:normal;
+  width:min(76rem,92vw);
+  max-width:none;
+  border:1px solid var(--faint);
+  background:#ffffff;
+}
+
+/* Public artifact block at bottom of field reports */
+.artifact-box{
+  margin:2.4rem 0 .5rem;
+  padding:1.35rem 0 1.45rem;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.artifact-box .aside-label{
+  margin-bottom:.55rem;
+}
+.artifact-box p{
+  font-size:1.08rem;
+  line-height:1.56;
+  color:var(--text);
+}
+.artifact-box .links{
+  margin-top:.95rem;
+}
+
+/* Research index page header */
+.index-head{
+  padding:3.2rem 0 1.85rem;
+}
+.index-head h1{
+  font-size:clamp(2.6rem,4.6vw,3.9rem);
+  font-weight:400;
+  line-height:1.04;
+  letter-spacing:-.035em;
+  margin-top:.95rem;
+}
+.index-head p{
+  max-width:39rem;
+  color:var(--text);
+  margin-top:1.05rem;
+  font-size:1.24rem;
+  line-height:1.54;
+  text-wrap:pretty;
+}
+.index-body{
+  padding-bottom:3.8rem;
+}
+
+/* Companion & related software footer on papers */
+.companions-grid{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:2.5rem;
+  align-items:start;
+}
+.companions-col{
+  display:grid;
+  gap:.55rem;
+}
+.companions-col h2{
+  margin-bottom:.35rem;
+}
+.companions-sub{
+  font:400 .95rem/1.45 var(--ui);
+  color:var(--muted);
+  margin-top:.1rem;
+}
+
+/* Fallback inline citation link when JS is off */
+.nojs-cite-note{
+  margin-top:1.5rem;
+  padding-top:1.25rem;
+  border-top:1px solid var(--faint);
+  font-size:.98rem;
+  color:var(--muted);
+}
+
+@media(min-width:78rem){
+  .report-figure{margin-right:-4rem}
+  .math-display{margin-right:-4rem;max-width:none}
+}
+@media(max-width:51rem){
+  .companions-grid{grid-template-columns:1fr;gap:1.8rem}
+  .index-head{padding:2.4rem 0 1.4rem}
+}
+@media(max-width:39rem){
+  .math-display{flex-wrap:wrap}
+  .math-display .eq-tag{margin-left:auto}
+  .index-head p{font-size:1.12rem}
+}
+@media print{
+  .report-figure button .zoom-cue{display:none!important}
+  .report-figure{margin-inline:0}
+}

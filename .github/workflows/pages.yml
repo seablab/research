@@ -4,10 +4,13 @@ on:
   push:
     branches: ["main"]
     paths:
+      - "papers/**"
+      - "site_assets/**"
       - "studies/**/FIELD_REPORT.md"
       - "studies/**/page_meta.json"
       - "studies/**/charts/**"
       - "tools/build_pages.py"
+      - "tools/tex_mathml.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
