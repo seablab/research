@@ -1111,6 +1111,28 @@ def build_paper_page(
     pdf_abs_url = f"{PAGES_BASE}/{slug}/{meta['pdf_file']}"
     pub_date_scholar = meta["date"].replace("-", "/")
     plain_cite_html = build_plain_citation_html(meta)
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "ScholarlyArticle",
+            "headline": meta["full_title"],
+            "author": {"@type": "Person", "name": meta["author"], "url": f"{SITE_ORIGIN}/"},
+            "datePublished": meta["date"],
+            "version": meta["version"],
+            "inLanguage": "en",
+            "identifier": meta["doi_url"],
+            "sameAs": meta["doi_url"],
+            "url": canonical_url,
+            "encoding": {
+                "@type": "MediaObject",
+                "contentUrl": pdf_abs_url,
+                "encodingFormat": "application/pdf",
+            },
+            "publisher": {"@type": "Organization", "name": "Seabrook Lab", "url": f"{SITE_ORIGIN}/"},
+            "description": meta["description"],
+        },
+        ensure_ascii=False,
+    )
 
     companion_links = []
     for cslug in meta.get("companions", []):
@@ -1140,7 +1162,10 @@ def build_paper_page(
 <meta name="citation_author" content="Seabrook, Andrew">
 <meta name="citation_publication_date" content="{html.escape(pub_date_scholar)}">
 <meta name="citation_doi" content="{html.escape(meta['doi'])}">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="{html.escape(canonical_url, quote=True)}">
 <meta name="citation_pdf_url" content="{html.escape(pdf_abs_url, quote=True)}">
+<script type="application/ld+json">{json_ld}</script>
 <link rel="stylesheet" href="../assets/seabrook.css">
 <link rel="stylesheet" href="../assets/site.css">
 {FAVICON_LINK}
@@ -1480,8 +1505,31 @@ def build_index_page(entries: List[Dict[str, Any]], out_dir: Path) -> None:
     (out_dir / "index.html").write_text(index_html, encoding="utf-8")
 
 
+def render_sitemap_xml(urls: List[Tuple[str, Optional[str]]]) -> str:
+    rows = []
+    for loc, lastmod in urls:
+        lm = f"<lastmod>{html.escape(lastmod)}</lastmod>" if lastmod else ""
+        rows.append(f"  <url><loc>{html.escape(loc)}</loc>{lm}</url>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(rows)
+        + "\n</urlset>\n"
+    )
+
+
+def build_research_sitemap(entries: List[Dict[str, Any]], out_dir: Path) -> None:
+    urls: List[Tuple[str, Optional[str]]] = [(f"{PAGES_BASE}/", None)]
+    for e in entries:
+        lm = e["date"] if re.match(r"^\d{4}-\d{2}-\d{2}$", e.get("date", "")) else None
+        urls.append((f"{SITE_ORIGIN}{e['url']}", lm))
+        if e["kind"] == "paper":
+            urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
+    (out_dir / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")
+
+
 def sync_hub_homepage(hub_index: Path, entries: List[Dict[str, Any]]) -> None:
-    """Update the delimited research entries block in seablab-hub/index.html."""
+    """Update the delimited research entries block and sitemap.xml in seablab-hub."""
     content = hub_index.read_text(encoding="utf-8")
     begin_marker = "<!-- BEGIN:RESEARCH_ENTRIES -->"
     end_marker = "<!-- END:RESEARCH_ENTRIES -->"
@@ -1492,6 +1540,19 @@ def sync_hub_homepage(hub_index: Path, entries: List[Dict[str, Any]]) -> None:
     new_entries = render_bibliography_entries(entries, indent="      ")
     updated = f"{pre}{begin_marker}\n{new_entries}\n{end_marker}{post}"
     hub_index.write_text(updated, encoding="utf-8")
+
+    # Also write the root sitemap.xml covering /, /research/ (all canonical papers + PDFs + reports), and /tornus/
+    urls: List[Tuple[str, Optional[str]]] = [
+        (f"{SITE_ORIGIN}/", None),
+        (f"{PAGES_BASE}/", None),
+    ]
+    for e in entries:
+        lm = e["date"] if re.match(r"^\d{4}-\d{2}-\d{2}$", e.get("date", "")) else None
+        urls.append((f"{SITE_ORIGIN}{e['url']}", lm))
+        if e["kind"] == "paper":
+            urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
+    urls.append((f"{SITE_ORIGIN}/tornus/", None))
+    (hub_index.parent / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")
 
 
 def copy_site_assets(out_dir: Path) -> None:
@@ -1552,6 +1613,7 @@ def main() -> int:
     # 4. Chronological bibliography: 18 Dec 2026 papers in reading order, then field reports
     all_entries = paper_entries + report_entries
     build_index_page(all_entries, out_dir)
+    build_research_sitemap(all_entries, out_dir)
     print(f"Built index:  {out_dir / 'index.html'} ({len(paper_entries)} papers, {len(report_entries)} field reports)")
 
     if args.sync_hub is not None:
