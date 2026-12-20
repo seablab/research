@@ -1,0 +1,50 @@
+[
+  {
+    "service": "loans",
+    "writer": [
+      "stamp",
+      "ribbon"
+    ],
+    "recovery": [
+      "shelf",
+      "box"
+    ],
+    "module": "intake.py"
+  },
+  {
+    "service": "conservation",
+    "writer": [
+      "brush",
+      "pen"
+    ],
+    "recovery": [
+      "wet",
+      "dry"
+    ],
+    "module": "treatment.py"
+  },
+  {
+    "service": "images",
+    "writer": [
+      "proof",
+      "master"
+    ],
+    "recovery": [
+      "disk",
+      "film"
+    ],
+    "module": "delivery.py"
+  },
+  {
+    "service": "transit",
+    "writer": [
+      "inner",
+      "outer"
+    ],
+    "recovery": [
+      "bay",
+      "van"
+    ],
+    "module": "crate.py"
+  }
+]

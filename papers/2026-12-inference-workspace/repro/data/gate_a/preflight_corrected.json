@@ -1,0 +1,1 @@
+{"listed":true,"operator_booking":true,"other_active_requests":0,"pool":{"M_pool":231424,"architecture":[64,64,8,128,40960,64,34322567640,1,1],"block_size":64,"kv_bits":16,"kv_cache_size_tokens":231424,"num_gpu_blocks":3616},"sample":[1797569141.805085,0,0,0,0,0,0,64,3616,231424,16]}

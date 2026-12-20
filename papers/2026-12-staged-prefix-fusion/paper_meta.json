@@ -13,6 +13,8 @@
   "version": "1.0",
   "doi": "10.5281/zenodo.25396207",
   "doi_url": "https://doi.org/10.5281/zenodo.25396207",
+  "repro_url": "https://github.com/seablab/research/tree/main/papers/2026-12-staged-prefix-fusion/repro",
+  "brief_file": "BRIEF.md",
   "pdf_file": "Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf",
   "pdf_md5": "c11fa8ad2778bc87dce7c6ce2b864d95",
   "bibtex_key": "seabrook2026staged",

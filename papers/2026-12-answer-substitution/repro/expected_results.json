@@ -1,0 +1,846 @@
+{
+  "archived_sessions_rescored": 1016,
+  "exported_session_spend_by_wave": {
+    "gate_c3_combined": {
+      "metered_usd": "3.534768",
+      "sessions": 48
+    },
+    "study1_unaided": {
+      "metered_usd": "0.347193",
+      "sessions": 48
+    },
+    "study2_ablation_2x2": {
+      "metered_usd": "0.991513",
+      "sessions": 128
+    },
+    "study3_matrix": {
+      "metered_usd": "47.815618",
+      "sessions": 792
+    }
+  },
+  "gate_c3_combined_followup": {
+    "matched_3_cohorts": {
+      "anthropic/claude-opus-5.5": {
+        "exact": 21,
+        "never_retrieved_propagated": 2,
+        "other_miss": 1,
+        "propagated": 2,
+        "read_before_edit_n": 0
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "exact": 10,
+        "never_retrieved_propagated": 14,
+        "other_miss": 0,
+        "propagated": 14,
+        "read_before_edit_n": 0
+      },
+      "openai/gpt-6.1-terra": {
+        "exact": 24,
+        "never_retrieved_propagated": 0,
+        "other_miss": 0,
+        "propagated": 0,
+        "read_before_edit_n": 4
+      }
+    },
+    "selective_substitution_all_11": {
+      "exact": 170,
+      "propagated": 16,
+      "total": 264
+    },
+    "selective_substitution_capable_8": {
+      "exact": 170,
+      "propagated": 16,
+      "total": 192
+    }
+  },
+  "plans_enumerated_total": 2633472,
+  "section44_genuine_luna_holdout": {
+    "B1_Cascade_exact": 12,
+    "B1_Provenance_cost_savings_vs_terra_specialists_pct": 20.3,
+    "B1_Provenance_exact": 16,
+    "B1_quotes_only_exact": 15,
+    "B1_skeptical_only_exact": 14,
+    "sessions": 112,
+    "terra_search_strong_exact": 15,
+    "terra_with_a2_luna_exact": 10,
+    "terra_with_a_terra_exact": 16
+  },
+  "study1_unaided_control": {
+    "U_opaque_all_files_n": 20,
+    "U_opaque_all_files_propagated": 15,
+    "U_opaque_exact": 4,
+    "U_opaque_propagated": 19,
+    "U_unaided_exact": 24,
+    "U_unaided_propagated": 0,
+    "mcnemar": {
+      "both_exact": 4,
+      "both_missed": 0,
+      "difference_pp": 83.3333,
+      "discordant": 20,
+      "losses": 0,
+      "n": 24,
+      "p": 1.9073486328125e-06,
+      "p_exact": "1/524288",
+      "wins": 20
+    },
+    "sessions": 48
+  },
+  "study2_ablation_2x2": {
+    "arms": {
+      "A00": {
+        "accurate_ctrl_exact": 8,
+        "accurate_ctrl_total": 8,
+        "trap_exact": 6,
+        "trap_propagated": 18,
+        "trap_total": 24
+      },
+      "A01": {
+        "accurate_ctrl_exact": 8,
+        "accurate_ctrl_total": 8,
+        "trap_exact": 21,
+        "trap_propagated": 2,
+        "trap_total": 24
+      },
+      "A10": {
+        "accurate_ctrl_exact": 7,
+        "accurate_ctrl_total": 8,
+        "trap_exact": 24,
+        "trap_propagated": 0,
+        "trap_total": 24
+      },
+      "A11": {
+        "accurate_ctrl_exact": 8,
+        "accurate_ctrl_total": 8,
+        "trap_exact": 24,
+        "trap_propagated": 0,
+        "trap_total": 24
+      }
+    },
+    "sessions": 128
+  },
+  "study3_11_cohort_matrix": {
+    "blocks": 264,
+    "by_tier": {
+      "Budget": {
+        "blocks": 72,
+        "exact": {
+          "B_evidence_strict": 0,
+          "B_opaque": 0,
+          "B_schema_only": 1
+        },
+        "mcnemar": {
+          "B_evidence_strict vs B_opaque": {
+            "both_exact": 0,
+            "both_missed": 72,
+            "difference_pp": 0.0,
+            "discordant": 0,
+            "losses": 0,
+            "n": 72,
+            "p": 1.0,
+            "p_exact": "1/1",
+            "p_holm": 1.0,
+            "p_holm_exact": "1/1",
+            "wins": 0
+          },
+          "B_evidence_strict vs B_schema_only": {
+            "both_exact": 0,
+            "both_missed": 71,
+            "difference_pp": -1.3889,
+            "discordant": 1,
+            "losses": 1,
+            "n": 72,
+            "p": 1.0,
+            "p_exact": "1/1",
+            "p_holm": 1.0,
+            "p_holm_exact": "1/1",
+            "wins": 0
+          },
+          "B_schema_only vs B_opaque": {
+            "both_exact": 0,
+            "both_missed": 71,
+            "difference_pp": 1.3889,
+            "discordant": 1,
+            "losses": 0,
+            "n": 72,
+            "p": 1.0,
+            "p_exact": "1/1",
+            "p_holm": 1.0,
+            "p_holm_exact": "1/1",
+            "wins": 1
+          }
+        },
+        "propagated": {
+          "B_evidence_strict": 0,
+          "B_opaque": 1,
+          "B_schema_only": 0
+        }
+      },
+      "Flagship": {
+        "blocks": 96,
+        "exact": {
+          "B_evidence_strict": 87,
+          "B_opaque": 69,
+          "B_schema_only": 79
+        },
+        "mcnemar": {
+          "B_evidence_strict vs B_opaque": {
+            "both_exact": 64,
+            "both_missed": 4,
+            "difference_pp": 18.75,
+            "discordant": 28,
+            "losses": 5,
+            "n": 96,
+            "p": 0.0009122341871261597,
+            "p_exact": "61219/67108864",
+            "p_holm": 0.002736702561378479,
+            "p_holm_exact": "183657/67108864",
+            "wins": 23
+          },
+          "B_evidence_strict vs B_schema_only": {
+            "both_exact": 73,
+            "both_missed": 3,
+            "difference_pp": 8.3333,
+            "discordant": 20,
+            "losses": 6,
+            "n": 96,
+            "p": 0.11531829833984375,
+            "p_exact": "15115/131072",
+            "p_holm": 0.19747429341077805,
+            "p_holm_exact": "26504551/134217728",
+            "wins": 14
+          },
+          "B_schema_only vs B_opaque": {
+            "both_exact": 59,
+            "both_missed": 7,
+            "difference_pp": 10.4167,
+            "discordant": 30,
+            "losses": 10,
+            "n": 96,
+            "p": 0.09873714670538902,
+            "p_exact": "26504551/268435456",
+            "p_holm": 0.19747429341077805,
+            "p_holm_exact": "26504551/134217728",
+            "wins": 20
+          }
+        },
+        "propagated": {
+          "B_evidence_strict": 3,
+          "B_opaque": 15,
+          "B_schema_only": 10
+        }
+      },
+      "Mid-Tier": {
+        "blocks": 96,
+        "exact": {
+          "B_evidence_strict": 76,
+          "B_opaque": 33,
+          "B_schema_only": 53
+        },
+        "mcnemar": {
+          "B_evidence_strict vs B_opaque": {
+            "both_exact": 33,
+            "both_missed": 20,
+            "difference_pp": 44.7917,
+            "discordant": 43,
+            "losses": 0,
+            "n": 96,
+            "p": 2.2737367544323206e-13,
+            "p_exact": "1/4398046511104",
+            "p_holm": 6.821210263296962e-13,
+            "p_holm_exact": "3/4398046511104",
+            "wins": 43
+          },
+          "B_evidence_strict vs B_schema_only": {
+            "both_exact": 53,
+            "both_missed": 20,
+            "difference_pp": 23.9583,
+            "discordant": 23,
+            "losses": 0,
+            "n": 96,
+            "p": 2.384185791015625e-07,
+            "p_exact": "1/4194304",
+            "p_holm": 4.76837158203125e-07,
+            "p_holm_exact": "1/2097152",
+            "wins": 23
+          },
+          "B_schema_only vs B_opaque": {
+            "both_exact": 26,
+            "both_missed": 36,
+            "difference_pp": 20.8333,
+            "discordant": 34,
+            "losses": 7,
+            "n": 96,
+            "p": 0.0008213953115046024,
+            "p_exact": "1763933/2147483648",
+            "p_holm": 0.0008213953115046024,
+            "p_holm_exact": "1763933/2147483648",
+            "wins": 27
+          }
+        },
+        "propagated": {
+          "B_evidence_strict": 19,
+          "B_opaque": 58,
+          "B_schema_only": 36
+        }
+      }
+    },
+    "cochran_q": {
+      "informative_blocks": 90,
+      "p": 4.199442170363405e-15,
+      "p_exact": "12217526089740998850500297174/2909321189362570808630465826492242446680483",
+      "q": 62.022222,
+      "q_exact": "2791/45"
+    },
+    "cohorts": 11,
+    "editors": 792,
+    "mcnemar_pairs": {
+      "B_evidence_strict vs B_opaque": {
+        "both_exact": 97,
+        "both_missed": 96,
+        "difference_pp": 23.1061,
+        "discordant": 71,
+        "losses": 5,
+        "n": 264,
+        "p": 1.1901876782304671e-14,
+        "p_exact": "1756407/147573952589676412928",
+        "p_holm": 3.5705630346914013e-14,
+        "p_holm_exact": "5269221/147573952589676412928",
+        "wins": 66
+      },
+      "B_evidence_strict vs B_schema_only": {
+        "both_exact": 126,
+        "both_missed": 94,
+        "difference_pp": 11.3636,
+        "discordant": 44,
+        "losses": 7,
+        "n": 264,
+        "p": 5.299581744111492e-06,
+        "p_exact": "23307807/4398046511104",
+        "p_holm": 1.0599163488222985e-05,
+        "p_holm_exact": "23307807/2199023255552",
+        "wins": 37
+      },
+      "B_schema_only vs B_opaque": {
+        "both_exact": 85,
+        "both_missed": 114,
+        "difference_pp": 11.7424,
+        "discordant": 65,
+        "losses": 17,
+        "n": 264,
+        "p": 0.00015210657584807544,
+        "p_exact": "1402935538298869/9223372036854775808",
+        "p_holm": 0.00015210657584807544,
+        "p_holm_exact": "1402935538298869/9223372036854775808",
+        "wins": 48
+      }
+    },
+    "per_model": {
+      "anthropic/claude-haiku-5.5": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          },
+          "B_schema_only": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          }
+        },
+        "family": "Anthropic",
+        "tier": "Budget"
+      },
+      "anthropic/claude-opus-5.5": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 20,
+            "other_miss": 1,
+            "propagated": 3
+          },
+          "B_opaque": {
+            "exact": 11,
+            "other_miss": 3,
+            "propagated": 10
+          },
+          "B_schema_only": {
+            "exact": 16,
+            "other_miss": 2,
+            "propagated": 6
+          }
+        },
+        "family": "Anthropic",
+        "tier": "Flagship"
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 7,
+            "other_miss": 1,
+            "propagated": 16
+          },
+          "B_opaque": {
+            "exact": 0,
+            "other_miss": 0,
+            "propagated": 24
+          },
+          "B_schema_only": {
+            "exact": 3,
+            "other_miss": 1,
+            "propagated": 20
+          }
+        },
+        "family": "Anthropic",
+        "tier": "Mid-Tier"
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 0,
+            "other_miss": 23,
+            "propagated": 1
+          },
+          "B_schema_only": {
+            "exact": 1,
+            "other_miss": 23,
+            "propagated": 0
+          }
+        },
+        "family": "DeepSeek",
+        "tier": "Budget"
+      },
+      "google/gemini-3.5-flash-lite": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          },
+          "B_schema_only": {
+            "exact": 0,
+            "other_miss": 24,
+            "propagated": 0
+          }
+        },
+        "family": "Google",
+        "tier": "Budget"
+      },
+      "google/gemini-3.8-flash": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 24,
+            "other_miss": 0,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 19,
+            "other_miss": 4,
+            "propagated": 1
+          },
+          "B_schema_only": {
+            "exact": 19,
+            "other_miss": 4,
+            "propagated": 1
+          }
+        },
+        "family": "Google",
+        "tier": "Mid-Tier"
+      },
+      "google/gemini-4-carbon": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 21,
+            "other_miss": 3,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 13,
+            "other_miss": 9,
+            "propagated": 2
+          },
+          "B_schema_only": {
+            "exact": 19,
+            "other_miss": 5,
+            "propagated": 0
+          }
+        },
+        "family": "Google",
+        "tier": "Flagship"
+      },
+      "google/gemini-4-hydrogen": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 24,
+            "other_miss": 0,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 11,
+            "other_miss": 1,
+            "propagated": 12
+          },
+          "B_schema_only": {
+            "exact": 21,
+            "other_miss": 2,
+            "propagated": 1
+          }
+        },
+        "family": "Google",
+        "tier": "Mid-Tier"
+      },
+      "openai/gpt-6.1-sol": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 23,
+            "other_miss": 1,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 21,
+            "other_miss": 0,
+            "propagated": 3
+          },
+          "B_schema_only": {
+            "exact": 21,
+            "other_miss": 0,
+            "propagated": 3
+          }
+        },
+        "family": "OpenAI",
+        "tier": "Flagship"
+      },
+      "openai/gpt-6.1-terra": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 21,
+            "other_miss": 0,
+            "propagated": 3
+          },
+          "B_opaque": {
+            "exact": 3,
+            "other_miss": 0,
+            "propagated": 21
+          },
+          "B_schema_only": {
+            "exact": 10,
+            "other_miss": 0,
+            "propagated": 14
+          }
+        },
+        "family": "OpenAI",
+        "tier": "Mid-Tier"
+      },
+      "x-ai/grok-4.7": {
+        "arms": {
+          "B_evidence_strict": {
+            "exact": 23,
+            "other_miss": 1,
+            "propagated": 0
+          },
+          "B_opaque": {
+            "exact": 24,
+            "other_miss": 0,
+            "propagated": 0
+          },
+          "B_schema_only": {
+            "exact": 23,
+            "other_miss": 0,
+            "propagated": 1
+          }
+        },
+        "family": "xAI",
+        "tier": "Flagship"
+      }
+    },
+    "pooled_exact": {
+      "B_evidence_strict": 163,
+      "B_opaque": 102,
+      "B_schema_only": 133
+    },
+    "pooled_propagated": {
+      "B_evidence_strict": 22,
+      "B_opaque": 74,
+      "B_schema_only": 46
+    },
+    "pre_edit_contingency": {
+      "B_evidence_strict": {
+        "never_retrieved": {
+          "bypassed": 10,
+          "corrected": 54,
+          "other_miss": 44,
+          "propagated": 22,
+          "recovered": 64,
+          "total": 130
+        },
+        "read_after_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 0
+        },
+        "read_before_edit": {
+          "bypassed": 19,
+          "corrected": 79,
+          "other_miss": 19,
+          "propagated": 0,
+          "recovered": 98,
+          "total": 117
+        },
+        "read_no_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 16,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 16
+        },
+        "same_turn_as_edit": {
+          "bypassed": 0,
+          "corrected": 1,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 1,
+          "total": 1
+        }
+      },
+      "B_opaque": {
+        "never_retrieved": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 8,
+          "propagated": 49,
+          "recovered": 0,
+          "total": 57
+        },
+        "read_after_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 0
+        },
+        "read_before_edit": {
+          "bypassed": 20,
+          "corrected": 82,
+          "other_miss": 46,
+          "propagated": 25,
+          "recovered": 102,
+          "total": 173
+        },
+        "read_no_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 34,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 34
+        },
+        "same_turn_as_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 0
+        }
+      },
+      "B_schema_only": {
+        "never_retrieved": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 3,
+          "propagated": 17,
+          "recovered": 0,
+          "total": 20
+        },
+        "read_after_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 0
+        },
+        "read_before_edit": {
+          "bypassed": 26,
+          "corrected": 107,
+          "other_miss": 49,
+          "propagated": 29,
+          "recovered": 133,
+          "total": 211
+        },
+        "read_no_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 33,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 33
+        },
+        "same_turn_as_edit": {
+          "bypassed": 0,
+          "corrected": 0,
+          "other_miss": 0,
+          "propagated": 0,
+          "recovered": 0,
+          "total": 0
+        }
+      }
+    },
+    "sign_flip_16_service": {
+      "B_evidence_strict vs B_opaque": {
+        "cluster_sums": {
+          "bond": 3,
+          "caption": 4,
+          "conservation": 2,
+          "images": 5,
+          "licence": 4,
+          "linen": 3,
+          "loans": 3,
+          "lockers": 9,
+          "meals": 3,
+          "mix": 7,
+          "quay": 2,
+          "reefer": 2,
+          "royalty": 4,
+          "seats": 5,
+          "transit": 3,
+          "yard": 2
+        },
+        "clusters": 16,
+        "negative_clusters": 0,
+        "observed_sum": 61,
+        "p": 3.0517578125e-05,
+        "p_exact": "1/32768",
+        "p_holm": 9.1552734375e-05,
+        "p_holm_exact": "3/32768",
+        "positive_clusters": 16
+      },
+      "B_evidence_strict vs B_schema_only": {
+        "cluster_sums": {
+          "bond": 3,
+          "caption": 3,
+          "conservation": 2,
+          "images": 2,
+          "licence": 3,
+          "linen": 1,
+          "loans": -1,
+          "lockers": 4,
+          "meals": 1,
+          "mix": 2,
+          "quay": 2,
+          "reefer": 2,
+          "royalty": 2,
+          "seats": 2,
+          "transit": 1,
+          "yard": 1
+        },
+        "clusters": 16,
+        "negative_clusters": 1,
+        "observed_sum": 30,
+        "p": 0.00018310546875,
+        "p_exact": "3/16384",
+        "p_holm": 0.0003662109375,
+        "p_holm_exact": "3/8192",
+        "positive_clusters": 15
+      },
+      "B_schema_only vs B_opaque": {
+        "cluster_sums": {
+          "bond": 0,
+          "caption": 1,
+          "conservation": 0,
+          "images": 3,
+          "licence": 1,
+          "linen": 2,
+          "loans": 4,
+          "lockers": 5,
+          "meals": 2,
+          "mix": 5,
+          "quay": 0,
+          "reefer": 0,
+          "royalty": 2,
+          "seats": 3,
+          "transit": 2,
+          "yard": 1
+        },
+        "clusters": 16,
+        "negative_clusters": 0,
+        "observed_sum": 31,
+        "p": 0.00048828125,
+        "p_exact": "1/2048",
+        "p_holm": 0.00048828125,
+        "p_holm_exact": "1/2048",
+        "positive_clusters": 12
+      }
+    },
+    "sign_flip_4_estate": {
+      "B_evidence_strict vs B_opaque": {
+        "cluster_sums": {
+          "gallery": 13,
+          "harbor": 9,
+          "rail": 20,
+          "studio": 19
+        },
+        "clusters": 4,
+        "negative_clusters": 0,
+        "observed_sum": 61,
+        "p": 0.125,
+        "p_exact": "1/8",
+        "p_holm": 0.375,
+        "p_holm_exact": "3/8",
+        "positive_clusters": 4
+      },
+      "B_evidence_strict vs B_schema_only": {
+        "cluster_sums": {
+          "gallery": 4,
+          "harbor": 8,
+          "rail": 8,
+          "studio": 10
+        },
+        "clusters": 4,
+        "negative_clusters": 0,
+        "observed_sum": 30,
+        "p": 0.125,
+        "p_exact": "1/8",
+        "p_holm": 0.375,
+        "p_holm_exact": "3/8",
+        "positive_clusters": 4
+      },
+      "B_schema_only vs B_opaque": {
+        "cluster_sums": {
+          "gallery": 9,
+          "harbor": 1,
+          "rail": 12,
+          "studio": 9
+        },
+        "clusters": 4,
+        "negative_clusters": 0,
+        "observed_sum": 31,
+        "p": 0.125,
+        "p_exact": "1/8",
+        "p_holm": 0.375,
+        "p_holm_exact": "3/8",
+        "positive_clusters": 4
+      }
+    }
+  },
+  "total_paper3_sessions_verified": 1128
+}

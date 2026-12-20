@@ -1,0 +1,309 @@
+{
+  "timestamp": "2026-12-10T07:27:52Z",
+  "models": {
+    "system2": "subq-savant-1.4",
+    "system1": "subq-snap-1.3"
+  },
+  "verifiedPublishedRatesUsdPer1M": {
+    "savantUncachedInput": 0.1,
+    "savantCachedInput": 0.01,
+    "savantOutputIncludingReasoning": 0.5,
+    "snapTextInput": 0.04,
+    "snapOutput": 0.0
+  },
+  "dualSavantOver5MProof": {
+    "brainAFiles": 1091,
+    "brainBFiles": 2995,
+    "combinedFiles": 4086,
+    "brainAMeasuredTokens": 1694480,
+    "brainBMeasuredTokens": 3661618,
+    "combinedMeasuredHotTokens": 5357069,
+    "exceeds4MSingleWindowByTokens": 1357069,
+    "parallelPrimeWallMs": 144987,
+    "endToEnd3ModelPipeline": {
+      "snapLatencyMs": 117,
+      "snapConsultSpecialistConfidence": 0.9338,
+      "brainBElapsedMs": 21219,
+      "brainBCachePct": 99.996,
+      "brainBUsd": 0.03714,
+      "brainAElapsedMs": 149557,
+      "brainACachePct": 99.947,
+      "brainAUsd": 0.02095,
+      "selfRepaired": false,
+      "tscErrors": 0,
+      "filesChanged": [
+        "world/src/modules/crystalChime.ts"
+      ]
+    },
+    "midScale4_93MRun": {
+      "combinedMeasuredHotTokens": 4933773,
+      "brainBMeasuredTokens": 3228788,
+      "brainBCachePct": 99.996,
+      "brainAElapsedMs": 42719,
+      "brainACachePct": 99.918,
+      "brainAReasoningTokens": 125,
+      "tscErrors": 0,
+      "filesChanged": [
+        "world/src/modules/harmonicMonolith.ts"
+      ]
+    }
+  },
+  "kvCacheFabricParallelCaching": {
+    "fourStreamSimultaneousProof": {
+      "disjointStreams": 4,
+      "totalDistinctPromptTokens": 12939888,
+      "totalSimultaneouslyCachedTokens": 12939392,
+      "aggregateCachePct": 99.996,
+      "midpointNeedlesRetrieved": "4/4",
+      "evictionObserved": false,
+      "perStreamRoundRobin": [
+        {
+          "id": "S1",
+          "promptTokens": 3390321,
+          "cachedTokens": 3390208,
+          "cachePct": 99.997,
+          "elapsedMs": 12800,
+          "estimatedUsd": 0.03395,
+          "needlePass": true
+        },
+        {
+          "id": "S2",
+          "promptTokens": 3228943,
+          "cachedTokens": 3228800,
+          "cachePct": 99.996,
+          "elapsedMs": 11000,
+          "estimatedUsd": 0.03234,
+          "needlePass": true
+        },
+        {
+          "id": "S3",
+          "promptTokens": 3125916,
+          "cachedTokens": 3125760,
+          "cachePct": 99.995,
+          "elapsedMs": 10000,
+          "estimatedUsd": 0.03131,
+          "needlePass": true
+        },
+        {
+          "id": "S4",
+          "promptTokens": 3194708,
+          "cachedTokens": 3194624,
+          "cachePct": 99.997,
+          "elapsedMs": 13200,
+          "estimatedUsd": 0.03199,
+          "needlePass": true
+        }
+      ]
+    },
+    "scalingLawCharacterization": {
+      "formula": "C_sustainable = min(M_pool, K_max * W, (1 - u) * T_TPM * tau_keep / alpha)",
+      "slotCapProbeK12": {
+        "disjointStreamsTested": 12,
+        "slotsSurvivedAt95PctPlus": 12,
+        "midpointNeedlesPassed": 12,
+        "totalDistinctTokens": 3802703,
+        "totalCachedTokens": 3801856,
+        "cachePctRange": [
+          99.959,
+          99.991
+        ],
+        "typicalHopLatencyMsRange": [
+          2411,
+          6920
+        ]
+      },
+      "inputTpmProbe": {
+        "streamTokens": 1304669,
+        "acceptedCachedPromptTokensIn21s": 3914037,
+        "triggeredHttp429AtAttemptedTokens": 5218706,
+        "inferredInputTpmRange": [
+          4000000,
+          5000000
+        ],
+        "cachedTokensCountedTowardTpmAlpha": 1.0
+      },
+      "idleSurvivalCurve": {
+        "3m_180s_cachePct": 99.963,
+        "4m_240s_cachePct": 99.984,
+        "5m_300s_cachePct": 99.952,
+        "6m_360s_cachePct": 0.0,
+        "8m_480s_cachePct": 99.991,
+        "10m_600s_cachePct": 0.0,
+        "deterministicSafeKeepWarmMin": 4.25,
+        "finding": "Deterministic survival up to 5.0 min, followed by probabilistic cluster-LRU/replica eviction between 6m and 10m."
+      },
+      "impliedPracticalContextPool_u035_alpha1": "11.1M\u201313.8M tokens (matches 12.94M live 4-stream measurement within 4%)",
+      "impliedPracticalContextPool_u035_alpha01": "111M\u2013138M tokens if cached hits are weighted at their 0.1x billing ratio"
+    },
+    "multiBankSnapRouting3Brains": {
+      "banksAttached": [
+        "audio_webgl",
+        "ts_node_platform"
+      ],
+      "exactMatches": "3/3",
+      "confidenceRange": [
+        0.9918,
+        0.9983
+      ],
+      "latencyMsRange": [
+        178,
+        213
+      ],
+      "usdPerRoute": 4e-06
+    }
+  },
+  "excalidrawShowcase5ThreeBankSPxF": {
+    "name": "Showcase 5: 3-Brain Staged Prefix Fusion \u2014 Modular Web Audio Synth Patcher",
+    "branch": "showcase/excalidraw-staged-prefix-fusion",
+    "turns": 5,
+    "generatedLines": 1475,
+    "filesChangedCount": 6,
+    "combinedSimultaneousHotTokens": 5224087,
+    "peakCombinedContextPoolTokens": 5249000,
+    "brains": [
+      {
+        "id": "brain_a_excalidraw",
+        "measuredTokens": 1528533,
+        "primeElapsedMs": 12296,
+        "primeUsd": 0.01541
+      },
+      {
+        "id": "excalidraw_docs_tests",
+        "measuredTokens": 749761,
+        "cachePct": 99.991,
+        "primeUsd": 0.00751
+      },
+      {
+        "id": "audio_webgl_sdks",
+        "measuredTokens": 2945793,
+        "files": 1143,
+        "consult1ElapsedMs": 28323,
+        "consult1CachePct": 99.99,
+        "consult1Usd": 0.03032,
+        "consult2ElapsedMs": 18645,
+        "consult2CachePct": 99.967,
+        "consult2Usd": 0.02997
+      }
+    ],
+    "snapDispatchLatencyMs": [
+      148,
+      348
+    ],
+    "snapSpecialistConfidence": 0.9985,
+    "brainACachePctRange": [
+      99.716,
+      99.909
+    ],
+    "totalLiveMutationAndConsultUsd": 0.1743,
+    "verified": "Live 3-brain Staged Prefix Fusion (>5.22M real simultaneous hot tokens across Excalidraw + docs/tests + Tone.js/Three.js SDKs) building a native Web Audio ADSR/Biquad/LFO/Delay arpeggio synth inside Excalidraw with glowing curved Eurorack cables, live scrolling FFT spectrogram, and green sawtooth oscilloscope; 0 page errors."
+  },
+  "excalidrawFiveBank8_70MSPxF": {
+    "date": "2026-12-12",
+    "branch": "showcase/excalidraw-spxf-shader-ballistics-fabric",
+    "prefixBanks": 5,
+    "brainAExcludesNodeModules": true,
+    "brainAMutableTailExactJsonlTokens": {
+      "sceneXRayStage1Line124": 1580457,
+      "shaderLensStage1Line128": 1586413,
+      "shaderLensStage2Line132": 1593093,
+      "postStage2KeepWarmLine133": 1601885
+    },
+    "frozenBanksRoundedUiReported": [
+      {
+        "id": "excalidraw_docs",
+        "slotType": "frozen",
+        "headerPrefix": "[SPXF_BANK=excalidraw_docs SLOT=frozen EPOCH=1]",
+        "roundedUiReportedTokens": 790000,
+        "label": "Excalidraw Docs & Tests"
+      },
+      {
+        "id": "web_ts_react",
+        "slotType": "frozen",
+        "headerPrefix": "[SPXF_BANK=web_ts_react SLOT=frozen EPOCH=1]",
+        "roundedUiReportedTokens": 1980000,
+        "label": "Web Platform & React"
+      },
+      {
+        "id": "dom_svg_fonts",
+        "slotType": "frozen",
+        "headerPrefix": "[SPXF_BANK=dom_svg_fonts SLOT=frozen EPOCH=1]",
+        "roundedUiReportedTokens": 2140000,
+        "label": "DOM, SVG & Font Specs"
+      },
+      {
+        "id": "eslint_vite_prettier",
+        "slotType": "frozen",
+        "headerPrefix": "[SPXF_BANK=eslint_vite_prettier SLOT=frozen EPOCH=1]",
+        "roundedUiReportedTokens": 2200000,
+        "label": "ESLint, Vite & Prettier"
+      }
+    ],
+    "frozenBanksRoundedSumTokens": 7110000,
+    "constituentSumAtShaderStage1Tokens": 8696413,
+    "constituentSumPostShaderStage2Tokens": 8711885,
+    "uiReportedPeakTokens": 8720000,
+    "tokenAccountingNote": "Brain A token counts are exact per-turn promptTokens from Excalidraw Tornus session JSONL lines 124, 128, 132, and 133; the four frozen bank totals are rounded to the nearest 10K as recorded in Tornus bench_receipts.json (summing to 7,110,000, yielding 8,696,413 to 8,711,885 constituent sum vs. 8.72M peak live UI counter).",
+    "sceneXRayStage1": {
+      "jsonlLine": 124,
+      "bankId": "excalidraw_docs",
+      "snapLatencyMs": 1146,
+      "snapSpecialistConfidence": 0.9998,
+      "consultElapsedMs": 16542,
+      "consultCachePct": 99.983,
+      "consultUsd": 0.00838,
+      "brainAPromptTokens": 1580457,
+      "brainACachedTokens": 1578624,
+      "brainACachePct": 99.884,
+      "brainAUsd": 0.0199,
+      "selfRepaired": false,
+      "stage2Note": "Stage 2 (JSONL line 125) performed 1 self-repair fixing a relative clipboard import path."
+    },
+    "shaderLensStage1": {
+      "jsonlLine": 128,
+      "bankId": "web_ts_react",
+      "snapLatencyMs": 1152,
+      "snapSpecialistConfidence": 0.9998,
+      "consultElapsedMs": 34159,
+      "consultCachePct": 99.984,
+      "consultUsd": 0.02071,
+      "brainAPromptTokens": 1586413,
+      "brainACachedTokens": 1584512,
+      "brainACachePct": 99.88,
+      "brainAUsd": 0.02662,
+      "selfRepaired": false
+    },
+    "observedFrozenBankLockContentionError": {
+      "jsonlLine": 130,
+      "timestamp": "2026-12-12T05:18:46.546Z",
+      "error": "SPxF prefix bank \"Web Platform & React\" is currently busy.",
+      "resolution": "Added awaitKeepWarmGracefully() on frozen banks so live Snap-routed consults wait 3-5s for an in-flight keep-warm ping rather than failing."
+    },
+    "shaderLensStage2": {
+      "jsonlLine": 132,
+      "bankId": "web_ts_react",
+      "snapLatencyMs": 1637,
+      "snapSpecialistConfidence": 0.9982,
+      "consultElapsedMs": 44631,
+      "consultCachePct": 99.995,
+      "consultUsd": 0.02097,
+      "brainAPromptTokens": 1593093,
+      "brainACachedTokens": 1591296,
+      "brainACachePct": 99.887,
+      "brainAUsd": 0.02534,
+      "selfRepaired": false,
+      "verifiedCrossBankCitations": [
+        "[S0106] lib/lib.webworker.d.ts",
+        "[S0014] lib/lib.dom.iterable.d.ts"
+      ]
+    },
+    "runtimeOperationalFixesObserved": {
+      "decoupledFrozenKeepWarmFromBrainAMutex": true,
+      "inFlightTpmReservationFloorTokensPerMin": 4000000,
+      "inFlightTpmSafeCapFraction": 0.88,
+      "inFlightTpmSafeCapTokensPerMin": 3520000,
+      "multiBankKeepWarmEligibilitySecWhen3PlusFrozen": 135,
+      "gracefulKeepWarmHandoffOnFrozenBanks": true,
+      "controlPlaneReasoningMaxTokensHeadroom": 2800
+    }
+  }
+}

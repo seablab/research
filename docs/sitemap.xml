@@ -2,10 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lab.seabrook.co/research/</loc></url>
   <url><loc>https://lab.seabrook.co/research/inference-workspace/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://lab.seabrook.co/research/inference-workspace/brief/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/inference-workspace/Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/staged-prefix-fusion/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://lab.seabrook.co/research/staged-prefix-fusion/brief/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/staged-prefix-fusion/Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/answer-substitution/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://lab.seabrook.co/research/answer-substitution/brief/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/answer-substitution/Seabrook-2026-Paper3-Answer-Substitution-in-Multi-Agent-Systems-v1.0.pdf</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://lab.seabrook.co/research/subq-savant-sparse-reality/</loc></url>
   <url><loc>https://lab.seabrook.co/research/decision-models-audit/</loc></url>

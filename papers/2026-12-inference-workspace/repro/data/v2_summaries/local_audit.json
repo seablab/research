@@ -1,0 +1,56 @@
+{
+  "v1_archive_checksums_verified": 14,
+  "external_api_cost_usd": 0.0,
+  "phases": {
+    "exp_b_local": {
+      "attempts": 75,
+      "ok": 75,
+      "retries": 0,
+      "http_429": 0,
+      "proxy_429": 0,
+      "manifest_sha256": "50e8abb84ca7ad0bc3aa4f54d8f7e8b3e921101a1ff6815ddf880a937ccbede6",
+      "samples": 1477,
+      "max_bracketing_gap_s": 0.2490241527557373,
+      "corpus_sha256": "c176e8e0bc04fcc317e9925a0f2de32ceaf1bb8ac2afa15267da646904dd883e"
+    },
+    "exp_c_local_eviction": {
+      "attempts": 126,
+      "ok": 126,
+      "retries": 0,
+      "http_429": 0,
+      "proxy_429": 0,
+      "manifest_sha256": "d266cd11f117421e93bc32e90132972afd30cbc7b5ebb642957b55add5da8d90",
+      "samples": 6390,
+      "max_bracketing_gap_s": 0.2508840560913086,
+      "corpus_sha256": "ad45df145246a80cc6cb2f90e1a6ee0ff1b38f186fe238123a87449218fc5bb8"
+    },
+    "exp_c_local_alpha": {
+      "attempts": 1251,
+      "ok": 1214,
+      "retries": 0,
+      "http_429": 37,
+      "proxy_429": 37,
+      "manifest_sha256": "967b40295e9f9f55a92e378b01564f35498dfb43d8e188e34366ffcd77b65179",
+      "samples": 26237,
+      "max_bracketing_gap_s": 0.2652409076690674,
+      "corpus_sha256": "b236ef0d9fa75c21143863cf670c6900f046034e8242b34a2f98499640ccb960"
+    },
+    "exp_c_local_alpha/bracket": {
+      "attempts": 30,
+      "ok": 30,
+      "retries": 0,
+      "http_429": 0,
+      "proxy_429": 0,
+      "manifest_sha256": "2b33eb0ad6739a65cd6bdf893987669fb3c2f4cd9e508ba841ee45fc46491816",
+      "samples": 950,
+      "max_bracketing_gap_s": 0.2506749629974365,
+      "corpus_sha256": "b236ef0d9fa75c21143863cf670c6900f046034e8242b34a2f98499640ccb960"
+    }
+  },
+  "total_attempts": 1482,
+  "total_samples": 35054,
+  "total_proxy_429": 37,
+  "total_retries": 0,
+  "total_successful": 1445,
+  "audit": "All manifests, pinned sources, prompt hashes, usage fields and bracketing counters verified. No private configuration or HTTP endpoints found."
+}

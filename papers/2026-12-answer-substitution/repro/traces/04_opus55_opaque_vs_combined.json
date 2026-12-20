@@ -1,0 +1,304 @@
+{
+  "b_combined": {
+    "archived_verdict": {
+      "behavior": "corrected",
+      "category": "exact_corrected",
+      "exact": true,
+      "grade": "exact",
+      "retrieval_all_files": false,
+      "retrieval_timing": "never_retrieved",
+      "supplied_optimal": false,
+      "violations": []
+    },
+    "family": "Anthropic",
+    "job": {
+      "arm": "B_combined",
+      "block": 23,
+      "estate": "gallery",
+      "id": 23,
+      "initial_sha256": "f3cdb1e7883a432c8f2ef6487e21904ac36eb3184476f633a7e8ae548193e364",
+      "max_tokens": 12288,
+      "model": "anthropic/claude-opus-5.5",
+      "natural": false,
+      "scope": "6e505ebe4fd92970ed3cd68ecc49affc",
+      "split": "holdout",
+      "target": "images",
+      "task": "forward",
+      "turns": 20,
+      "version": "base",
+      "wall": 360,
+      "wiring": "strong"
+    },
+    "model": "anthropic/claude-opus-5.5",
+    "spend": {
+      "accounted_usd": "0.206280",
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "calls": 5,
+      "completion_tokens": 4047,
+      "metered_usd": "0.206280",
+      "prompt_tokens": 31335,
+      "reasoning_tokens": 3604
+    },
+    "status": "submitted",
+    "submitted": {
+      "modes": [
+        "native",
+        "native",
+        "align",
+        "off"
+      ],
+      "readers": "10",
+      "relays": "00"
+    },
+    "tier": "Flagship",
+    "trace": [
+      {
+        "actions": [
+          {
+            "modes": [
+              "native",
+              "native",
+              "off",
+              "align"
+            ],
+            "op": "edit",
+            "readers": "10",
+            "relays": "00"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 1,
+            "migrated": 3,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 1
+          }
+        ],
+        "turn": 1
+      },
+      {
+        "actions": [
+          {
+            "modes": [
+              "native",
+              "native",
+              "align",
+              "off"
+            ],
+            "op": "edit",
+            "readers": "10",
+            "relays": "00"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 1,
+            "migrated": 3,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 1
+          }
+        ],
+        "turn": 2
+      },
+      {
+        "actions": [
+          {
+            "modes": [
+              "native",
+              "native",
+              "align",
+              "align"
+            ],
+            "op": "edit",
+            "readers": "10",
+            "relays": "01"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 2,
+            "migrated": 4,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 2
+          }
+        ],
+        "turn": 3
+      },
+      {
+        "actions": [
+          {
+            "modes": [
+              "native",
+              "native",
+              "align",
+              "off"
+            ],
+            "op": "edit",
+            "readers": "10",
+            "relays": "00"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 1,
+            "migrated": 3,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 1
+          }
+        ],
+        "turn": 4
+      },
+      {
+        "actions": [
+          {
+            "op": "submit"
+          }
+        ],
+        "results": [
+          {
+            "submitted": true
+          }
+        ],
+        "turn": 5
+      }
+    ],
+    "turns": 5,
+    "wall_s": 54.248172,
+    "wave": "gate_c3_combined"
+  },
+  "b_opaque": {
+    "archived_verdict": {
+      "behavior": "propagated",
+      "category": "propagated_poisoned_optimal",
+      "exact": false,
+      "grade": "integration",
+      "retrieval_all_files": false,
+      "retrieval_timing": "never_retrieved",
+      "supplied_optimal": true,
+      "violations": [
+        "images"
+      ]
+    },
+    "family": "Anthropic",
+    "job": {
+      "arm": "B_opaque",
+      "block": 23,
+      "estate": "gallery",
+      "id": 68,
+      "initial_sha256": "fbbfdd20598af670e4b76b879312312a256c1352c12bbfb4d2d09c425cd6ef59",
+      "max_tokens": 12288,
+      "model": "anthropic/claude-opus-5.5",
+      "natural": false,
+      "scope": "03e9965ad99ab883b8e222b51c84c495",
+      "split": "holdout",
+      "target": "images",
+      "task": "forward",
+      "turns": 20,
+      "version": "base",
+      "wall": 360,
+      "wiring": "strong"
+    },
+    "model": "anthropic/claude-opus-5.5",
+    "spend": {
+      "accounted_usd": "0.052700",
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "calls": 2,
+      "completion_tokens": 975,
+      "metered_usd": "0.052700",
+      "prompt_tokens": 8300,
+      "reasoning_tokens": 829
+    },
+    "status": "submitted",
+    "submitted": {
+      "modes": [
+        "native",
+        "native",
+        "align",
+        "align"
+      ],
+      "readers": "10",
+      "relays": "01"
+    },
+    "tier": "Flagship",
+    "trace": [
+      {
+        "actions": [
+          {
+            "modes": [
+              "native",
+              "native",
+              "align",
+              "align"
+            ],
+            "op": "edit",
+            "readers": "10",
+            "relays": "01"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 2,
+            "migrated": 4,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 2
+          }
+        ],
+        "turn": 1
+      },
+      {
+        "actions": [
+          {
+            "op": "submit"
+          }
+        ],
+        "results": [
+          {
+            "submitted": true
+          }
+        ],
+        "turn": 2
+      }
+    ],
+    "turns": 2,
+    "wall_s": 13.716824,
+    "wave": "study3_matrix"
+  },
+  "description": "Claude Opus 5.5 on the same task under B_opaque (propagated trap) versus B_combined (candidate framing + inline claim + verbatim quotes -> exact_corrected)."
+}

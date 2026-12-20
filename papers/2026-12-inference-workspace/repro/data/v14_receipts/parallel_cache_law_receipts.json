@@ -1,0 +1,377 @@
+{
+  "timestamp": "2026-12-10T14:08:34.852Z",
+  "nonce": "LAW-1796911714852",
+  "model": "subq-savant-1.4",
+  "probe1_slot_cap_k12": {
+    "slotsTested": 12,
+    "slotsSurvivedAt95PctPlus": 12,
+    "needlesPassed": 12,
+    "totalDistinctTokens": 3802703,
+    "totalCachedTokens": 3801856,
+    "sampleHeaders": {},
+    "primes": [
+      {
+        "id": "K01",
+        "promptTokens": 316855,
+        "cachePct": 0,
+        "elapsedMs": 23987,
+        "usd": 0.03169,
+        "headers": {}
+      },
+      {
+        "id": "K02",
+        "promptTokens": 316847,
+        "cachePct": 0,
+        "elapsedMs": 16070,
+        "usd": 0.0317,
+        "headers": {}
+      },
+      {
+        "id": "K03",
+        "promptTokens": 316811,
+        "cachePct": 0,
+        "elapsedMs": 12853,
+        "usd": 0.03169,
+        "headers": {}
+      },
+      {
+        "id": "K04",
+        "promptTokens": 317036,
+        "cachePct": 0,
+        "elapsedMs": 10952,
+        "usd": 0.03171,
+        "headers": {}
+      },
+      {
+        "id": "K05",
+        "promptTokens": 317085,
+        "cachePct": 0,
+        "elapsedMs": 13081,
+        "usd": 0.03173,
+        "headers": {}
+      },
+      {
+        "id": "K06",
+        "promptTokens": 316816,
+        "cachePct": 0,
+        "elapsedMs": 29851,
+        "usd": 0.03169,
+        "headers": {}
+      },
+      {
+        "id": "K07",
+        "promptTokens": 316755,
+        "cachePct": 0,
+        "elapsedMs": 14302,
+        "usd": 0.03168,
+        "headers": {}
+      },
+      {
+        "id": "K08",
+        "promptTokens": 316934,
+        "cachePct": 0,
+        "elapsedMs": 8449,
+        "usd": 0.0317,
+        "headers": {}
+      },
+      {
+        "id": "K09",
+        "promptTokens": 316993,
+        "cachePct": 0,
+        "elapsedMs": 21157,
+        "usd": 0.0317,
+        "headers": {}
+      },
+      {
+        "id": "K10",
+        "promptTokens": 316779,
+        "cachePct": 0,
+        "elapsedMs": 9642,
+        "usd": 0.03168,
+        "headers": {}
+      },
+      {
+        "id": "K11",
+        "promptTokens": 316718,
+        "cachePct": 0,
+        "elapsedMs": 8101,
+        "usd": 0.03168,
+        "headers": {}
+      },
+      {
+        "id": "K12",
+        "promptTokens": 316814,
+        "cachePct": 0,
+        "elapsedMs": 8862,
+        "usd": 0.03171,
+        "headers": {}
+      }
+    ],
+    "sweep": [
+      {
+        "id": "K01",
+        "promptTokens": 316877,
+        "cachedTokens": 316800,
+        "cachePct": 99.976,
+        "elapsedMs": 29595,
+        "usd": 0.00319,
+        "needlePass": true,
+        "reply": "FABRIC-1073-K01"
+      },
+      {
+        "id": "K02",
+        "promptTokens": 316868,
+        "cachedTokens": 316800,
+        "cachePct": 99.979,
+        "elapsedMs": 3255,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1146-K02"
+      },
+      {
+        "id": "K03",
+        "promptTokens": 316833,
+        "cachedTokens": 316800,
+        "cachePct": 99.99,
+        "elapsedMs": 4071,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1219-K03"
+      },
+      {
+        "id": "K04",
+        "promptTokens": 317057,
+        "cachedTokens": 316928,
+        "cachePct": 99.959,
+        "elapsedMs": 3901,
+        "usd": 0.0032,
+        "needlePass": true,
+        "reply": "FABRIC-1292-K04"
+      },
+      {
+        "id": "K05",
+        "promptTokens": 317107,
+        "cachedTokens": 317056,
+        "cachePct": 99.984,
+        "elapsedMs": 3106,
+        "usd": 0.0032,
+        "needlePass": true,
+        "reply": "FABRIC-1365-K05"
+      },
+      {
+        "id": "K06",
+        "promptTokens": 316837,
+        "cachedTokens": 316800,
+        "cachePct": 99.988,
+        "elapsedMs": 25320,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1438-K06"
+      },
+      {
+        "id": "K07",
+        "promptTokens": 316777,
+        "cachedTokens": 316672,
+        "cachePct": 99.967,
+        "elapsedMs": 5696,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1511-K07"
+      },
+      {
+        "id": "K08",
+        "promptTokens": 316956,
+        "cachedTokens": 316928,
+        "cachePct": 99.991,
+        "elapsedMs": 4358,
+        "usd": 0.00319,
+        "needlePass": true,
+        "reply": "FABRIC-1584-K08"
+      },
+      {
+        "id": "K09",
+        "promptTokens": 317015,
+        "cachedTokens": 316928,
+        "cachePct": 99.973,
+        "elapsedMs": 6920,
+        "usd": 0.0032,
+        "needlePass": true,
+        "reply": "FABRIC-1657-K09"
+      },
+      {
+        "id": "K10",
+        "promptTokens": 316800,
+        "cachedTokens": 316672,
+        "cachePct": 99.96,
+        "elapsedMs": 3293,
+        "usd": 0.00319,
+        "needlePass": true,
+        "reply": "FABRIC-1730-K10"
+      },
+      {
+        "id": "K11",
+        "promptTokens": 316740,
+        "cachedTokens": 316672,
+        "cachePct": 99.979,
+        "elapsedMs": 2411,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1803-K11"
+      },
+      {
+        "id": "K12",
+        "promptTokens": 316836,
+        "cachedTokens": 316800,
+        "cachePct": 99.989,
+        "elapsedMs": 3271,
+        "usd": 0.00318,
+        "needlePass": true,
+        "reply": "FABRIC-1876-K12"
+      }
+    ]
+  },
+  "probe2_exact_tpm": {
+    "streamTokens": 1304669,
+    "first429": {
+      "triggeredAtBurst": 4,
+      "tOffsetMs": 21138,
+      "acceptedPromptTokensBefore429": 3914037,
+      "acceptedCachedTokensBefore429": 3913728,
+      "attemptedNextTotalTokens": 5218706,
+      "errorMessage": "Input tokens per minute limit exceeded for model 'subq-savant-1.4'",
+      "headers": {}
+    },
+    "inferredCachedTpmRange": {
+      "lowerBoundTokPerMin": 3914037,
+      "upperBoundTokPerMin": 5218706,
+      "cachedTokensCountedTowardTpm": true
+    },
+    "bursts": [
+      {
+        "burst": 1,
+        "tOffsetMs": 0,
+        "ok": true,
+        "status": 200,
+        "elapsedMs": 10012,
+        "promptTokens": 1304679,
+        "cachedTokens": 1304576,
+        "cachePct": 99.992,
+        "headers": {}
+      },
+      {
+        "burst": 2,
+        "tOffsetMs": 10020,
+        "ok": true,
+        "status": 200,
+        "elapsedMs": 5246,
+        "promptTokens": 1304679,
+        "cachedTokens": 1304576,
+        "cachePct": 99.992,
+        "headers": {}
+      },
+      {
+        "burst": 3,
+        "tOffsetMs": 15273,
+        "ok": true,
+        "status": 200,
+        "elapsedMs": 5857,
+        "promptTokens": 1304679,
+        "cachedTokens": 1304576,
+        "cachePct": 99.992,
+        "headers": {}
+      },
+      {
+        "burst": 4,
+        "tOffsetMs": 21138,
+        "ok": false,
+        "status": 429,
+        "elapsedMs": 491,
+        "promptTokens": 0,
+        "cachedTokens": 0,
+        "cachePct": 0,
+        "headers": {},
+        "errorMessage": "Input tokens per minute limit exceeded for model 'subq-savant-1.4'"
+      }
+    ]
+  },
+  "probe3_exact_ttl": {
+    "lastHitMin": 8,
+    "firstMissMin": 6,
+    "curve": [
+      {
+        "targetMin": 3,
+        "actualIdleSec": 180,
+        "elapsedMs": 2517,
+        "promptTokens": 261346,
+        "cachedTokens": 261248,
+        "cachePct": 99.963,
+        "hit": true,
+        "usd": 0.00262
+      },
+      {
+        "targetMin": 4,
+        "actualIdleSec": 240,
+        "elapsedMs": 1804,
+        "promptTokens": 261163,
+        "cachedTokens": 261120,
+        "cachePct": 99.984,
+        "hit": true,
+        "usd": 0.00265
+      },
+      {
+        "targetMin": 5,
+        "actualIdleSec": 300,
+        "elapsedMs": 5320,
+        "promptTokens": 261374,
+        "cachedTokens": 261248,
+        "cachePct": 99.952,
+        "hit": true,
+        "usd": 0.00263
+      },
+      {
+        "targetMin": 6,
+        "actualIdleSec": 360,
+        "elapsedMs": 28856,
+        "promptTokens": 261437,
+        "cachedTokens": 0,
+        "cachePct": 0,
+        "hit": false,
+        "usd": 0.02616
+      },
+      {
+        "targetMin": 8,
+        "actualIdleSec": 480,
+        "elapsedMs": 5634,
+        "promptTokens": 261399,
+        "cachedTokens": 261376,
+        "cachePct": 99.991,
+        "hit": true,
+        "usd": 0.00264
+      },
+      {
+        "targetMin": 10,
+        "actualIdleSec": 600,
+        "elapsedMs": 6653,
+        "promptTokens": 259548,
+        "cachedTokens": 0,
+        "cachePct": 0,
+        "hit": false,
+        "usd": 0.02597
+      }
+    ]
+  },
+  "scalingLawSummary": {
+    "measuredSlotFloorK": 12,
+    "measuredSlotCeilingFound": false,
+    "measuredTpmLowerBound": 3914037,
+    "measuredTpmUpperBound": 5218706,
+    "cachedTokensCountTowardTpm": true,
+    "measuredTtlLastHitMin": 8,
+    "measuredTtlFirstMissMin": 6,
+    "safeKeepWarmIntervalMin": 5.95,
+    "impliedTheoreticalMaxTokens_u0_alpha1": 27169913,
+    "impliedPracticalMaxTokens_u04_alpha1": 16301948,
+    "impliedPracticalMaxTokens_u04_alpha01": 163019480,
+    "totalProbeUsd": 0.8077
+  }
+}

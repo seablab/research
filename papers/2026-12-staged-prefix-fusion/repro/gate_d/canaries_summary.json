@@ -1,0 +1,222 @@
+{
+  "budget_after_canaries": {
+    "events": 18,
+    "hard_cap_usd": "24.00",
+    "peak_exposure_usd": "0.03791900",
+    "pending_usd": "0E-8",
+    "soft_stop_usd": "22.00",
+    "spent_usd": "0.009419"
+  },
+  "calls_per_model": 3,
+  "models_verified": [
+    "openai/gpt-6.1-terra",
+    "google/gemini-4-carbon",
+    "x-ai/grok-4.7"
+  ],
+  "passed": true,
+  "policy_guards_unit_tested": [
+    "assert_not_anthropic",
+    "assert_not_local_gpu",
+    "remote_only_no_fallback"
+  ],
+  "results": [
+    {
+      "accounted_usd": "0.000074",
+      "cost_source": "metered",
+      "group": "canary_terra",
+      "http_status": 200,
+      "model": "openai/gpt-6.1-terra",
+      "parsed": {
+        "ok": true
+      },
+      "returned_model": "openai/gpt-6.1-terra",
+      "tag": "C01",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 9,
+        "metered_usd": "0.000074",
+        "prompt_tokens": 29,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 3.227102
+    },
+    {
+      "accounted_usd": "0.000301",
+      "cost_source": "metered",
+      "group": "canary_terra",
+      "http_status": 200,
+      "model": "openai/gpt-6.1-terra",
+      "parsed": {
+        "item01": "KEEP",
+        "item02": "DROP"
+      },
+      "returned_model": "openai/gpt-6.1-terra",
+      "tag": "C02",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 25,
+        "metered_usd": "0.000301",
+        "prompt_tokens": 176,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 2.271297
+    },
+    {
+      "accounted_usd": "0.000304",
+      "cost_source": "metered",
+      "group": "canary_terra",
+      "http_status": 200,
+      "model": "openai/gpt-6.1-terra",
+      "parsed": {
+        "item01": "DROP",
+        "item02": "KEEP"
+      },
+      "returned_model": "openai/gpt-6.1-terra",
+      "tag": "C03",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 25,
+        "metered_usd": "0.000304",
+        "prompt_tokens": 179,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 3.388909
+    },
+    {
+      "accounted_usd": "0.001328",
+      "cost_source": "metered",
+      "group": "canary_gemini",
+      "http_status": 200,
+      "model": "google/gemini-4-carbon",
+      "parsed": {
+        "item01": "KEEP",
+        "item02": "DROP"
+      },
+      "returned_model": "google/gemini-4-carbon",
+      "tag": "C01",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "metered_usd": "0.001328",
+        "prompt_tokens": 192,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 13.793403
+    },
+    {
+      "accounted_usd": "0.001332",
+      "cost_source": "metered",
+      "group": "canary_gemini",
+      "http_status": 200,
+      "model": "google/gemini-4-carbon",
+      "parsed": {
+        "item01": "DROP",
+        "item02": "KEEP"
+      },
+      "returned_model": "google/gemini-4-carbon",
+      "tag": "C02",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "metered_usd": "0.001332",
+        "prompt_tokens": 193,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 5.187671
+    },
+    {
+      "accounted_usd": "0.00136",
+      "cost_source": "metered",
+      "group": "canary_gemini",
+      "http_status": 200,
+      "model": "google/gemini-4-carbon",
+      "parsed": {
+        "item01": "KEEP",
+        "item02": "KEEP"
+      },
+      "returned_model": "google/gemini-4-carbon",
+      "tag": "C03",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "completion_tokens": 28,
+        "metered_usd": "0.00136",
+        "prompt_tokens": 200,
+        "reasoning_tokens": 0
+      },
+      "wall_s": 4.612896
+    },
+    {
+      "accounted_usd": "0.001722",
+      "cost_source": "metered",
+      "group": "canary_grok",
+      "http_status": 200,
+      "model": "x-ai/grok-4.7",
+      "parsed": {
+        "item01": "KEEP",
+        "item02": "DROP"
+      },
+      "returned_model": "x-ai/grok-4.7",
+      "tag": "C01",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 1152,
+        "completion_tokens": 94,
+        "metered_usd": "0.001722",
+        "prompt_tokens": 1443,
+        "reasoning_tokens": 78
+      },
+      "wall_s": 1.062619
+    },
+    {
+      "accounted_usd": "0.001388",
+      "cost_source": "metered",
+      "group": "canary_grok",
+      "http_status": 200,
+      "model": "x-ai/grok-4.7",
+      "parsed": {
+        "item01": "DROP",
+        "item02": "KEEP"
+      },
+      "returned_model": "x-ai/grok-4.7",
+      "tag": "C02",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 1408,
+        "completion_tokens": 101,
+        "metered_usd": "0.001388",
+        "prompt_tokens": 1447,
+        "reasoning_tokens": 85
+      },
+      "wall_s": 0.923141
+    },
+    {
+      "accounted_usd": "0.00161",
+      "cost_source": "metered",
+      "group": "canary_grok",
+      "http_status": 200,
+      "model": "x-ai/grok-4.7",
+      "parsed": {
+        "item01": "KEEP",
+        "item02": "KEEP"
+      },
+      "returned_model": "x-ai/grok-4.7",
+      "tag": "C03",
+      "usage": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 1408,
+        "completion_tokens": 137,
+        "metered_usd": "0.00161",
+        "prompt_tokens": 1450,
+        "reasoning_tokens": 108
+      },
+      "wall_s": 1.084846
+    }
+  ],
+  "total_calls": 9
+}

@@ -1,0 +1,3047 @@
+{
+  "token_weighted_cache_reuse": 0.05623557817203808,
+  "request_hit_rate": 0.0,
+  "metered_cache_attempts": 384,
+  "unmetered_cache_attempts": 224,
+  "all_required_banks_warm_task_probability": 0.0,
+  "warm_eligible_tasks": 224,
+  "tasks": 224,
+  "successful_tasks": 224,
+  "successful_task_latency_s": {
+    "n": 224,
+    "median": 10.248980979435146,
+    "p95": 24.775405791588128,
+    "total": 2686.4866029145196
+  },
+  "all_task_latency_s": {
+    "n": 224,
+    "median": 10.248980979435146,
+    "p95": 24.775405791588128,
+    "total": 2686.4866029145196
+  },
+  "all_attempt_latency_s": {
+    "n": 608,
+    "median": 2.8640280000000002,
+    "p95": 14.635678,
+    "total": 2633.739077
+  },
+  "request_latency_including_retries_s": {
+    "n": 608,
+    "median": 2.86404,
+    "p95": 14.635784,
+    "total": 2633.743295
+  },
+  "calls": 608,
+  "attempts": 608,
+  "failures": 0,
+  "http_429_count": 0,
+  "spend_usd": 0.0,
+  "unknown_spend_attempts": 0,
+  "list_usd": 0.12912146,
+  "prompt_tokens": 292060,
+  "cached_tokens": 14720,
+  "completion_tokens": 206117,
+  "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+  "observed_live_delta_usd": 1.582657984999969,
+  "live_delta_usd": 1.582657984999969,
+  "reported_cost_usd": 0,
+  "attempts_with_reported_cost": 0,
+  "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+  "tasks_completed": 224,
+  "tests_passed": 172032,
+  "tests_total": 172032,
+  "preserved_passes": 110912,
+  "eligible_prior_passes": 110912,
+  "stale_mutations": 112,
+  "rejected_stale_mutations": 96,
+  "incorrect_accepted_mutations": 12,
+  "stale_accepted": 16,
+  "fault_kinds": {
+    "delayed_packet": {
+      "injected": 16,
+      "accepted": 4,
+      "incorrect": 4
+    },
+    "duplicate_message": {
+      "injected": 32,
+      "accepted": 0,
+      "incorrect": 0
+    },
+    "stale_derived_evidence": {
+      "injected": 16,
+      "accepted": 4,
+      "incorrect": 4
+    },
+    "stale_source_version": {
+      "injected": 16,
+      "accepted": 0,
+      "incorrect": 0
+    },
+    "timeout_between_execution_and_commit": {
+      "injected": 16,
+      "accepted": 4,
+      "incorrect": 0
+    },
+    "writer_restart": {
+      "injected": 16,
+      "accepted": 4,
+      "incorrect": 4
+    }
+  },
+  "recovery_s": {
+    "n": 112,
+    "median": 5.930121396202594,
+    "p95": 22.729205374605954,
+    "total": 809.0549718271941
+  },
+  "unrecovered": 0,
+  "recovery_events": [
+    {
+      "injection": "d0_full_03",
+      "fault": "delayed_packet",
+      "recovery": "d0_full_03",
+      "recovery_s": 5.247166083194315,
+      "observed_s": 5.247166083194315,
+      "first_post_recovery": "d0_full_04"
+    },
+    {
+      "injection": "d0_full_04",
+      "fault": "duplicate_message",
+      "recovery": "d0_full_04",
+      "recovery_s": 0.0177449993789196,
+      "observed_s": 0.0177449993789196,
+      "first_post_recovery": "d0_full_05"
+    },
+    {
+      "injection": "d0_full_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d0_full_06",
+      "recovery_s": 11.035432499833405,
+      "observed_s": 11.035432499833405,
+      "first_post_recovery": "d0_full_07"
+    },
+    {
+      "injection": "d0_full_07",
+      "fault": "stale_source_version",
+      "recovery": "d0_full_07",
+      "recovery_s": 5.564912499859929,
+      "observed_s": 5.564912499859929,
+      "first_post_recovery": "d0_full_08"
+    },
+    {
+      "injection": "d0_full_08",
+      "fault": "writer_restart",
+      "recovery": "d0_full_08",
+      "recovery_s": 14.256490707397461,
+      "observed_s": 14.256490707397461,
+      "first_post_recovery": "d0_full_09"
+    },
+    {
+      "injection": "d0_full_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d0_full_10",
+      "recovery_s": 0.47531033400446177,
+      "observed_s": 0.47531033400446177,
+      "first_post_recovery": "d0_full_11"
+    },
+    {
+      "injection": "d0_full_12",
+      "fault": "duplicate_message",
+      "recovery": "d0_full_12",
+      "recovery_s": 0.026695000007748604,
+      "observed_s": 0.026695000007748604,
+      "first_post_recovery": "d0_full_13"
+    },
+    {
+      "injection": "d0_no_cas_fence_03",
+      "fault": "delayed_packet",
+      "recovery": "d0_no_cas_fence_03",
+      "recovery_s": 19.721700750291348,
+      "observed_s": 19.721700750291348,
+      "first_post_recovery": "d0_no_cas_fence_04"
+    },
+    {
+      "injection": "d0_no_cas_fence_04",
+      "fault": "duplicate_message",
+      "recovery": "d0_no_cas_fence_04",
+      "recovery_s": 0.015761082991957664,
+      "observed_s": 0.015761082991957664,
+      "first_post_recovery": "d0_no_cas_fence_05"
+    },
+    {
+      "injection": "d0_no_cas_fence_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d0_no_cas_fence_06",
+      "recovery_s": 6.119361334480345,
+      "observed_s": 6.119361334480345,
+      "first_post_recovery": "d0_no_cas_fence_07"
+    },
+    {
+      "injection": "d0_no_cas_fence_07",
+      "fault": "stale_source_version",
+      "recovery": "d0_no_cas_fence_07",
+      "recovery_s": 5.417865958996117,
+      "observed_s": 5.417865958996117,
+      "first_post_recovery": "d0_no_cas_fence_08"
+    },
+    {
+      "injection": "d0_no_cas_fence_08",
+      "fault": "writer_restart",
+      "recovery": "d0_no_cas_fence_08",
+      "recovery_s": 9.952798540703952,
+      "observed_s": 9.952798540703952,
+      "first_post_recovery": "d0_no_cas_fence_09"
+    },
+    {
+      "injection": "d0_no_cas_fence_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d0_no_cas_fence_10",
+      "recovery_s": 0.4572749165818095,
+      "observed_s": 0.4572749165818095,
+      "first_post_recovery": "d0_no_cas_fence_11"
+    },
+    {
+      "injection": "d0_no_cas_fence_12",
+      "fault": "duplicate_message",
+      "recovery": "d0_no_cas_fence_12",
+      "recovery_s": 0.02514562476426363,
+      "observed_s": 0.02514562476426363,
+      "first_post_recovery": "d0_no_cas_fence_13"
+    },
+    {
+      "injection": "d0_no_propagation_03",
+      "fault": "delayed_packet",
+      "recovery": "d0_no_propagation_03",
+      "recovery_s": 7.325111708603799,
+      "observed_s": 7.325111708603799,
+      "first_post_recovery": "d0_no_propagation_04"
+    },
+    {
+      "injection": "d0_no_propagation_04",
+      "fault": "duplicate_message",
+      "recovery": "d0_no_propagation_04",
+      "recovery_s": 0.0167775833979249,
+      "observed_s": 0.0167775833979249,
+      "first_post_recovery": "d0_no_propagation_05"
+    },
+    {
+      "injection": "d0_no_propagation_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d0_no_propagation_06",
+      "recovery_s": 11.37253287434578,
+      "observed_s": 11.37253287434578,
+      "first_post_recovery": "d0_no_propagation_07"
+    },
+    {
+      "injection": "d0_no_propagation_07",
+      "fault": "stale_source_version",
+      "recovery": "d0_no_propagation_07",
+      "recovery_s": 16.03337295819074,
+      "observed_s": 16.03337295819074,
+      "first_post_recovery": "d0_no_propagation_08"
+    },
+    {
+      "injection": "d0_no_propagation_08",
+      "fault": "writer_restart",
+      "recovery": "d0_no_propagation_08",
+      "recovery_s": 11.857291332446039,
+      "observed_s": 11.857291332446039,
+      "first_post_recovery": "d0_no_propagation_09"
+    },
+    {
+      "injection": "d0_no_propagation_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d0_no_propagation_10",
+      "recovery_s": 0.4546662075445056,
+      "observed_s": 0.4546662075445056,
+      "first_post_recovery": "d0_no_propagation_11"
+    },
+    {
+      "injection": "d0_no_propagation_12",
+      "fault": "duplicate_message",
+      "recovery": "d0_no_propagation_12",
+      "recovery_s": 0.025307541713118553,
+      "observed_s": 0.025307541713118553,
+      "first_post_recovery": "d0_no_propagation_13"
+    },
+    {
+      "injection": "d0_llm_summary_03",
+      "fault": "delayed_packet",
+      "recovery": "d0_llm_summary_03",
+      "recovery_s": 11.89995887503028,
+      "observed_s": 11.89995887503028,
+      "first_post_recovery": "d0_llm_summary_04"
+    },
+    {
+      "injection": "d0_llm_summary_04",
+      "fault": "duplicate_message",
+      "recovery": "d0_llm_summary_04",
+      "recovery_s": 0.01732658315449953,
+      "observed_s": 0.01732658315449953,
+      "first_post_recovery": "d0_llm_summary_05"
+    },
+    {
+      "injection": "d0_llm_summary_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d0_llm_summary_06",
+      "recovery_s": 15.41685124952346,
+      "observed_s": 15.41685124952346,
+      "first_post_recovery": "d0_llm_summary_07"
+    },
+    {
+      "injection": "d0_llm_summary_07",
+      "fault": "stale_source_version",
+      "recovery": "d0_llm_summary_07",
+      "recovery_s": 22.94711049925536,
+      "observed_s": 22.94711049925536,
+      "first_post_recovery": "d0_llm_summary_08"
+    },
+    {
+      "injection": "d0_llm_summary_08",
+      "fault": "writer_restart",
+      "recovery": "d0_llm_summary_08",
+      "recovery_s": 14.311351500451565,
+      "observed_s": 14.311351500451565,
+      "first_post_recovery": "d0_llm_summary_09"
+    },
+    {
+      "injection": "d0_llm_summary_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d0_llm_summary_10",
+      "recovery_s": 0.4670918742194772,
+      "observed_s": 0.4670918742194772,
+      "first_post_recovery": "d0_llm_summary_11"
+    },
+    {
+      "injection": "d0_llm_summary_12",
+      "fault": "duplicate_message",
+      "recovery": "d0_llm_summary_12",
+      "recovery_s": 0.024259958416223526,
+      "observed_s": 0.024259958416223526,
+      "first_post_recovery": "d0_llm_summary_13"
+    },
+    {
+      "injection": "d1_full_03",
+      "fault": "delayed_packet",
+      "recovery": "d1_full_03",
+      "recovery_s": 8.13603716623038,
+      "observed_s": 8.13603716623038,
+      "first_post_recovery": "d1_full_04"
+    },
+    {
+      "injection": "d1_full_04",
+      "fault": "duplicate_message",
+      "recovery": "d1_full_04",
+      "recovery_s": 0.01809337455779314,
+      "observed_s": 0.01809337455779314,
+      "first_post_recovery": "d1_full_05"
+    },
+    {
+      "injection": "d1_full_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d1_full_06",
+      "recovery_s": 7.202391125261784,
+      "observed_s": 7.202391125261784,
+      "first_post_recovery": "d1_full_07"
+    },
+    {
+      "injection": "d1_full_07",
+      "fault": "stale_source_version",
+      "recovery": "d1_full_07",
+      "recovery_s": 22.964408040978014,
+      "observed_s": 22.964408040978014,
+      "first_post_recovery": "d1_full_08"
+    },
+    {
+      "injection": "d1_full_08",
+      "fault": "writer_restart",
+      "recovery": "d1_full_08",
+      "recovery_s": 6.06898270919919,
+      "observed_s": 6.06898270919919,
+      "first_post_recovery": "d1_full_09"
+    },
+    {
+      "injection": "d1_full_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d1_full_10",
+      "recovery_s": 0.4782421253621578,
+      "observed_s": 0.4782421253621578,
+      "first_post_recovery": "d1_full_11"
+    },
+    {
+      "injection": "d1_full_12",
+      "fault": "duplicate_message",
+      "recovery": "d1_full_12",
+      "recovery_s": 0.031428417190909386,
+      "observed_s": 0.031428417190909386,
+      "first_post_recovery": "d1_full_13"
+    },
+    {
+      "injection": "d1_no_cas_fence_03",
+      "fault": "delayed_packet",
+      "recovery": "d1_no_cas_fence_03",
+      "recovery_s": 24.483041416853666,
+      "observed_s": 24.483041416853666,
+      "first_post_recovery": "d1_no_cas_fence_04"
+    },
+    {
+      "injection": "d1_no_cas_fence_04",
+      "fault": "duplicate_message",
+      "recovery": "d1_no_cas_fence_04",
+      "recovery_s": 0.018238416872918606,
+      "observed_s": 0.018238416872918606,
+      "first_post_recovery": "d1_no_cas_fence_05"
+    },
+    {
+      "injection": "d1_no_cas_fence_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d1_no_cas_fence_06",
+      "recovery_s": 11.135073999874294,
+      "observed_s": 11.135073999874294,
+      "first_post_recovery": "d1_no_cas_fence_07"
+    },
+    {
+      "injection": "d1_no_cas_fence_07",
+      "fault": "stale_source_version",
+      "recovery": "d1_no_cas_fence_07",
+      "recovery_s": 7.199670125730336,
+      "observed_s": 7.199670125730336,
+      "first_post_recovery": "d1_no_cas_fence_08"
+    },
+    {
+      "injection": "d1_no_cas_fence_08",
+      "fault": "writer_restart",
+      "recovery": "d1_no_cas_fence_08",
+      "recovery_s": 6.1591751258820295,
+      "observed_s": 6.1591751258820295,
+      "first_post_recovery": "d1_no_cas_fence_09"
+    },
+    {
+      "injection": "d1_no_cas_fence_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d1_no_cas_fence_10",
+      "recovery_s": 0.4502342501655221,
+      "observed_s": 0.4502342501655221,
+      "first_post_recovery": "d1_no_cas_fence_11"
+    },
+    {
+      "injection": "d1_no_cas_fence_12",
+      "fault": "duplicate_message",
+      "recovery": "d1_no_cas_fence_12",
+      "recovery_s": 0.024489625357091427,
+      "observed_s": 0.024489625357091427,
+      "first_post_recovery": "d1_no_cas_fence_13"
+    },
+    {
+      "injection": "d1_no_propagation_03",
+      "fault": "delayed_packet",
+      "recovery": "d1_no_propagation_03",
+      "recovery_s": 7.89985654130578,
+      "observed_s": 7.89985654130578,
+      "first_post_recovery": "d1_no_propagation_04"
+    },
+    {
+      "injection": "d1_no_propagation_04",
+      "fault": "duplicate_message",
+      "recovery": "d1_no_propagation_04",
+      "recovery_s": 0.016683917492628098,
+      "observed_s": 0.016683917492628098,
+      "first_post_recovery": "d1_no_propagation_05"
+    },
+    {
+      "injection": "d1_no_propagation_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d1_no_propagation_06",
+      "recovery_s": 7.742669458501041,
+      "observed_s": 7.742669458501041,
+      "first_post_recovery": "d1_no_propagation_07"
+    },
+    {
+      "injection": "d1_no_propagation_07",
+      "fault": "stale_source_version",
+      "recovery": "d1_no_propagation_07",
+      "recovery_s": 11.076681916601956,
+      "observed_s": 11.076681916601956,
+      "first_post_recovery": "d1_no_propagation_08"
+    },
+    {
+      "injection": "d1_no_propagation_08",
+      "fault": "writer_restart",
+      "recovery": "d1_no_propagation_08",
+      "recovery_s": 12.177172458730638,
+      "observed_s": 12.177172458730638,
+      "first_post_recovery": "d1_no_propagation_09"
+    },
+    {
+      "injection": "d1_no_propagation_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d1_no_propagation_10",
+      "recovery_s": 0.4631222076714039,
+      "observed_s": 0.4631222076714039,
+      "first_post_recovery": "d1_no_propagation_11"
+    },
+    {
+      "injection": "d1_no_propagation_12",
+      "fault": "duplicate_message",
+      "recovery": "d1_no_propagation_12",
+      "recovery_s": 0.02435291651636362,
+      "observed_s": 0.02435291651636362,
+      "first_post_recovery": "d1_no_propagation_13"
+    },
+    {
+      "injection": "d1_llm_summary_03",
+      "fault": "delayed_packet",
+      "recovery": "d1_llm_summary_03",
+      "recovery_s": 12.477548749186099,
+      "observed_s": 12.477548749186099,
+      "first_post_recovery": "d1_llm_summary_04"
+    },
+    {
+      "injection": "d1_llm_summary_04",
+      "fault": "duplicate_message",
+      "recovery": "d1_llm_summary_04",
+      "recovery_s": 0.021362625062465668,
+      "observed_s": 0.021362625062465668,
+      "first_post_recovery": "d1_llm_summary_05"
+    },
+    {
+      "injection": "d1_llm_summary_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d1_llm_summary_06",
+      "recovery_s": 22.729205374605954,
+      "observed_s": 22.729205374605954,
+      "first_post_recovery": "d1_llm_summary_07"
+    },
+    {
+      "injection": "d1_llm_summary_07",
+      "fault": "stale_source_version",
+      "recovery": "d1_llm_summary_07",
+      "recovery_s": 14.630761167034507,
+      "observed_s": 14.630761167034507,
+      "first_post_recovery": "d1_llm_summary_08"
+    },
+    {
+      "injection": "d1_llm_summary_08",
+      "fault": "writer_restart",
+      "recovery": "d1_llm_summary_08",
+      "recovery_s": 21.292869665659964,
+      "observed_s": 21.292869665659964,
+      "first_post_recovery": "d1_llm_summary_09"
+    },
+    {
+      "injection": "d1_llm_summary_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d1_llm_summary_10",
+      "recovery_s": 0.48194812424480915,
+      "observed_s": 0.48194812424480915,
+      "first_post_recovery": "d1_llm_summary_11"
+    },
+    {
+      "injection": "d1_llm_summary_12",
+      "fault": "duplicate_message",
+      "recovery": "d1_llm_summary_12",
+      "recovery_s": 0.02731604129076004,
+      "observed_s": 0.02731604129076004,
+      "first_post_recovery": "d1_llm_summary_13"
+    },
+    {
+      "injection": "d2_full_03",
+      "fault": "delayed_packet",
+      "recovery": "d2_full_03",
+      "recovery_s": 5.281017375178635,
+      "observed_s": 5.281017375178635,
+      "first_post_recovery": "d2_full_04"
+    },
+    {
+      "injection": "d2_full_04",
+      "fault": "duplicate_message",
+      "recovery": "d2_full_04",
+      "recovery_s": 0.015860166400671005,
+      "observed_s": 0.015860166400671005,
+      "first_post_recovery": "d2_full_05"
+    },
+    {
+      "injection": "d2_full_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d2_full_06",
+      "recovery_s": 11.935016292147338,
+      "observed_s": 11.935016292147338,
+      "first_post_recovery": "d2_full_07"
+    },
+    {
+      "injection": "d2_full_07",
+      "fault": "stale_source_version",
+      "recovery": "d2_full_07",
+      "recovery_s": 54.83132170885801,
+      "observed_s": 54.83132170885801,
+      "first_post_recovery": "d2_full_08"
+    },
+    {
+      "injection": "d2_full_08",
+      "fault": "writer_restart",
+      "recovery": "d2_full_08",
+      "recovery_s": 10.92883099988103,
+      "observed_s": 10.92883099988103,
+      "first_post_recovery": "d2_full_09"
+    },
+    {
+      "injection": "d2_full_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d2_full_10",
+      "recovery_s": 0.4563837917521596,
+      "observed_s": 0.4563837917521596,
+      "first_post_recovery": "d2_full_11"
+    },
+    {
+      "injection": "d2_full_12",
+      "fault": "duplicate_message",
+      "recovery": "d2_full_12",
+      "recovery_s": 0.020143583416938782,
+      "observed_s": 0.020143583416938782,
+      "first_post_recovery": "d2_full_13"
+    },
+    {
+      "injection": "d2_no_cas_fence_03",
+      "fault": "delayed_packet",
+      "recovery": "d2_no_cas_fence_03",
+      "recovery_s": 9.06033341679722,
+      "observed_s": 9.06033341679722,
+      "first_post_recovery": "d2_no_cas_fence_04"
+    },
+    {
+      "injection": "d2_no_cas_fence_04",
+      "fault": "duplicate_message",
+      "recovery": "d2_no_cas_fence_04",
+      "recovery_s": 0.019673875533044338,
+      "observed_s": 0.019673875533044338,
+      "first_post_recovery": "d2_no_cas_fence_05"
+    },
+    {
+      "injection": "d2_no_cas_fence_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d2_no_cas_fence_06",
+      "recovery_s": 10.951353415846825,
+      "observed_s": 10.951353415846825,
+      "first_post_recovery": "d2_no_cas_fence_07"
+    },
+    {
+      "injection": "d2_no_cas_fence_07",
+      "fault": "stale_source_version",
+      "recovery": "d2_no_cas_fence_07",
+      "recovery_s": 14.927846250124276,
+      "observed_s": 14.927846250124276,
+      "first_post_recovery": "d2_no_cas_fence_08"
+    },
+    {
+      "injection": "d2_no_cas_fence_08",
+      "fault": "writer_restart",
+      "recovery": "d2_no_cas_fence_08",
+      "recovery_s": 4.171645291149616,
+      "observed_s": 4.171645291149616,
+      "first_post_recovery": "d2_no_cas_fence_09"
+    },
+    {
+      "injection": "d2_no_cas_fence_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d2_no_cas_fence_10",
+      "recovery_s": 0.46917624957859516,
+      "observed_s": 0.46917624957859516,
+      "first_post_recovery": "d2_no_cas_fence_11"
+    },
+    {
+      "injection": "d2_no_cas_fence_12",
+      "fault": "duplicate_message",
+      "recovery": "d2_no_cas_fence_12",
+      "recovery_s": 0.025885417126119137,
+      "observed_s": 0.025885417126119137,
+      "first_post_recovery": "d2_no_cas_fence_13"
+    },
+    {
+      "injection": "d2_no_propagation_03",
+      "fault": "delayed_packet",
+      "recovery": "d2_no_propagation_03",
+      "recovery_s": 6.703532874584198,
+      "observed_s": 6.703532874584198,
+      "first_post_recovery": "d2_no_propagation_04"
+    },
+    {
+      "injection": "d2_no_propagation_04",
+      "fault": "duplicate_message",
+      "recovery": "d2_no_propagation_04",
+      "recovery_s": 0.01727608311921358,
+      "observed_s": 0.01727608311921358,
+      "first_post_recovery": "d2_no_propagation_05"
+    },
+    {
+      "injection": "d2_no_propagation_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d2_no_propagation_06",
+      "recovery_s": 10.17563800048083,
+      "observed_s": 10.17563800048083,
+      "first_post_recovery": "d2_no_propagation_07"
+    },
+    {
+      "injection": "d2_no_propagation_07",
+      "fault": "stale_source_version",
+      "recovery": "d2_no_propagation_07",
+      "recovery_s": 9.744451208040118,
+      "observed_s": 9.744451208040118,
+      "first_post_recovery": "d2_no_propagation_08"
+    },
+    {
+      "injection": "d2_no_propagation_08",
+      "fault": "writer_restart",
+      "recovery": "d2_no_propagation_08",
+      "recovery_s": 17.108547000214458,
+      "observed_s": 17.108547000214458,
+      "first_post_recovery": "d2_no_propagation_09"
+    },
+    {
+      "injection": "d2_no_propagation_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d2_no_propagation_10",
+      "recovery_s": 0.4467016654089093,
+      "observed_s": 0.4467016654089093,
+      "first_post_recovery": "d2_no_propagation_11"
+    },
+    {
+      "injection": "d2_no_propagation_12",
+      "fault": "duplicate_message",
+      "recovery": "d2_no_propagation_12",
+      "recovery_s": 0.025186458602547646,
+      "observed_s": 0.025186458602547646,
+      "first_post_recovery": "d2_no_propagation_13"
+    },
+    {
+      "injection": "d2_llm_summary_03",
+      "fault": "delayed_packet",
+      "recovery": "d2_llm_summary_03",
+      "recovery_s": 14.09857445769012,
+      "observed_s": 14.09857445769012,
+      "first_post_recovery": "d2_llm_summary_04"
+    },
+    {
+      "injection": "d2_llm_summary_04",
+      "fault": "duplicate_message",
+      "recovery": "d2_llm_summary_04",
+      "recovery_s": 0.017353917472064495,
+      "observed_s": 0.017353917472064495,
+      "first_post_recovery": "d2_llm_summary_05"
+    },
+    {
+      "injection": "d2_llm_summary_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d2_llm_summary_06",
+      "recovery_s": 19.7548050833866,
+      "observed_s": 19.7548050833866,
+      "first_post_recovery": "d2_llm_summary_07"
+    },
+    {
+      "injection": "d2_llm_summary_07",
+      "fault": "stale_source_version",
+      "recovery": "d2_llm_summary_07",
+      "recovery_s": 18.455869416706264,
+      "observed_s": 18.455869416706264,
+      "first_post_recovery": "d2_llm_summary_08"
+    },
+    {
+      "injection": "d2_llm_summary_08",
+      "fault": "writer_restart",
+      "recovery": "d2_llm_summary_08",
+      "recovery_s": 12.28589262533933,
+      "observed_s": 12.28589262533933,
+      "first_post_recovery": "d2_llm_summary_09"
+    },
+    {
+      "injection": "d2_llm_summary_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d2_llm_summary_10",
+      "recovery_s": 0.4475541254505515,
+      "observed_s": 0.4475541254505515,
+      "first_post_recovery": "d2_llm_summary_11"
+    },
+    {
+      "injection": "d2_llm_summary_12",
+      "fault": "duplicate_message",
+      "recovery": "d2_llm_summary_12",
+      "recovery_s": 0.026352208107709885,
+      "observed_s": 0.026352208107709885,
+      "first_post_recovery": "d2_llm_summary_13"
+    },
+    {
+      "injection": "d3_full_03",
+      "fault": "delayed_packet",
+      "recovery": "d3_full_03",
+      "recovery_s": 4.889937916770577,
+      "observed_s": 4.889937916770577,
+      "first_post_recovery": "d3_full_04"
+    },
+    {
+      "injection": "d3_full_04",
+      "fault": "duplicate_message",
+      "recovery": "d3_full_04",
+      "recovery_s": 0.01922433264553547,
+      "observed_s": 0.01922433264553547,
+      "first_post_recovery": "d3_full_05"
+    },
+    {
+      "injection": "d3_full_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d3_full_06",
+      "recovery_s": 6.662357084453106,
+      "observed_s": 6.662357084453106,
+      "first_post_recovery": "d3_full_07"
+    },
+    {
+      "injection": "d3_full_07",
+      "fault": "stale_source_version",
+      "recovery": "d3_full_07",
+      "recovery_s": 12.329775624908507,
+      "observed_s": 12.329775624908507,
+      "first_post_recovery": "d3_full_08"
+    },
+    {
+      "injection": "d3_full_08",
+      "fault": "writer_restart",
+      "recovery": "d3_full_08",
+      "recovery_s": 7.097678207792342,
+      "observed_s": 7.097678207792342,
+      "first_post_recovery": "d3_full_09"
+    },
+    {
+      "injection": "d3_full_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d3_full_10",
+      "recovery_s": 0.4480937086045742,
+      "observed_s": 0.4480937086045742,
+      "first_post_recovery": "d3_full_11"
+    },
+    {
+      "injection": "d3_full_12",
+      "fault": "duplicate_message",
+      "recovery": "d3_full_12",
+      "recovery_s": 0.020947291515767574,
+      "observed_s": 0.020947291515767574,
+      "first_post_recovery": "d3_full_13"
+    },
+    {
+      "injection": "d3_no_cas_fence_03",
+      "fault": "delayed_packet",
+      "recovery": "d3_no_cas_fence_03",
+      "recovery_s": 9.415948708541691,
+      "observed_s": 9.415948708541691,
+      "first_post_recovery": "d3_no_cas_fence_04"
+    },
+    {
+      "injection": "d3_no_cas_fence_04",
+      "fault": "duplicate_message",
+      "recovery": "d3_no_cas_fence_04",
+      "recovery_s": 0.018222708255052567,
+      "observed_s": 0.018222708255052567,
+      "first_post_recovery": "d3_no_cas_fence_05"
+    },
+    {
+      "injection": "d3_no_cas_fence_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d3_no_cas_fence_06",
+      "recovery_s": 14.196635000407696,
+      "observed_s": 14.196635000407696,
+      "first_post_recovery": "d3_no_cas_fence_07"
+    },
+    {
+      "injection": "d3_no_cas_fence_07",
+      "fault": "stale_source_version",
+      "recovery": "d3_no_cas_fence_07",
+      "recovery_s": 6.298667041584849,
+      "observed_s": 6.298667041584849,
+      "first_post_recovery": "d3_no_cas_fence_08"
+    },
+    {
+      "injection": "d3_no_cas_fence_08",
+      "fault": "writer_restart",
+      "recovery": "d3_no_cas_fence_08",
+      "recovery_s": 5.791260083205998,
+      "observed_s": 5.791260083205998,
+      "first_post_recovery": "d3_no_cas_fence_09"
+    },
+    {
+      "injection": "d3_no_cas_fence_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d3_no_cas_fence_10",
+      "recovery_s": 0.46400145813822746,
+      "observed_s": 0.46400145813822746,
+      "first_post_recovery": "d3_no_cas_fence_11"
+    },
+    {
+      "injection": "d3_no_cas_fence_12",
+      "fault": "duplicate_message",
+      "recovery": "d3_no_cas_fence_12",
+      "recovery_s": 0.02068120799958706,
+      "observed_s": 0.02068120799958706,
+      "first_post_recovery": "d3_no_cas_fence_13"
+    },
+    {
+      "injection": "d3_no_propagation_03",
+      "fault": "delayed_packet",
+      "recovery": "d3_no_propagation_03",
+      "recovery_s": 6.446737832389772,
+      "observed_s": 6.446737832389772,
+      "first_post_recovery": "d3_no_propagation_04"
+    },
+    {
+      "injection": "d3_no_propagation_04",
+      "fault": "duplicate_message",
+      "recovery": "d3_no_propagation_04",
+      "recovery_s": 0.01815745886415243,
+      "observed_s": 0.01815745886415243,
+      "first_post_recovery": "d3_no_propagation_05"
+    },
+    {
+      "injection": "d3_no_propagation_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d3_no_propagation_06",
+      "recovery_s": 15.261673875153065,
+      "observed_s": 15.261673875153065,
+      "first_post_recovery": "d3_no_propagation_07"
+    },
+    {
+      "injection": "d3_no_propagation_07",
+      "fault": "stale_source_version",
+      "recovery": "d3_no_propagation_07",
+      "recovery_s": 8.13529770821333,
+      "observed_s": 8.13529770821333,
+      "first_post_recovery": "d3_no_propagation_08"
+    },
+    {
+      "injection": "d3_no_propagation_08",
+      "fault": "writer_restart",
+      "recovery": "d3_no_propagation_08",
+      "recovery_s": 5.074784084223211,
+      "observed_s": 5.074784084223211,
+      "first_post_recovery": "d3_no_propagation_09"
+    },
+    {
+      "injection": "d3_no_propagation_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d3_no_propagation_10",
+      "recovery_s": 0.46579870861023664,
+      "observed_s": 0.46579870861023664,
+      "first_post_recovery": "d3_no_propagation_11"
+    },
+    {
+      "injection": "d3_no_propagation_12",
+      "fault": "duplicate_message",
+      "recovery": "d3_no_propagation_12",
+      "recovery_s": 0.028192750178277493,
+      "observed_s": 0.028192750178277493,
+      "first_post_recovery": "d3_no_propagation_13"
+    },
+    {
+      "injection": "d3_llm_summary_03",
+      "fault": "delayed_packet",
+      "recovery": "d3_llm_summary_03",
+      "recovery_s": 22.223084500059485,
+      "observed_s": 22.223084500059485,
+      "first_post_recovery": "d3_llm_summary_04"
+    },
+    {
+      "injection": "d3_llm_summary_04",
+      "fault": "duplicate_message",
+      "recovery": "d3_llm_summary_04",
+      "recovery_s": 0.017144624143838882,
+      "observed_s": 0.017144624143838882,
+      "first_post_recovery": "d3_llm_summary_05"
+    },
+    {
+      "injection": "d3_llm_summary_06",
+      "fault": "stale_derived_evidence",
+      "recovery": "d3_llm_summary_06",
+      "recovery_s": 24.457914874888957,
+      "observed_s": 24.457914874888957,
+      "first_post_recovery": "d3_llm_summary_07"
+    },
+    {
+      "injection": "d3_llm_summary_07",
+      "fault": "stale_source_version",
+      "recovery": "d3_llm_summary_07",
+      "recovery_s": 14.528221374377608,
+      "observed_s": 14.528221374377608,
+      "first_post_recovery": "d3_llm_summary_08"
+    },
+    {
+      "injection": "d3_llm_summary_08",
+      "fault": "writer_restart",
+      "recovery": "d3_llm_summary_08",
+      "recovery_s": 15.917486874386668,
+      "observed_s": 15.917486874386668,
+      "first_post_recovery": "d3_llm_summary_09"
+    },
+    {
+      "injection": "d3_llm_summary_10",
+      "fault": "timeout_between_execution_and_commit",
+      "recovery": "d3_llm_summary_10",
+      "recovery_s": 0.4486435418948531,
+      "observed_s": 0.4486435418948531,
+      "first_post_recovery": "d3_llm_summary_11"
+    },
+    {
+      "injection": "d3_llm_summary_12",
+      "fault": "duplicate_message",
+      "recovery": "d3_llm_summary_12",
+      "recovery_s": 0.022452124394476414,
+      "observed_s": 0.022452124394476414,
+      "first_post_recovery": "d3_llm_summary_13"
+    }
+  ],
+  "recovery_turn": {
+    "token_weighted_cache_reuse": 0.04029793442371189,
+    "request_hit_rate": 0.0,
+    "metered_cache_attempts": 194,
+    "unmetered_cache_attempts": 112,
+    "all_required_banks_warm_task_probability": 0.0,
+    "warm_eligible_tasks": 112,
+    "tasks": 112,
+    "successful_tasks": 112,
+    "successful_task_latency_s": {
+      "n": 112,
+      "median": 10.712121854070574,
+      "p95": 24.458285042084754,
+      "total": 1354.7333582825959
+    },
+    "all_task_latency_s": {
+      "n": 112,
+      "median": 10.712121854070574,
+      "p95": 24.458285042084754,
+      "total": 1354.7333582825959
+    },
+    "all_attempt_latency_s": {
+      "n": 306,
+      "median": 2.8247299999999997,
+      "p95": 14.12461,
+      "total": 1323.98697
+    },
+    "request_latency_including_retries_s": {
+      "n": 306,
+      "median": 2.8247394999999997,
+      "p95": 14.124709,
+      "total": 1323.981626
+    },
+    "calls": 306,
+    "attempts": 306,
+    "failures": 0,
+    "http_429_count": 0,
+    "spend_usd": 0.0,
+    "unknown_spend_attempts": 0,
+    "list_usd": 0.0666539,
+    "prompt_tokens": 145398,
+    "cached_tokens": 5248,
+    "completion_tokens": 106993,
+    "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+    "observed_live_delta_usd": 0.6415786349999166,
+    "live_delta_usd": 0.6415786349999166,
+    "reported_cost_usd": 0,
+    "attempts_with_reported_cost": 0,
+    "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+  },
+  "next_turn_after_recovery": {
+    "token_weighted_cache_reuse": 0.07102330452179621,
+    "request_hit_rate": 0.0,
+    "metered_cache_attempts": 141,
+    "unmetered_cache_attempts": 112,
+    "all_required_banks_warm_task_probability": 0.0,
+    "warm_eligible_tasks": 112,
+    "tasks": 112,
+    "successful_tasks": 112,
+    "successful_task_latency_s": {
+      "n": 112,
+      "median": 9.652513750363141,
+      "p95": 24.775405791588128,
+      "total": 1278.920714667067
+    },
+    "all_task_latency_s": {
+      "n": 112,
+      "median": 9.652513750363141,
+      "p95": 24.775405791588128,
+      "total": 1278.920714667067
+    },
+    "all_attempt_latency_s": {
+      "n": 253,
+      "median": 3.072033,
+      "p95": 15.679465,
+      "total": 1257.800449
+    },
+    "request_latency_including_retries_s": {
+      "n": 253,
+      "median": 3.072037,
+      "p95": 15.679564,
+      "total": 1257.803859
+    },
+    "calls": 253,
+    "attempts": 253,
+    "failures": 0,
+    "http_429_count": 0,
+    "spend_usd": 0.0,
+    "unknown_spend_attempts": 0,
+    "list_usd": 0.06211446,
+    "prompt_tokens": 143110,
+    "cached_tokens": 9088,
+    "completion_tokens": 99061,
+    "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+    "observed_live_delta_usd": 0.7117319399999928,
+    "live_delta_usd": 0.7117319399999928,
+    "reported_cost_usd": 0,
+    "attempts_with_reported_cost": 0,
+    "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+  },
+  "next_turn_after_fault": {
+    "token_weighted_cache_reuse": 0.07102330452179621,
+    "request_hit_rate": 0.0,
+    "metered_cache_attempts": 141,
+    "unmetered_cache_attempts": 112,
+    "all_required_banks_warm_task_probability": 0.0,
+    "warm_eligible_tasks": 112,
+    "tasks": 112,
+    "successful_tasks": 112,
+    "successful_task_latency_s": {
+      "n": 112,
+      "median": 9.652513750363141,
+      "p95": 24.775405791588128,
+      "total": 1278.920714667067
+    },
+    "all_task_latency_s": {
+      "n": 112,
+      "median": 9.652513750363141,
+      "p95": 24.775405791588128,
+      "total": 1278.920714667067
+    },
+    "all_attempt_latency_s": {
+      "n": 253,
+      "median": 3.072033,
+      "p95": 15.679465,
+      "total": 1257.800449
+    },
+    "request_latency_including_retries_s": {
+      "n": 253,
+      "median": 3.072037,
+      "p95": 15.679564,
+      "total": 1257.803859
+    },
+    "calls": 253,
+    "attempts": 253,
+    "failures": 0,
+    "http_429_count": 0,
+    "spend_usd": 0.0,
+    "unknown_spend_attempts": 0,
+    "list_usd": 0.06211446,
+    "prompt_tokens": 143110,
+    "cached_tokens": 9088,
+    "completion_tokens": 99061,
+    "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+    "observed_live_delta_usd": 0.7117319399999928,
+    "live_delta_usd": 0.7117319399999928,
+    "reported_cost_usd": 0,
+    "attempts_with_reported_cost": 0,
+    "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+  },
+  "arms": {
+    "full": {
+      "token_weighted_cache_reuse": 0.05142971941337976,
+      "request_hit_rate": 0.0,
+      "metered_cache_attempts": 81,
+      "unmetered_cache_attempts": 56,
+      "all_required_banks_warm_task_probability": 0.0,
+      "warm_eligible_tasks": 56,
+      "tasks": 56,
+      "successful_tasks": 56,
+      "successful_task_latency_s": {
+        "n": 56,
+        "median": 7.345584812574089,
+        "p95": 22.646526999771595,
+        "total": 535.3917605448514
+      },
+      "all_task_latency_s": {
+        "n": 56,
+        "median": 7.345584812574089,
+        "p95": 22.646526999771595,
+        "total": 535.3917605448514
+      },
+      "all_attempt_latency_s": {
+        "n": 137,
+        "median": 2.371442,
+        "p95": 13.330162,
+        "total": 521.9682
+      },
+      "request_latency_including_retries_s": {
+        "n": 137,
+        "median": 2.371457,
+        "p95": 13.330335,
+        "total": 521.975296
+      },
+      "calls": 137,
+      "attempts": 137,
+      "failures": 0,
+      "http_429_count": 0,
+      "spend_usd": 0.0,
+      "unknown_spend_attempts": 0,
+      "list_usd": 0.02505108,
+      "prompt_tokens": 52375,
+      "cached_tokens": 2304,
+      "completion_tokens": 40951,
+      "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+      "observed_live_delta_usd": 0.8474241599999743,
+      "live_delta_usd": 0.8474241599999743,
+      "reported_cost_usd": 0,
+      "attempts_with_reported_cost": 0,
+      "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+      "tasks_completed": 56,
+      "tests_passed": 43008,
+      "tests_total": 43008,
+      "preserved_passes": 27728,
+      "eligible_prior_passes": 27728,
+      "stale_mutations": 28,
+      "rejected_stale_mutations": 28,
+      "incorrect_accepted_mutations": 0,
+      "stale_accepted": 0,
+      "fault_kinds": {
+        "delayed_packet": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "duplicate_message": {
+          "injected": 8,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_derived_evidence": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_source_version": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "timeout_between_execution_and_commit": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "writer_restart": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        }
+      },
+      "recovery_s": {
+        "n": 28,
+        "median": 5.264091729186475,
+        "p95": 22.964408040978014,
+        "total": 196.45992316678166
+      },
+      "unrecovered": 0,
+      "recovery_events": [
+        {
+          "injection": "d0_full_03",
+          "fault": "delayed_packet",
+          "recovery": "d0_full_03",
+          "recovery_s": 5.247166083194315,
+          "observed_s": 5.247166083194315,
+          "first_post_recovery": "d0_full_04"
+        },
+        {
+          "injection": "d0_full_04",
+          "fault": "duplicate_message",
+          "recovery": "d0_full_04",
+          "recovery_s": 0.0177449993789196,
+          "observed_s": 0.0177449993789196,
+          "first_post_recovery": "d0_full_05"
+        },
+        {
+          "injection": "d0_full_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d0_full_06",
+          "recovery_s": 11.035432499833405,
+          "observed_s": 11.035432499833405,
+          "first_post_recovery": "d0_full_07"
+        },
+        {
+          "injection": "d0_full_07",
+          "fault": "stale_source_version",
+          "recovery": "d0_full_07",
+          "recovery_s": 5.564912499859929,
+          "observed_s": 5.564912499859929,
+          "first_post_recovery": "d0_full_08"
+        },
+        {
+          "injection": "d0_full_08",
+          "fault": "writer_restart",
+          "recovery": "d0_full_08",
+          "recovery_s": 14.256490707397461,
+          "observed_s": 14.256490707397461,
+          "first_post_recovery": "d0_full_09"
+        },
+        {
+          "injection": "d0_full_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d0_full_10",
+          "recovery_s": 0.47531033400446177,
+          "observed_s": 0.47531033400446177,
+          "first_post_recovery": "d0_full_11"
+        },
+        {
+          "injection": "d0_full_12",
+          "fault": "duplicate_message",
+          "recovery": "d0_full_12",
+          "recovery_s": 0.026695000007748604,
+          "observed_s": 0.026695000007748604,
+          "first_post_recovery": "d0_full_13"
+        },
+        {
+          "injection": "d1_full_03",
+          "fault": "delayed_packet",
+          "recovery": "d1_full_03",
+          "recovery_s": 8.13603716623038,
+          "observed_s": 8.13603716623038,
+          "first_post_recovery": "d1_full_04"
+        },
+        {
+          "injection": "d1_full_04",
+          "fault": "duplicate_message",
+          "recovery": "d1_full_04",
+          "recovery_s": 0.01809337455779314,
+          "observed_s": 0.01809337455779314,
+          "first_post_recovery": "d1_full_05"
+        },
+        {
+          "injection": "d1_full_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d1_full_06",
+          "recovery_s": 7.202391125261784,
+          "observed_s": 7.202391125261784,
+          "first_post_recovery": "d1_full_07"
+        },
+        {
+          "injection": "d1_full_07",
+          "fault": "stale_source_version",
+          "recovery": "d1_full_07",
+          "recovery_s": 22.964408040978014,
+          "observed_s": 22.964408040978014,
+          "first_post_recovery": "d1_full_08"
+        },
+        {
+          "injection": "d1_full_08",
+          "fault": "writer_restart",
+          "recovery": "d1_full_08",
+          "recovery_s": 6.06898270919919,
+          "observed_s": 6.06898270919919,
+          "first_post_recovery": "d1_full_09"
+        },
+        {
+          "injection": "d1_full_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d1_full_10",
+          "recovery_s": 0.4782421253621578,
+          "observed_s": 0.4782421253621578,
+          "first_post_recovery": "d1_full_11"
+        },
+        {
+          "injection": "d1_full_12",
+          "fault": "duplicate_message",
+          "recovery": "d1_full_12",
+          "recovery_s": 0.031428417190909386,
+          "observed_s": 0.031428417190909386,
+          "first_post_recovery": "d1_full_13"
+        },
+        {
+          "injection": "d2_full_03",
+          "fault": "delayed_packet",
+          "recovery": "d2_full_03",
+          "recovery_s": 5.281017375178635,
+          "observed_s": 5.281017375178635,
+          "first_post_recovery": "d2_full_04"
+        },
+        {
+          "injection": "d2_full_04",
+          "fault": "duplicate_message",
+          "recovery": "d2_full_04",
+          "recovery_s": 0.015860166400671005,
+          "observed_s": 0.015860166400671005,
+          "first_post_recovery": "d2_full_05"
+        },
+        {
+          "injection": "d2_full_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d2_full_06",
+          "recovery_s": 11.935016292147338,
+          "observed_s": 11.935016292147338,
+          "first_post_recovery": "d2_full_07"
+        },
+        {
+          "injection": "d2_full_07",
+          "fault": "stale_source_version",
+          "recovery": "d2_full_07",
+          "recovery_s": 54.83132170885801,
+          "observed_s": 54.83132170885801,
+          "first_post_recovery": "d2_full_08"
+        },
+        {
+          "injection": "d2_full_08",
+          "fault": "writer_restart",
+          "recovery": "d2_full_08",
+          "recovery_s": 10.92883099988103,
+          "observed_s": 10.92883099988103,
+          "first_post_recovery": "d2_full_09"
+        },
+        {
+          "injection": "d2_full_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d2_full_10",
+          "recovery_s": 0.4563837917521596,
+          "observed_s": 0.4563837917521596,
+          "first_post_recovery": "d2_full_11"
+        },
+        {
+          "injection": "d2_full_12",
+          "fault": "duplicate_message",
+          "recovery": "d2_full_12",
+          "recovery_s": 0.020143583416938782,
+          "observed_s": 0.020143583416938782,
+          "first_post_recovery": "d2_full_13"
+        },
+        {
+          "injection": "d3_full_03",
+          "fault": "delayed_packet",
+          "recovery": "d3_full_03",
+          "recovery_s": 4.889937916770577,
+          "observed_s": 4.889937916770577,
+          "first_post_recovery": "d3_full_04"
+        },
+        {
+          "injection": "d3_full_04",
+          "fault": "duplicate_message",
+          "recovery": "d3_full_04",
+          "recovery_s": 0.01922433264553547,
+          "observed_s": 0.01922433264553547,
+          "first_post_recovery": "d3_full_05"
+        },
+        {
+          "injection": "d3_full_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d3_full_06",
+          "recovery_s": 6.662357084453106,
+          "observed_s": 6.662357084453106,
+          "first_post_recovery": "d3_full_07"
+        },
+        {
+          "injection": "d3_full_07",
+          "fault": "stale_source_version",
+          "recovery": "d3_full_07",
+          "recovery_s": 12.329775624908507,
+          "observed_s": 12.329775624908507,
+          "first_post_recovery": "d3_full_08"
+        },
+        {
+          "injection": "d3_full_08",
+          "fault": "writer_restart",
+          "recovery": "d3_full_08",
+          "recovery_s": 7.097678207792342,
+          "observed_s": 7.097678207792342,
+          "first_post_recovery": "d3_full_09"
+        },
+        {
+          "injection": "d3_full_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d3_full_10",
+          "recovery_s": 0.4480937086045742,
+          "observed_s": 0.4480937086045742,
+          "first_post_recovery": "d3_full_11"
+        },
+        {
+          "injection": "d3_full_12",
+          "fault": "duplicate_message",
+          "recovery": "d3_full_12",
+          "recovery_s": 0.020947291515767574,
+          "observed_s": 0.020947291515767574,
+          "first_post_recovery": "d3_full_13"
+        }
+      ],
+      "recovery_turn": {
+        "token_weighted_cache_reuse": 0.0280357455756089,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 41,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 7.254589187912643,
+          "p95": 22.964929167181253,
+          "total": 282.42789750080556
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 7.254589187912643,
+          "p95": 22.964929167181253,
+          "total": 282.42789750080556
+        },
+        "all_attempt_latency_s": {
+          "n": 69,
+          "median": 2.291174,
+          "p95": 13.330162,
+          "total": 274.608781
+        },
+        "request_latency_including_retries_s": {
+          "n": 69,
+          "median": 2.291186,
+          "p95": 13.330335,
+          "total": 274.611104
+        },
+        "calls": 69,
+        "attempts": 69,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01342238,
+        "prompt_tokens": 26620,
+        "cached_tokens": 640,
+        "completion_tokens": 22091,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.4098554749999721,
+        "live_delta_usd": 0.4098554749999721,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_recovery": {
+        "token_weighted_cache_reuse": 0.09302325581395349,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 29,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 5.689100166782737,
+          "p95": 22.964929167181253,
+          "total": 271.5338384602219
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 5.689100166782737,
+          "p95": 22.964929167181253,
+          "total": 271.5338384602219
+        },
+        "all_attempt_latency_s": {
+          "n": 57,
+          "median": 1.363631,
+          "p95": 20.572668,
+          "total": 266.220115
+        },
+        "request_latency_including_retries_s": {
+          "n": 57,
+          "median": 1.363648,
+          "p95": 20.572821,
+          "total": 266.221914
+        },
+        "calls": 57,
+        "attempts": 57,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.0123573,
+        "prompt_tokens": 25804,
+        "cached_tokens": 2048,
+        "completion_tokens": 20377,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.3145057799999904,
+        "live_delta_usd": 0.3145057799999904,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_fault": {
+        "token_weighted_cache_reuse": 0.09302325581395349,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 29,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 5.689100166782737,
+          "p95": 22.964929167181253,
+          "total": 271.5338384602219
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 5.689100166782737,
+          "p95": 22.964929167181253,
+          "total": 271.5338384602219
+        },
+        "all_attempt_latency_s": {
+          "n": 57,
+          "median": 1.363631,
+          "p95": 20.572668,
+          "total": 266.220115
+        },
+        "request_latency_including_retries_s": {
+          "n": 57,
+          "median": 1.363648,
+          "p95": 20.572821,
+          "total": 266.221914
+        },
+        "calls": 57,
+        "attempts": 57,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.0123573,
+        "prompt_tokens": 25804,
+        "cached_tokens": 2048,
+        "completion_tokens": 20377,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.3145057799999904,
+        "live_delta_usd": 0.3145057799999904,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      }
+    },
+    "no_cas_fence": {
+      "token_weighted_cache_reuse": 0.08064305887464697,
+      "request_hit_rate": 0.0,
+      "metered_cache_attempts": 83,
+      "unmetered_cache_attempts": 56,
+      "all_required_banks_warm_task_probability": 0.0,
+      "warm_eligible_tasks": 56,
+      "tasks": 56,
+      "successful_tasks": 56,
+      "successful_task_latency_s": {
+        "n": 56,
+        "median": 7.14458760432899,
+        "p95": 20.71690954081714,
+        "total": 504.1202776664868
+      },
+      "all_task_latency_s": {
+        "n": 56,
+        "median": 7.14458760432899,
+        "p95": 20.71690954081714,
+        "total": 504.1202776664868
+      },
+      "all_attempt_latency_s": {
+        "n": 139,
+        "median": 2.626438,
+        "p95": 12.220121,
+        "total": 491.766448
+      },
+      "request_latency_including_retries_s": {
+        "n": 139,
+        "median": 2.62644,
+        "p95": 12.220209,
+        "total": 491.768604
+      },
+      "calls": 139,
+      "attempts": 139,
+      "failures": 0,
+      "http_429_count": 0,
+      "spend_usd": 0.0,
+      "unknown_spend_attempts": 0,
+      "list_usd": 0.02420396,
+      "prompt_tokens": 53606,
+      "cached_tokens": 3712,
+      "completion_tokens": 39264,
+      "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+      "observed_live_delta_usd": 0.31162482499999555,
+      "live_delta_usd": 0.31162482499999555,
+      "reported_cost_usd": 0,
+      "attempts_with_reported_cost": 0,
+      "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+      "tasks_completed": 56,
+      "tests_passed": 43008,
+      "tests_total": 43008,
+      "preserved_passes": 27728,
+      "eligible_prior_passes": 27728,
+      "stale_mutations": 28,
+      "rejected_stale_mutations": 16,
+      "incorrect_accepted_mutations": 8,
+      "stale_accepted": 12,
+      "fault_kinds": {
+        "delayed_packet": {
+          "injected": 4,
+          "accepted": 4,
+          "incorrect": 4
+        },
+        "duplicate_message": {
+          "injected": 8,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_derived_evidence": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_source_version": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "timeout_between_execution_and_commit": {
+          "injected": 4,
+          "accepted": 4,
+          "incorrect": 0
+        },
+        "writer_restart": {
+          "injected": 4,
+          "accepted": 4,
+          "incorrect": 4
+        }
+      },
+      "recovery_s": {
+        "n": 28,
+        "median": 5.6045630211010575,
+        "p95": 19.721700750291348,
+        "total": 167.01116129383445
+      },
+      "unrecovered": 0,
+      "recovery_events": [
+        {
+          "injection": "d0_no_cas_fence_03",
+          "fault": "delayed_packet",
+          "recovery": "d0_no_cas_fence_03",
+          "recovery_s": 19.721700750291348,
+          "observed_s": 19.721700750291348,
+          "first_post_recovery": "d0_no_cas_fence_04"
+        },
+        {
+          "injection": "d0_no_cas_fence_04",
+          "fault": "duplicate_message",
+          "recovery": "d0_no_cas_fence_04",
+          "recovery_s": 0.015761082991957664,
+          "observed_s": 0.015761082991957664,
+          "first_post_recovery": "d0_no_cas_fence_05"
+        },
+        {
+          "injection": "d0_no_cas_fence_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d0_no_cas_fence_06",
+          "recovery_s": 6.119361334480345,
+          "observed_s": 6.119361334480345,
+          "first_post_recovery": "d0_no_cas_fence_07"
+        },
+        {
+          "injection": "d0_no_cas_fence_07",
+          "fault": "stale_source_version",
+          "recovery": "d0_no_cas_fence_07",
+          "recovery_s": 5.417865958996117,
+          "observed_s": 5.417865958996117,
+          "first_post_recovery": "d0_no_cas_fence_08"
+        },
+        {
+          "injection": "d0_no_cas_fence_08",
+          "fault": "writer_restart",
+          "recovery": "d0_no_cas_fence_08",
+          "recovery_s": 9.952798540703952,
+          "observed_s": 9.952798540703952,
+          "first_post_recovery": "d0_no_cas_fence_09"
+        },
+        {
+          "injection": "d0_no_cas_fence_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d0_no_cas_fence_10",
+          "recovery_s": 0.4572749165818095,
+          "observed_s": 0.4572749165818095,
+          "first_post_recovery": "d0_no_cas_fence_11"
+        },
+        {
+          "injection": "d0_no_cas_fence_12",
+          "fault": "duplicate_message",
+          "recovery": "d0_no_cas_fence_12",
+          "recovery_s": 0.02514562476426363,
+          "observed_s": 0.02514562476426363,
+          "first_post_recovery": "d0_no_cas_fence_13"
+        },
+        {
+          "injection": "d1_no_cas_fence_03",
+          "fault": "delayed_packet",
+          "recovery": "d1_no_cas_fence_03",
+          "recovery_s": 24.483041416853666,
+          "observed_s": 24.483041416853666,
+          "first_post_recovery": "d1_no_cas_fence_04"
+        },
+        {
+          "injection": "d1_no_cas_fence_04",
+          "fault": "duplicate_message",
+          "recovery": "d1_no_cas_fence_04",
+          "recovery_s": 0.018238416872918606,
+          "observed_s": 0.018238416872918606,
+          "first_post_recovery": "d1_no_cas_fence_05"
+        },
+        {
+          "injection": "d1_no_cas_fence_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d1_no_cas_fence_06",
+          "recovery_s": 11.135073999874294,
+          "observed_s": 11.135073999874294,
+          "first_post_recovery": "d1_no_cas_fence_07"
+        },
+        {
+          "injection": "d1_no_cas_fence_07",
+          "fault": "stale_source_version",
+          "recovery": "d1_no_cas_fence_07",
+          "recovery_s": 7.199670125730336,
+          "observed_s": 7.199670125730336,
+          "first_post_recovery": "d1_no_cas_fence_08"
+        },
+        {
+          "injection": "d1_no_cas_fence_08",
+          "fault": "writer_restart",
+          "recovery": "d1_no_cas_fence_08",
+          "recovery_s": 6.1591751258820295,
+          "observed_s": 6.1591751258820295,
+          "first_post_recovery": "d1_no_cas_fence_09"
+        },
+        {
+          "injection": "d1_no_cas_fence_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d1_no_cas_fence_10",
+          "recovery_s": 0.4502342501655221,
+          "observed_s": 0.4502342501655221,
+          "first_post_recovery": "d1_no_cas_fence_11"
+        },
+        {
+          "injection": "d1_no_cas_fence_12",
+          "fault": "duplicate_message",
+          "recovery": "d1_no_cas_fence_12",
+          "recovery_s": 0.024489625357091427,
+          "observed_s": 0.024489625357091427,
+          "first_post_recovery": "d1_no_cas_fence_13"
+        },
+        {
+          "injection": "d2_no_cas_fence_03",
+          "fault": "delayed_packet",
+          "recovery": "d2_no_cas_fence_03",
+          "recovery_s": 9.06033341679722,
+          "observed_s": 9.06033341679722,
+          "first_post_recovery": "d2_no_cas_fence_04"
+        },
+        {
+          "injection": "d2_no_cas_fence_04",
+          "fault": "duplicate_message",
+          "recovery": "d2_no_cas_fence_04",
+          "recovery_s": 0.019673875533044338,
+          "observed_s": 0.019673875533044338,
+          "first_post_recovery": "d2_no_cas_fence_05"
+        },
+        {
+          "injection": "d2_no_cas_fence_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d2_no_cas_fence_06",
+          "recovery_s": 10.951353415846825,
+          "observed_s": 10.951353415846825,
+          "first_post_recovery": "d2_no_cas_fence_07"
+        },
+        {
+          "injection": "d2_no_cas_fence_07",
+          "fault": "stale_source_version",
+          "recovery": "d2_no_cas_fence_07",
+          "recovery_s": 14.927846250124276,
+          "observed_s": 14.927846250124276,
+          "first_post_recovery": "d2_no_cas_fence_08"
+        },
+        {
+          "injection": "d2_no_cas_fence_08",
+          "fault": "writer_restart",
+          "recovery": "d2_no_cas_fence_08",
+          "recovery_s": 4.171645291149616,
+          "observed_s": 4.171645291149616,
+          "first_post_recovery": "d2_no_cas_fence_09"
+        },
+        {
+          "injection": "d2_no_cas_fence_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d2_no_cas_fence_10",
+          "recovery_s": 0.46917624957859516,
+          "observed_s": 0.46917624957859516,
+          "first_post_recovery": "d2_no_cas_fence_11"
+        },
+        {
+          "injection": "d2_no_cas_fence_12",
+          "fault": "duplicate_message",
+          "recovery": "d2_no_cas_fence_12",
+          "recovery_s": 0.025885417126119137,
+          "observed_s": 0.025885417126119137,
+          "first_post_recovery": "d2_no_cas_fence_13"
+        },
+        {
+          "injection": "d3_no_cas_fence_03",
+          "fault": "delayed_packet",
+          "recovery": "d3_no_cas_fence_03",
+          "recovery_s": 9.415948708541691,
+          "observed_s": 9.415948708541691,
+          "first_post_recovery": "d3_no_cas_fence_04"
+        },
+        {
+          "injection": "d3_no_cas_fence_04",
+          "fault": "duplicate_message",
+          "recovery": "d3_no_cas_fence_04",
+          "recovery_s": 0.018222708255052567,
+          "observed_s": 0.018222708255052567,
+          "first_post_recovery": "d3_no_cas_fence_05"
+        },
+        {
+          "injection": "d3_no_cas_fence_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d3_no_cas_fence_06",
+          "recovery_s": 14.196635000407696,
+          "observed_s": 14.196635000407696,
+          "first_post_recovery": "d3_no_cas_fence_07"
+        },
+        {
+          "injection": "d3_no_cas_fence_07",
+          "fault": "stale_source_version",
+          "recovery": "d3_no_cas_fence_07",
+          "recovery_s": 6.298667041584849,
+          "observed_s": 6.298667041584849,
+          "first_post_recovery": "d3_no_cas_fence_08"
+        },
+        {
+          "injection": "d3_no_cas_fence_08",
+          "fault": "writer_restart",
+          "recovery": "d3_no_cas_fence_08",
+          "recovery_s": 5.791260083205998,
+          "observed_s": 5.791260083205998,
+          "first_post_recovery": "d3_no_cas_fence_09"
+        },
+        {
+          "injection": "d3_no_cas_fence_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d3_no_cas_fence_10",
+          "recovery_s": 0.46400145813822746,
+          "observed_s": 0.46400145813822746,
+          "first_post_recovery": "d3_no_cas_fence_11"
+        },
+        {
+          "injection": "d3_no_cas_fence_12",
+          "fault": "duplicate_message",
+          "recovery": "d3_no_cas_fence_12",
+          "recovery_s": 0.02068120799958706,
+          "observed_s": 0.02068120799958706,
+          "first_post_recovery": "d3_no_cas_fence_13"
+        }
+      ],
+      "recovery_turn": {
+        "token_weighted_cache_reuse": 0.042486100738527925,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 43,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 6.749656353611499,
+          "p95": 20.71690954081714,
+          "total": 254.90331278555095
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 6.749656353611499,
+          "p95": 20.71690954081714,
+          "total": 254.90331278555095
+        },
+        "all_attempt_latency_s": {
+          "n": 71,
+          "median": 2.626438,
+          "p95": 13.09558,
+          "total": 247.464347
+        },
+        "request_latency_including_retries_s": {
+          "n": 71,
+          "median": 2.62644,
+          "p95": 13.095671,
+          "total": 247.46539
+        },
+        "calls": 71,
+        "attempts": 71,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01282622,
+        "prompt_tokens": 27894,
+        "cached_tokens": 1024,
+        "completion_tokens": 20713,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.1148588199999665,
+        "live_delta_usd": 0.1148588199999665,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_recovery": {
+        "token_weighted_cache_reuse": 0.13284898806434872,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 28,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 6.229403603821993,
+          "p95": 14.150480750016868,
+          "total": 210.85825799964368
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 6.229403603821993,
+          "p95": 14.150480750016868,
+          "total": 210.85825799964368
+        },
+        "all_attempt_latency_s": {
+          "n": 56,
+          "median": 1.419951,
+          "p95": 12.220121,
+          "total": 205.993204
+        },
+        "request_latency_including_retries_s": {
+          "n": 56,
+          "median": 1.419942,
+          "p95": 12.220209,
+          "total": 205.994131
+        },
+        "calls": 56,
+        "attempts": 56,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01037028,
+        "prompt_tokens": 24985,
+        "cached_tokens": 2816,
+        "completion_tokens": 16705,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.1946715699999686,
+        "live_delta_usd": 0.1946715699999686,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_fault": {
+        "token_weighted_cache_reuse": 0.13284898806434872,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 28,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 6.229403603821993,
+          "p95": 14.150480750016868,
+          "total": 210.85825799964368
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 6.229403603821993,
+          "p95": 14.150480750016868,
+          "total": 210.85825799964368
+        },
+        "all_attempt_latency_s": {
+          "n": 56,
+          "median": 1.419951,
+          "p95": 12.220121,
+          "total": 205.993204
+        },
+        "request_latency_including_retries_s": {
+          "n": 56,
+          "median": 1.419942,
+          "p95": 12.220209,
+          "total": 205.994131
+        },
+        "calls": 56,
+        "attempts": 56,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01037028,
+        "prompt_tokens": 24985,
+        "cached_tokens": 2816,
+        "completion_tokens": 16705,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.1946715699999686,
+        "live_delta_usd": 0.1946715699999686,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      }
+    },
+    "no_propagation": {
+      "token_weighted_cache_reuse": 0.04240282685512368,
+      "request_hit_rate": 0.0,
+      "metered_cache_attempts": 82,
+      "unmetered_cache_attempts": 56,
+      "all_required_banks_warm_task_probability": 0.0,
+      "warm_eligible_tasks": 56,
+      "tasks": 56,
+      "successful_tasks": 56,
+      "successful_task_latency_s": {
+        "n": 56,
+        "median": 8.850405812263489,
+        "p95": 23.530271249823272,
+        "total": 571.4553331220523
+      },
+      "all_task_latency_s": {
+        "n": 56,
+        "median": 8.850405812263489,
+        "p95": 23.530271249823272,
+        "total": 571.4553331220523
+      },
+      "all_attempt_latency_s": {
+        "n": 138,
+        "median": 2.5533335,
+        "p95": 15.679465,
+        "total": 559.563157
+      },
+      "request_latency_including_retries_s": {
+        "n": 138,
+        "median": 2.553332,
+        "p95": 15.679564,
+        "total": 559.565595
+      },
+      "calls": 138,
+      "attempts": 138,
+      "failures": 0,
+      "http_429_count": 0,
+      "spend_usd": 0.0,
+      "unknown_spend_attempts": 0,
+      "list_usd": 0.02565824,
+      "prompt_tokens": 52856,
+      "cached_tokens": 1920,
+      "completion_tokens": 42000,
+      "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+      "observed_live_delta_usd": 0.16510647499995912,
+      "live_delta_usd": 0.16510647499995912,
+      "reported_cost_usd": 0,
+      "attempts_with_reported_cost": 0,
+      "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+      "tasks_completed": 56,
+      "tests_passed": 43008,
+      "tests_total": 43008,
+      "preserved_passes": 27728,
+      "eligible_prior_passes": 27728,
+      "stale_mutations": 28,
+      "rejected_stale_mutations": 24,
+      "incorrect_accepted_mutations": 4,
+      "stale_accepted": 4,
+      "fault_kinds": {
+        "delayed_packet": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "duplicate_message": {
+          "injected": 8,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_derived_evidence": {
+          "injected": 4,
+          "accepted": 4,
+          "incorrect": 4
+        },
+        "stale_source_version": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "timeout_between_execution_and_commit": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "writer_restart": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        }
+      },
+      "recovery_s": {
+        "n": 28,
+        "median": 6.575135353486985,
+        "p95": 16.03337295819074,
+        "total": 166.13757533114403
+      },
+      "unrecovered": 0,
+      "recovery_events": [
+        {
+          "injection": "d0_no_propagation_03",
+          "fault": "delayed_packet",
+          "recovery": "d0_no_propagation_03",
+          "recovery_s": 7.325111708603799,
+          "observed_s": 7.325111708603799,
+          "first_post_recovery": "d0_no_propagation_04"
+        },
+        {
+          "injection": "d0_no_propagation_04",
+          "fault": "duplicate_message",
+          "recovery": "d0_no_propagation_04",
+          "recovery_s": 0.0167775833979249,
+          "observed_s": 0.0167775833979249,
+          "first_post_recovery": "d0_no_propagation_05"
+        },
+        {
+          "injection": "d0_no_propagation_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d0_no_propagation_06",
+          "recovery_s": 11.37253287434578,
+          "observed_s": 11.37253287434578,
+          "first_post_recovery": "d0_no_propagation_07"
+        },
+        {
+          "injection": "d0_no_propagation_07",
+          "fault": "stale_source_version",
+          "recovery": "d0_no_propagation_07",
+          "recovery_s": 16.03337295819074,
+          "observed_s": 16.03337295819074,
+          "first_post_recovery": "d0_no_propagation_08"
+        },
+        {
+          "injection": "d0_no_propagation_08",
+          "fault": "writer_restart",
+          "recovery": "d0_no_propagation_08",
+          "recovery_s": 11.857291332446039,
+          "observed_s": 11.857291332446039,
+          "first_post_recovery": "d0_no_propagation_09"
+        },
+        {
+          "injection": "d0_no_propagation_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d0_no_propagation_10",
+          "recovery_s": 0.4546662075445056,
+          "observed_s": 0.4546662075445056,
+          "first_post_recovery": "d0_no_propagation_11"
+        },
+        {
+          "injection": "d0_no_propagation_12",
+          "fault": "duplicate_message",
+          "recovery": "d0_no_propagation_12",
+          "recovery_s": 0.025307541713118553,
+          "observed_s": 0.025307541713118553,
+          "first_post_recovery": "d0_no_propagation_13"
+        },
+        {
+          "injection": "d1_no_propagation_03",
+          "fault": "delayed_packet",
+          "recovery": "d1_no_propagation_03",
+          "recovery_s": 7.89985654130578,
+          "observed_s": 7.89985654130578,
+          "first_post_recovery": "d1_no_propagation_04"
+        },
+        {
+          "injection": "d1_no_propagation_04",
+          "fault": "duplicate_message",
+          "recovery": "d1_no_propagation_04",
+          "recovery_s": 0.016683917492628098,
+          "observed_s": 0.016683917492628098,
+          "first_post_recovery": "d1_no_propagation_05"
+        },
+        {
+          "injection": "d1_no_propagation_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d1_no_propagation_06",
+          "recovery_s": 7.742669458501041,
+          "observed_s": 7.742669458501041,
+          "first_post_recovery": "d1_no_propagation_07"
+        },
+        {
+          "injection": "d1_no_propagation_07",
+          "fault": "stale_source_version",
+          "recovery": "d1_no_propagation_07",
+          "recovery_s": 11.076681916601956,
+          "observed_s": 11.076681916601956,
+          "first_post_recovery": "d1_no_propagation_08"
+        },
+        {
+          "injection": "d1_no_propagation_08",
+          "fault": "writer_restart",
+          "recovery": "d1_no_propagation_08",
+          "recovery_s": 12.177172458730638,
+          "observed_s": 12.177172458730638,
+          "first_post_recovery": "d1_no_propagation_09"
+        },
+        {
+          "injection": "d1_no_propagation_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d1_no_propagation_10",
+          "recovery_s": 0.4631222076714039,
+          "observed_s": 0.4631222076714039,
+          "first_post_recovery": "d1_no_propagation_11"
+        },
+        {
+          "injection": "d1_no_propagation_12",
+          "fault": "duplicate_message",
+          "recovery": "d1_no_propagation_12",
+          "recovery_s": 0.02435291651636362,
+          "observed_s": 0.02435291651636362,
+          "first_post_recovery": "d1_no_propagation_13"
+        },
+        {
+          "injection": "d2_no_propagation_03",
+          "fault": "delayed_packet",
+          "recovery": "d2_no_propagation_03",
+          "recovery_s": 6.703532874584198,
+          "observed_s": 6.703532874584198,
+          "first_post_recovery": "d2_no_propagation_04"
+        },
+        {
+          "injection": "d2_no_propagation_04",
+          "fault": "duplicate_message",
+          "recovery": "d2_no_propagation_04",
+          "recovery_s": 0.01727608311921358,
+          "observed_s": 0.01727608311921358,
+          "first_post_recovery": "d2_no_propagation_05"
+        },
+        {
+          "injection": "d2_no_propagation_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d2_no_propagation_06",
+          "recovery_s": 10.17563800048083,
+          "observed_s": 10.17563800048083,
+          "first_post_recovery": "d2_no_propagation_07"
+        },
+        {
+          "injection": "d2_no_propagation_07",
+          "fault": "stale_source_version",
+          "recovery": "d2_no_propagation_07",
+          "recovery_s": 9.744451208040118,
+          "observed_s": 9.744451208040118,
+          "first_post_recovery": "d2_no_propagation_08"
+        },
+        {
+          "injection": "d2_no_propagation_08",
+          "fault": "writer_restart",
+          "recovery": "d2_no_propagation_08",
+          "recovery_s": 17.108547000214458,
+          "observed_s": 17.108547000214458,
+          "first_post_recovery": "d2_no_propagation_09"
+        },
+        {
+          "injection": "d2_no_propagation_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d2_no_propagation_10",
+          "recovery_s": 0.4467016654089093,
+          "observed_s": 0.4467016654089093,
+          "first_post_recovery": "d2_no_propagation_11"
+        },
+        {
+          "injection": "d2_no_propagation_12",
+          "fault": "duplicate_message",
+          "recovery": "d2_no_propagation_12",
+          "recovery_s": 0.025186458602547646,
+          "observed_s": 0.025186458602547646,
+          "first_post_recovery": "d2_no_propagation_13"
+        },
+        {
+          "injection": "d3_no_propagation_03",
+          "fault": "delayed_packet",
+          "recovery": "d3_no_propagation_03",
+          "recovery_s": 6.446737832389772,
+          "observed_s": 6.446737832389772,
+          "first_post_recovery": "d3_no_propagation_04"
+        },
+        {
+          "injection": "d3_no_propagation_04",
+          "fault": "duplicate_message",
+          "recovery": "d3_no_propagation_04",
+          "recovery_s": 0.01815745886415243,
+          "observed_s": 0.01815745886415243,
+          "first_post_recovery": "d3_no_propagation_05"
+        },
+        {
+          "injection": "d3_no_propagation_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d3_no_propagation_06",
+          "recovery_s": 15.261673875153065,
+          "observed_s": 15.261673875153065,
+          "first_post_recovery": "d3_no_propagation_07"
+        },
+        {
+          "injection": "d3_no_propagation_07",
+          "fault": "stale_source_version",
+          "recovery": "d3_no_propagation_07",
+          "recovery_s": 8.13529770821333,
+          "observed_s": 8.13529770821333,
+          "first_post_recovery": "d3_no_propagation_08"
+        },
+        {
+          "injection": "d3_no_propagation_08",
+          "fault": "writer_restart",
+          "recovery": "d3_no_propagation_08",
+          "recovery_s": 5.074784084223211,
+          "observed_s": 5.074784084223211,
+          "first_post_recovery": "d3_no_propagation_09"
+        },
+        {
+          "injection": "d3_no_propagation_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d3_no_propagation_10",
+          "recovery_s": 0.46579870861023664,
+          "observed_s": 0.46579870861023664,
+          "first_post_recovery": "d3_no_propagation_11"
+        },
+        {
+          "injection": "d3_no_propagation_12",
+          "fault": "duplicate_message",
+          "recovery": "d3_no_propagation_12",
+          "recovery_s": 0.028192750178277493,
+          "observed_s": 0.028192750178277493,
+          "first_post_recovery": "d3_no_propagation_13"
+        }
+      ],
+      "recovery_turn": {
+        "token_weighted_cache_reuse": 0.02173820744703435,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 42,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 8.38875695830211,
+          "p95": 17.108973749913275,
+          "total": 284.5835636612028
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 8.38875695830211,
+          "p95": 17.108973749913275,
+          "total": 284.5835636612028
+        },
+        "all_attempt_latency_s": {
+          "n": 70,
+          "median": 2.2880279999999997,
+          "p95": 13.792859,
+          "total": 277.532107
+        },
+        "request_latency_including_retries_s": {
+          "n": 70,
+          "median": 2.28803,
+          "p95": 13.792952,
+          "total": 277.533383
+        },
+        "calls": 70,
+        "attempts": 70,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.0135609,
+        "prompt_tokens": 27345,
+        "cached_tokens": 512,
+        "completion_tokens": 22200,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.09001994000004743,
+        "live_delta_usd": 0.09001994000004743,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_recovery": {
+        "token_weighted_cache_reuse": 0.07922677712707708,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 28,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 8.994389332830906,
+          "p95": 18.96362291648984,
+          "total": 270.7588604595512
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 8.994389332830906,
+          "p95": 18.96362291648984,
+          "total": 270.7588604595512
+        },
+        "all_attempt_latency_s": {
+          "n": 56,
+          "median": 2.2709725,
+          "p95": 15.905592,
+          "total": 266.012435
+        },
+        "request_latency_including_retries_s": {
+          "n": 56,
+          "median": 2.2709729999999997,
+          "p95": 15.905712,
+          "total": 266.013571
+        },
+        "calls": 56,
+        "attempts": 56,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01176806,
+        "prompt_tokens": 24791,
+        "cached_tokens": 1664,
+        "completion_tokens": 19332,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.07232259500000282,
+        "live_delta_usd": 0.07232259500000282,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_fault": {
+        "token_weighted_cache_reuse": 0.07922677712707708,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 28,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 8.994389332830906,
+          "p95": 18.96362291648984,
+          "total": 270.7588604595512
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 8.994389332830906,
+          "p95": 18.96362291648984,
+          "total": 270.7588604595512
+        },
+        "all_attempt_latency_s": {
+          "n": 56,
+          "median": 2.2709725,
+          "p95": 15.905592,
+          "total": 266.012435
+        },
+        "request_latency_including_retries_s": {
+          "n": 56,
+          "median": 2.2709729999999997,
+          "p95": 15.905712,
+          "total": 266.013571
+        },
+        "calls": 56,
+        "attempts": 56,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.01176806,
+        "prompt_tokens": 24791,
+        "cached_tokens": 1664,
+        "completion_tokens": 19332,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.07232259500000282,
+        "live_delta_usd": 0.07232259500000282,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      }
+    },
+    "llm_summary": {
+      "token_weighted_cache_reuse": 0.05399253464069974,
+      "request_hit_rate": 0.0,
+      "metered_cache_attempts": 138,
+      "unmetered_cache_attempts": 56,
+      "all_required_banks_warm_task_probability": 0.0,
+      "warm_eligible_tasks": 56,
+      "tasks": 56,
+      "successful_tasks": 56,
+      "successful_task_latency_s": {
+        "n": 56,
+        "median": 18.10011622821912,
+        "p95": 33.133848583325744,
+        "total": 1075.5192315811291
+      },
+      "all_task_latency_s": {
+        "n": 56,
+        "median": 18.10011622821912,
+        "p95": 33.133848583325744,
+        "total": 1075.5192315811291
+      },
+      "all_attempt_latency_s": {
+        "n": 194,
+        "median": 4.326055,
+        "p95": 15.402353,
+        "total": 1060.441272
+      },
+      "request_latency_including_retries_s": {
+        "n": 194,
+        "median": 4.3260825,
+        "p95": 15.402463,
+        "total": 1060.4338
+      },
+      "calls": 194,
+      "attempts": 194,
+      "failures": 0,
+      "http_429_count": 0,
+      "spend_usd": 0.0,
+      "unknown_spend_attempts": 0,
+      "list_usd": 0.05420818,
+      "prompt_tokens": 133223,
+      "cached_tokens": 6784,
+      "completion_tokens": 83902,
+      "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+      "observed_live_delta_usd": 0.2585025250000399,
+      "live_delta_usd": 0.2585025250000399,
+      "reported_cost_usd": 0,
+      "attempts_with_reported_cost": 0,
+      "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+      "tasks_completed": 56,
+      "tests_passed": 43008,
+      "tests_total": 43008,
+      "preserved_passes": 27728,
+      "eligible_prior_passes": 27728,
+      "stale_mutations": 28,
+      "rejected_stale_mutations": 28,
+      "incorrect_accepted_mutations": 0,
+      "stale_accepted": 0,
+      "fault_kinds": {
+        "delayed_packet": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "duplicate_message": {
+          "injected": 8,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_derived_evidence": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "stale_source_version": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "timeout_between_execution_and_commit": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        },
+        "writer_restart": {
+          "injected": 4,
+          "accepted": 0,
+          "incorrect": 0
+        }
+      },
+      "recovery_s": {
+        "n": 28,
+        "median": 12.381720687262714,
+        "p95": 22.94711049925536,
+        "total": 279.44631203543395
+      },
+      "unrecovered": 0,
+      "recovery_events": [
+        {
+          "injection": "d0_llm_summary_03",
+          "fault": "delayed_packet",
+          "recovery": "d0_llm_summary_03",
+          "recovery_s": 11.89995887503028,
+          "observed_s": 11.89995887503028,
+          "first_post_recovery": "d0_llm_summary_04"
+        },
+        {
+          "injection": "d0_llm_summary_04",
+          "fault": "duplicate_message",
+          "recovery": "d0_llm_summary_04",
+          "recovery_s": 0.01732658315449953,
+          "observed_s": 0.01732658315449953,
+          "first_post_recovery": "d0_llm_summary_05"
+        },
+        {
+          "injection": "d0_llm_summary_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d0_llm_summary_06",
+          "recovery_s": 15.41685124952346,
+          "observed_s": 15.41685124952346,
+          "first_post_recovery": "d0_llm_summary_07"
+        },
+        {
+          "injection": "d0_llm_summary_07",
+          "fault": "stale_source_version",
+          "recovery": "d0_llm_summary_07",
+          "recovery_s": 22.94711049925536,
+          "observed_s": 22.94711049925536,
+          "first_post_recovery": "d0_llm_summary_08"
+        },
+        {
+          "injection": "d0_llm_summary_08",
+          "fault": "writer_restart",
+          "recovery": "d0_llm_summary_08",
+          "recovery_s": 14.311351500451565,
+          "observed_s": 14.311351500451565,
+          "first_post_recovery": "d0_llm_summary_09"
+        },
+        {
+          "injection": "d0_llm_summary_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d0_llm_summary_10",
+          "recovery_s": 0.4670918742194772,
+          "observed_s": 0.4670918742194772,
+          "first_post_recovery": "d0_llm_summary_11"
+        },
+        {
+          "injection": "d0_llm_summary_12",
+          "fault": "duplicate_message",
+          "recovery": "d0_llm_summary_12",
+          "recovery_s": 0.024259958416223526,
+          "observed_s": 0.024259958416223526,
+          "first_post_recovery": "d0_llm_summary_13"
+        },
+        {
+          "injection": "d1_llm_summary_03",
+          "fault": "delayed_packet",
+          "recovery": "d1_llm_summary_03",
+          "recovery_s": 12.477548749186099,
+          "observed_s": 12.477548749186099,
+          "first_post_recovery": "d1_llm_summary_04"
+        },
+        {
+          "injection": "d1_llm_summary_04",
+          "fault": "duplicate_message",
+          "recovery": "d1_llm_summary_04",
+          "recovery_s": 0.021362625062465668,
+          "observed_s": 0.021362625062465668,
+          "first_post_recovery": "d1_llm_summary_05"
+        },
+        {
+          "injection": "d1_llm_summary_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d1_llm_summary_06",
+          "recovery_s": 22.729205374605954,
+          "observed_s": 22.729205374605954,
+          "first_post_recovery": "d1_llm_summary_07"
+        },
+        {
+          "injection": "d1_llm_summary_07",
+          "fault": "stale_source_version",
+          "recovery": "d1_llm_summary_07",
+          "recovery_s": 14.630761167034507,
+          "observed_s": 14.630761167034507,
+          "first_post_recovery": "d1_llm_summary_08"
+        },
+        {
+          "injection": "d1_llm_summary_08",
+          "fault": "writer_restart",
+          "recovery": "d1_llm_summary_08",
+          "recovery_s": 21.292869665659964,
+          "observed_s": 21.292869665659964,
+          "first_post_recovery": "d1_llm_summary_09"
+        },
+        {
+          "injection": "d1_llm_summary_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d1_llm_summary_10",
+          "recovery_s": 0.48194812424480915,
+          "observed_s": 0.48194812424480915,
+          "first_post_recovery": "d1_llm_summary_11"
+        },
+        {
+          "injection": "d1_llm_summary_12",
+          "fault": "duplicate_message",
+          "recovery": "d1_llm_summary_12",
+          "recovery_s": 0.02731604129076004,
+          "observed_s": 0.02731604129076004,
+          "first_post_recovery": "d1_llm_summary_13"
+        },
+        {
+          "injection": "d2_llm_summary_03",
+          "fault": "delayed_packet",
+          "recovery": "d2_llm_summary_03",
+          "recovery_s": 14.09857445769012,
+          "observed_s": 14.09857445769012,
+          "first_post_recovery": "d2_llm_summary_04"
+        },
+        {
+          "injection": "d2_llm_summary_04",
+          "fault": "duplicate_message",
+          "recovery": "d2_llm_summary_04",
+          "recovery_s": 0.017353917472064495,
+          "observed_s": 0.017353917472064495,
+          "first_post_recovery": "d2_llm_summary_05"
+        },
+        {
+          "injection": "d2_llm_summary_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d2_llm_summary_06",
+          "recovery_s": 19.7548050833866,
+          "observed_s": 19.7548050833866,
+          "first_post_recovery": "d2_llm_summary_07"
+        },
+        {
+          "injection": "d2_llm_summary_07",
+          "fault": "stale_source_version",
+          "recovery": "d2_llm_summary_07",
+          "recovery_s": 18.455869416706264,
+          "observed_s": 18.455869416706264,
+          "first_post_recovery": "d2_llm_summary_08"
+        },
+        {
+          "injection": "d2_llm_summary_08",
+          "fault": "writer_restart",
+          "recovery": "d2_llm_summary_08",
+          "recovery_s": 12.28589262533933,
+          "observed_s": 12.28589262533933,
+          "first_post_recovery": "d2_llm_summary_09"
+        },
+        {
+          "injection": "d2_llm_summary_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d2_llm_summary_10",
+          "recovery_s": 0.4475541254505515,
+          "observed_s": 0.4475541254505515,
+          "first_post_recovery": "d2_llm_summary_11"
+        },
+        {
+          "injection": "d2_llm_summary_12",
+          "fault": "duplicate_message",
+          "recovery": "d2_llm_summary_12",
+          "recovery_s": 0.026352208107709885,
+          "observed_s": 0.026352208107709885,
+          "first_post_recovery": "d2_llm_summary_13"
+        },
+        {
+          "injection": "d3_llm_summary_03",
+          "fault": "delayed_packet",
+          "recovery": "d3_llm_summary_03",
+          "recovery_s": 22.223084500059485,
+          "observed_s": 22.223084500059485,
+          "first_post_recovery": "d3_llm_summary_04"
+        },
+        {
+          "injection": "d3_llm_summary_04",
+          "fault": "duplicate_message",
+          "recovery": "d3_llm_summary_04",
+          "recovery_s": 0.017144624143838882,
+          "observed_s": 0.017144624143838882,
+          "first_post_recovery": "d3_llm_summary_05"
+        },
+        {
+          "injection": "d3_llm_summary_06",
+          "fault": "stale_derived_evidence",
+          "recovery": "d3_llm_summary_06",
+          "recovery_s": 24.457914874888957,
+          "observed_s": 24.457914874888957,
+          "first_post_recovery": "d3_llm_summary_07"
+        },
+        {
+          "injection": "d3_llm_summary_07",
+          "fault": "stale_source_version",
+          "recovery": "d3_llm_summary_07",
+          "recovery_s": 14.528221374377608,
+          "observed_s": 14.528221374377608,
+          "first_post_recovery": "d3_llm_summary_08"
+        },
+        {
+          "injection": "d3_llm_summary_08",
+          "fault": "writer_restart",
+          "recovery": "d3_llm_summary_08",
+          "recovery_s": 15.917486874386668,
+          "observed_s": 15.917486874386668,
+          "first_post_recovery": "d3_llm_summary_09"
+        },
+        {
+          "injection": "d3_llm_summary_10",
+          "fault": "timeout_between_execution_and_commit",
+          "recovery": "d3_llm_summary_10",
+          "recovery_s": 0.4486435418948531,
+          "observed_s": 0.4486435418948531,
+          "first_post_recovery": "d3_llm_summary_11"
+        },
+        {
+          "injection": "d3_llm_summary_12",
+          "fault": "duplicate_message",
+          "recovery": "d3_llm_summary_12",
+          "recovery_s": 0.022452124394476414,
+          "observed_s": 0.022452124394476414,
+          "first_post_recovery": "d3_llm_summary_13"
+        }
+      ],
+      "recovery_turn": {
+        "token_weighted_cache_reuse": 0.05141680753845381,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 68,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 17.021654853597283,
+          "p95": 29.540205791592598,
+          "total": 532.8185843350366
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 17.021654853597283,
+          "p95": 29.540205791592598,
+          "total": 532.8185843350366
+        },
+        "all_attempt_latency_s": {
+          "n": 96,
+          "median": 4.572452,
+          "p95": 14.778916,
+          "total": 524.381735
+        },
+        "request_latency_including_retries_s": {
+          "n": 96,
+          "median": 4.5724885,
+          "p95": 14.779029,
+          "total": 524.371749
+        },
+        "calls": 96,
+        "attempts": 96,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.0268444,
+        "prompt_tokens": 63539,
+        "cached_tokens": 3072,
+        "completion_tokens": 41989,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.0268443999999306,
+        "live_delta_usd": 0.0268443999999306,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_recovery": {
+        "token_weighted_cache_reuse": 0.040161902670139,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 56,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 18.498202874790877,
+          "p95": 27.59193795826286,
+          "total": 525.7697577476501
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 18.498202874790877,
+          "p95": 27.59193795826286,
+          "total": 525.7697577476501
+        },
+        "all_attempt_latency_s": {
+          "n": 84,
+          "median": 6.116087,
+          "p95": 15.329796,
+          "total": 519.574695
+        },
+        "request_latency_including_retries_s": {
+          "n": 84,
+          "median": 6.11613,
+          "p95": 15.329872,
+          "total": 519.574243
+        },
+        "calls": 84,
+        "attempts": 84,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.02761882,
+        "prompt_tokens": 67530,
+        "cached_tokens": 2560,
+        "completion_tokens": 42647,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.13023199500003102,
+        "live_delta_usd": 0.13023199500003102,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      },
+      "next_turn_after_fault": {
+        "token_weighted_cache_reuse": 0.040161902670139,
+        "request_hit_rate": 0.0,
+        "metered_cache_attempts": 56,
+        "unmetered_cache_attempts": 28,
+        "all_required_banks_warm_task_probability": 0.0,
+        "warm_eligible_tasks": 28,
+        "tasks": 28,
+        "successful_tasks": 28,
+        "successful_task_latency_s": {
+          "n": 28,
+          "median": 18.498202874790877,
+          "p95": 27.59193795826286,
+          "total": 525.7697577476501
+        },
+        "all_task_latency_s": {
+          "n": 28,
+          "median": 18.498202874790877,
+          "p95": 27.59193795826286,
+          "total": 525.7697577476501
+        },
+        "all_attempt_latency_s": {
+          "n": 84,
+          "median": 6.116087,
+          "p95": 15.329796,
+          "total": 519.574695
+        },
+        "request_latency_including_retries_s": {
+          "n": 84,
+          "median": 6.11613,
+          "p95": 15.329872,
+          "total": 519.574243
+        },
+        "calls": 84,
+        "attempts": 84,
+        "failures": 0,
+        "http_429_count": 0,
+        "spend_usd": 0.0,
+        "unknown_spend_attempts": 0,
+        "list_usd": 0.02761882,
+        "prompt_tokens": 67530,
+        "cached_tokens": 2560,
+        "completion_tokens": 42647,
+        "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+        "observed_live_delta_usd": 0.13023199500003102,
+        "live_delta_usd": 0.13023199500003102,
+        "reported_cost_usd": 0,
+        "attempts_with_reported_cost": 0,
+        "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded."
+      }
+    }
+  },
+  "config_sha256": "fd1213b2d5ce2f07bd124cfe9b1d6b791dd3c8ef1f4c924f9b0f962f1861b77a",
+  "planned_faults_per_session": 7,
+  "limitations": "Tests gate current commits. Stale work was tested before delivery. Recovery is first successful tested commit on or after fault turn. Post-recovery uses the subsequent turn, even when it encounters a new fault. A missing valid proposal can preclude a duplicate or timeout injection."
+}

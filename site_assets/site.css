@@ -201,6 +201,10 @@
 .index-body{
   padding-bottom:3.8rem;
 }
+.entry-links{
+  flex-wrap:wrap;
+  row-gap:.35rem;
+}
 
 /* Companion & related software footer on papers */
 .companions-grid{

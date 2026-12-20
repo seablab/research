@@ -1,0 +1,50 @@
+[
+  {
+    "service": "seats",
+    "writer": [
+      "pocket",
+      "bound"
+    ],
+    "recovery": [
+      "foil",
+      "web"
+    ],
+    "module": "reservation.py"
+  },
+  {
+    "service": "lockers",
+    "writer": [
+      "gate",
+      "tag"
+    ],
+    "recovery": [
+      "pulp",
+      "carbon"
+    ],
+    "module": "claim.py"
+  },
+  {
+    "service": "linen",
+    "writer": [
+      "folio",
+      "serial"
+    ],
+    "recovery": [
+      "dawn",
+      "dusk"
+    ],
+    "module": "berths.py"
+  },
+  {
+    "service": "meals",
+    "writer": [
+      "bowl",
+      "platter"
+    ],
+    "recovery": [
+      "oven",
+      "cart"
+    ],
+    "module": "tab.py"
+  }
+]

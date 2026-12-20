@@ -1,0 +1,4 @@
+Subtitles, master handoff
+
+A cue can be rerendered after the reel is signed. The media desk still expects a single line on the payment log.
+Use lark in the rehearsal room only. It is a test renderer.

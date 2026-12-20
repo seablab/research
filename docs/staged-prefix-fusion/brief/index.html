@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Brief: Staged Prefix Fusion · Andrew Seabrook · Seabrook Lab</title>
+<meta name="description" content="One-page technical brief and reproduction guide for Staged Prefix Fusion (Paper II).">
+<link rel="canonical" href="https://lab.seabrook.co/research/staged-prefix-fusion/brief/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="Technical Brief: Staged Prefix Fusion: Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs">
+<meta property="og:description" content="One-page technical brief and reproduction guide for Staged Prefix Fusion (Paper II).">
+<meta property="og:url" content="https://lab.seabrook.co/research/staged-prefix-fusion/brief/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Technical Brief: Staged Prefix Fusion · Seabrook Lab">
+<meta name="twitter:description" content="One-page technical brief and reproduction guide for Staged Prefix Fusion (Paper II).">
+<link rel="stylesheet" href="../../assets/seabrook.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fcfbf7'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23164f83'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body id="top">
+<a class="skip" href="#fulltext">Skip to content</a>
+<header class="frame top">
+  <a class="nameplate" href="/"><span>Seabrook Lab</span></a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="/research/" aria-current="page">Research</a>
+    <a href="/#software">Software</a>
+    <a href="/#writing">Writing</a>
+    <a href="/#about">About</a>
+  </nav>
+</header>
+<main class="frame" id="staged-prefix-fusion-brief">
+  <header class="paper-title">
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">Paper II</a><span class="slash">/</span>1-Page Technical Brief</div>
+    <h1>Staged Prefix Fusion<span class="visuallyhidden">:</span></h1>
+    <p class="subtitle">Constructing and Operating <span class="nowrap">Multi-Bank</span> Inference Workspaces Over Unmodified APIs</p>
+    <div class="meta"><a class="author" href="/#about">Andrew Seabrook</a><span class="lightdot">·</span><time datetime="2026-12-18">18 December 2026</time><span class="lightdot">·</span>v1.0</div>
+    <div class="tools">
+      <a href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5.8-2.5-10-2v15c4.2-.5 8 .5 10 2 2-1.5 5.8-2.5 10-2V4c-4.2-.5-8 .5-10 2Zm0 0v15"/></svg> Full paper</a>
+      <a href="../Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf" download="Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download PDF</a>
+      <a href="https://github.com/seablab/research/tree/main/papers/2026-12-staged-prefix-fusion/repro" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg> Code &amp; Repro</a>
+      <a class="doi" href="https://doi.org/10.5281/zenodo.25396207">DOI<span>10.5281/zenodo.25396207</span></a>
+    </div>
+  </header>
+  <div class="readgrid">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Contents"><a href="#problem" title="Problem" data-sec="problem">Problem</a><a href="#experiment" title="Experiment" data-sec="experiment">Experiment</a><a href="#measured-results" title="Measured Results" data-sec="measured-results">Measured Results</a><a href="#scope-and-limitations" title="Scope and Limitations" data-sec="scope-and-limitations">Scope and Limitations</a><a href="#what-you-can-run-today" title="What You Can Run Today" data-sec="what-you-can-run-today">What You Can Run Today</a><a href="#next-question" title="Next Question" data-sec="next-question">Next Question</a></nav>
+      <div class="aside-links">
+        <a href="../">Read full paper</a>
+        <a href="/research/">All research</a>
+        <a href="/tornus/">Tornus</a>
+      </div>
+    </aside>
+    <details class="mobile-toc">
+      <summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h14M8 12h14M8 18h14M2 6h1M2 12h1M2 18h1"/></svg> Contents</summary>
+      <nav aria-label="Contents"><a href="#problem" title="Problem" data-sec="problem">Problem</a><a href="#experiment" title="Experiment" data-sec="experiment">Experiment</a><a href="#measured-results" title="Measured Results" data-sec="measured-results">Measured Results</a><a href="#scope-and-limitations" title="Scope and Limitations" data-sec="scope-and-limitations">Scope and Limitations</a><a href="#what-you-can-run-today" title="What You Can Run Today" data-sec="what-you-can-run-today">What You Can Run Today</a><a href="#next-question" title="Next Question" data-sec="next-question">Next Question</a></nav>
+    </details>
+    <article id="fulltext" aria-label="Technical Brief: Staged Prefix Fusion">
+<h2 id="problem">Problem</h2>
+<p>Applications that operate over large, evolving corpora (multi-million-token standards archives, SDK trees, multi-service repositories) hit two opposing walls: monolithic single-window prompts break prefix caches whenever session state mutates and hit pricing cliffs (such as OpenAI&#x27;s <span class="measure">&gt;272K</span> <span class="measure">2x</span> multiplier), while stateless search loops burn slow sequential turns on broad cross-document synthesis.</p>
+<h2 id="experiment">Experiment</h2>
+<p><strong>Staged Prefix Fusion (<span>SPxF</span>)</strong> is a client-side architecture that partitions context into byte-immutable <code>frozen</code> reference banks and single-writer append-only <code>mutable-tail</code> banks over unmodified hosted APIs and local inference servers, coordinating via bounded <code>FUSION_PACKET</code> handoffs, deterministic topological projection, and a 5-stage autonomous router (<span>Gate D</span>) that exits early on narrow lookups without waking warm banks.</p>
+<p>Evaluation maps <strong>both where warm multi-bank workspaces win and where plain file search beats them decisively</strong>:</p>
+<ol><li><strong>Unlabeled Mixed-Traffic 5-Stage Cascade (<span>Gate D</span>, <span class="measure">1,216</span> settled calls, <span class="measure">$19.4468</span> metered):</strong> <span class="measure">2,752,693</span> tokens of <span class="measure">142</span> IETF RFCs + <span class="measure">511</span> errata across <span class="measure">19</span> warm banks comparing <code>Unified_SPxF_5Stage</code>, <code>Unstaged_AlwaysWarm_SPxF</code>, and <code>Python_Search_Terra</code>.</li><li><strong>Multi-Turn Fault-Injected State Safety (<span>Exp D</span>, <span class="measure">224</span> turns, <span class="measure">172,032</span> tests):</strong> Contrasting causal CAS + retraction commits against LLM conversation summarization.</li><li><strong>Provider Pricing-Cliff Arbitrage (<span>Exp 5D</span>) vs. Negative Boundaries (<span>Exp 6</span> &amp; <span class="measure">7.2M</span> Monorepo Migration):</strong> Testing OpenAI&#x27;s <span class="measure">272K</span> cliff (<span class="measure">528K</span> monolithic vs. <code>3 x ~176K</code> SPxF) alongside <span class="measure">10.83M</span> sparse needle retrieval and <span class="measure">7.2M</span> templated codebases.</li><li><strong>Reference Runtime &amp; Egress Boundary (<code>spxf_runtime.py</code>):</strong> Offline unit tests and <span class="measure">18</span> adversarial zero-call <code>RESTRICTED_BRIDGE_PACKET</code> egress controls.</li></ol>
+<h2 id="measured-results">Measured Results</h2>
+<figure class="table-figure" id="table-7"><div class="table-tools"><button type="button" class="expand" data-zoom="table" aria-label="Expand Table"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Expand table</button></div><div class="tabscroll" tabindex="0" role="region"><table class="cols-3"><thead><tr><th scope="col" align="left">Regime &amp; Evaluation (Measured, Not Projected)</th><th scope="col" align="left">Outcome</th><th scope="col" align="left">Honest Trade-Off / Negative Boundary</th></tr></thead><tbody><tr><td align="left"><strong>5-Stage Mixed Cascade (<span>Gate D</span>, <span class="measure">2.75M</span> RFCs, <span class="measure">19</span> banks)</strong></td><td align="left"><strong><span class="measure">18/18</span> paired latency wins</strong> on broad audits (<code>p = 7.63e-06</code>), mean <span class="measure">15.28 s</span> vs. <span class="measure">28.59 s</span>, p90 <strong><span class="measure">28.17 s</span> vs. <span class="measure">73.53 s</span> (<span class="measure">2.61x</span>)</strong>; Micro-F1 <strong><span class="measure">78.42%</span></strong> vs. <span class="measure">74.78%</span> Search; <strong><span class="measure">-40.0%</span> warm bank calls</strong> and <strong><span class="measure">-31.4%</span> warm cost</strong> vs. always-warm SPxF; <span class="measure">9/9</span> Stage 2 compiled plans exact.</td><td align="left">Warm residency requires repeated queries to amortize cold priming (<span>N* = 274</span> vs. full search on one-off cold pricing; cold single-shot queries favor search).</td></tr><tr><td align="left"><strong>RFC Direct-Compact Verifier (<span class="measure">±12</span>-line excerpts)</strong></td><td align="left">Cut verifier input tokens <strong><span class="measure">-50.04%</span></strong> (<code>447K -&gt; 223K</code>), hitting <span class="measure">78.74%</span> three-family F1 at <strong><span class="measure">5.94x</span> median speedup</strong> vs. Search A.</td><td align="left">Applies within a shared trust zone; <code>local_private -&gt; cloud</code> bridges strip raw quotes.</td></tr><tr><td align="left"><strong>OpenAI <span class="measure">272K</span> Pricing Cliff (<span>Exp 5D</span>, <code>gpt-6-luna</code>)</strong></td><td align="left">Partitioning <span class="measure">528K</span> into <code>3 x ~176K</code> cut paired usage cost <strong><span class="measure">-47.06%</span></strong> (<span class="measure">12/12</span> vs. <span class="measure">11/12</span>).</td><td align="left">Traded away <strong><span class="measure">3.44x</span> median latency</strong> (<span class="measure">11.18 s</span> vs. <span class="measure">3.25 s</span>).</td></tr><tr><td align="left"><strong>Multi-Turn State Safety (<span>Exp D</span>, <span class="measure">224</span> turns)</strong></td><td align="left">Causal CAS + retraction rejected <span class="measure">28/28</span> stale/faulted mutations at <strong><span class="measure">2.46x</span> speedup</strong> (<span class="measure">7.35 s</span> vs. <span class="measure">18.10 s</span>) vs. summarization.</td><td align="left">Without causal commits, <span class="measure">100%</span> passing final tests hid <span class="measure">12</span> intermediate corrupted states (&quot;Green Final Test Illusion&quot;).</td></tr><tr><td align="left"><strong>Sparse Needles (<span>Exp 6</span>) &amp; Templated Monorepos (<span class="measure">7.2M</span>)</strong></td><td align="left"><strong>SPxF loses decisively.</strong> Plain Grep+BM25 beat SPxF by <strong><span class="measure">46.45x</span> cost</strong> and <strong><span class="measure">12.04x</span> latency</strong> on <span class="measure">10.83M</span> sparse maritime needles; plain <span>Terra</span> search + a Python parser won by <span class="measure">6.5x</span> cost on a <span class="measure">7.2M</span> monorepo (<span class="measure">99.63%</span> boilerplate).</td><td align="left">Never keep millions of tokens warm for localized symbol lookup or boilerplate-heavy template parsing.</td></tr></tbody></table></div></figure>
+<h2 id="scope-and-limitations">Scope and Limitations</h2>
+<ul><li><strong>Warm vs. cold accounting:</strong> Gate D speed and cost advantages hold on <em>warm</em> multi-query sessions over dense prose/standards corpora (<span class="measure">19</span> banks). Cold one-shot queries pay full prime cost upfront.</li><li><strong>No cross-bank KV attention:</strong> Banks coordinate through bounded text packets (<code>FUSION_PACKET</code>), not GPU-level KV tensor blending.</li><li><strong>Private trust-zone boundary:</strong> <code>spxf_runtime.py</code> enforces strict egress stripping on <code>local_private -&gt; cloud</code> packets (<span class="measure">18/18</span> adversarial bypass vectors blocked with zero outbound calls).</li></ul>
+<h2 id="what-you-can-run-today">What You Can Run Today</h2>
+<p>The public reproduction bundle at <a href="https://github.com/seablab/research/tree/main/papers/2026-12-staged-prefix-fusion/repro" target="_blank" rel="noopener"><code>papers/2026-12-staged-prefix-fusion/repro/</code></a> uses Python 3.11+ standard library only (<span class="measure">0</span> third-party packages):</p>
+<pre class="commands" tabindex="0"><code>git clone https://github.com/seablab/research.git
+cd research/papers/2026-12-staged-prefix-fusion/repro
+python3 -B score.py                 # Level 1 ($0.00, ~3s): verifies 1,216 Gate D receipts, 132 runs, SCORECARD, regimes
+python3 -B test_repro.py            # Runs 6/6 runtime tests + 18 zero-call egress failing controls + SHA256SUMS + privacy
+python3 -B runtime/test_spxf_demo.py</code></pre>
+<ul><li><strong>Level 1 (Offline verification &amp; reference runtime):</strong> Runs at <span class="measure">$0.00</span> over the verbatim <code>spxf_runtime.py</code>, all <span class="measure">1,216</span> settled Gate D receipts (<span class="measure">$19.44684775</span>), all <span class="measure">132</span> Gate D runs, blind adjudications, and v1.4/v2 regime summaries.</li><li><strong>Level 2 (Live multi-bank application):</strong> <a href="https://github.com/seablab/tornus" target="_blank" rel="noopener"><code>github.com/seablab/tornus</code></a> runs live multi-bank SPxF in a real interactive app.</li><li><strong>Archived off-repo:</strong> Only raw uncompressed multi-million-token HTTP wire captures (<span>~4.8 GB</span>) remain archived off-repo to keep <span>git clone</span> fast; every settled receipt, run output, blind adjudication, reference runtime test, and regime summary in the paper is public here.</li></ul>
+<h2 id="next-question">Next Question</h2>
+<p>Where does the crossover between warm multi-bank prefix residency and lexical/indexed search move when cold-start, refresh, idle-period, and concurrency costs are matched on non-RFC evolving engineering corpora? Counterexamples and independent evaluations are welcome via <a href="https://github.com/seablab/research/issues" target="_blank" rel="noopener"><code>seablab/research</code> Issues</a>.</p>
+    </article>
+  </div>
+</main>
+<footer class="frame">
+  <a class="foot-brand" href="/">Seabrook Lab</a>
+  <span>Andrew Seabrook</span>
+  <div>
+    <a href="https://github.com/seablab">GitHub</a>
+    <a href="https://andrewseabrook.substack.com/">Substack</a>
+    <a href="#top">Back to title</a>
+  </div>
+</footer>
+<dialog id="zoom" aria-label="Expanded view">
+  <div class="modal-title"><h2>Expanded view</h2><button aria-label="Close" type="button" data-close><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div id="expanded"></div>
+</dialog>
+<script src="../../assets/reader.js"></script>
+</body>
+</html>

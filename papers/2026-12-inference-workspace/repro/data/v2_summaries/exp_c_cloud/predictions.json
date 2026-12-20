@@ -1,0 +1,152 @@
+{
+  "token_weighted_cache_reuse": null,
+  "request_hit_rate": null,
+  "metered_cache_attempts": 0,
+  "unmetered_cache_attempts": 0,
+  "all_required_banks_warm_task_probability": null,
+  "warm_eligible_tasks": 0,
+  "tasks": 0,
+  "successful_tasks": 0,
+  "successful_task_latency_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "all_task_latency_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "all_attempt_latency_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "request_latency_including_retries_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "calls": 0,
+  "attempts": 0,
+  "failures": 0,
+  "http_429_count": 0,
+  "spend_usd": 0,
+  "unknown_spend_attempts": 0,
+  "list_usd": 0,
+  "prompt_tokens": 0,
+  "cached_tokens": 0,
+  "completion_tokens": 0,
+  "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+  "observed_live_delta_usd": 0,
+  "live_delta_usd": 0,
+  "reported_cost_usd": 0,
+  "attempts_with_reported_cost": 0,
+  "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+  "points": {
+    "below": {
+      "banks": {
+        "inventory": {
+          "tau_i": 247.20000000000002,
+          "p_i": 0.9600683907255922,
+          "work": 14351.316059518307,
+          "work_per_second": 58.05548567766305,
+          "service_s": 0.8414783914408941
+        },
+        "transit": {
+          "tau_i": 309.0,
+          "p_i": 0.7126288144321786,
+          "work": 33880.98122721891,
+          "work_per_second": 109.64718843760164,
+          "service_s": 1.986585304461354
+        },
+        "inspection": {
+          "tau_i": 386.25,
+          "p_i": 0.9987091836012268,
+          "work": 21696.544894203857,
+          "work_per_second": 56.17228451573814,
+          "service_s": 1.2721602410317618
+        }
+      },
+      "load": 0.6190873557445961,
+      "sum_work_per_s": 223.87495863100284,
+      "maintenance_feasible": true,
+      "conservative_three_bank_service_s": 4.10022393693401,
+      "target_load": 0.62,
+      "predicted_sla": true,
+      "predicted_feasible": true
+    },
+    "near": {
+      "banks": {
+        "inventory": {
+          "tau_i": 154.4,
+          "p_i": 0.9895528625156708,
+          "work": 14151.691592370757,
+          "work_per_second": 91.65603362934428,
+          "service_s": 0.829773564175512
+        },
+        "transit": {
+          "tau_i": 193.0,
+          "p_i": 0.6864753726920602,
+          "work": 33402.818269788295,
+          "work_per_second": 173.0715972527891,
+          "service_s": 1.958548586811444
+        },
+        "inspection": {
+          "tau_i": 241.25,
+          "p_i": 0.996713316559225,
+          "work": 21691.73594032492,
+          "work_per_second": 89.91393135885977,
+          "service_s": 1.2718782717156534
+        }
+      },
+      "load": 0.9806997099965272,
+      "sum_work_per_s": 354.64156224099315,
+      "maintenance_feasible": true,
+      "conservative_three_bank_service_s": 4.060200422702609,
+      "target_load": 0.98,
+      "predicted_sla": true,
+      "predicted_feasible": true
+    },
+    "above": {
+      "banks": {
+        "inventory": {
+          "tau_i": 85.60000000000001,
+          "p_i": 0.9896015929365097,
+          "work": 14151.361663302905,
+          "work_per_second": 165.319645599333,
+          "service_s": 0.8297542190380935
+        },
+        "transit": {
+          "tau_i": 107.0,
+          "p_i": 0.11318899513545302,
+          "work": 22921.43258942267,
+          "work_per_second": 214.21899616282872,
+          "service_s": 1.3439805899944526
+        },
+        "inspection": {
+          "tau_i": 133.75,
+          "p_i": 0.9990436526635141,
+          "work": 21697.350782702746,
+          "work_per_second": 162.2231834220766,
+          "service_s": 1.272207493684753
+        }
+      },
+      "load": 1.4981483317635746,
+      "sum_work_per_s": 541.7618251842383,
+      "maintenance_feasible": false,
+      "conservative_three_bank_service_s": 3.445942302717299,
+      "target_load": 1.5,
+      "predicted_sla": true,
+      "predicted_feasible": false
+    }
+  },
+  "calibration_hash": "b62a8176f7627366ddf049e1958d0fb98840dfbfca0535689cb003cebc5fe00c",
+  "latency_sla_s": 45,
+  "formula": "sum_i (N_i * [p_i * alpha_hit_i + (1-p_i) * alpha_miss_i] + alpha_tail_i * q_i) / tau_i <= T_maintenance",
+  "note": "Predictions for scheduled maintenance, with a three-bank service proxy for foreground latency. No held-out observations used."
+}

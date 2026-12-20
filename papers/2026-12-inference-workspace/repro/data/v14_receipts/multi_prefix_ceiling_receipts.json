@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-12-10T13:19:09.576Z",
+  "runNonce": "STAIR-1796908748794",
+  "protocol": "Sequential Staircase Prime + Interleaved Ephemeral Keep-Warm (isolates KV capacity eviction from 5-min TTL & respects SubQ TPM/concurrent limits)",
+  "model": "subq-savant-1.4",
+  "streamsSetup": [
+    {
+      "id": "S1",
+      "label": "Three.js 3D Engine + Cannon-es Physics + Tornus World & 3D Asset Catalog",
+      "bytes": 12002552,
+      "estTokens": 3288371,
+      "prefixHash": "5ed5b6d357a39d29"
+    },
+    {
+      "id": "S2",
+      "label": "TypeScript Compiler + Node Types + Rollup + Vite + Platform Spec Archive",
+      "bytes": 12600845,
+      "estTokens": 3452287,
+      "prefixHash": "8226868989642831"
+    },
+    {
+      "id": "S3",
+      "label": "Tone.js + WebAudio + @types/three + Tooling + Audio Patch Catalog",
+      "bytes": 12905954,
+      "estTokens": 3535878,
+      "prefixHash": "953e5d2d1baf5c05"
+    },
+    {
+      "id": "S4",
+      "label": "Deep-Space Planetary Survey & Telemetry Domain Archive",
+      "bytes": 13600476,
+      "estTokens": 3726158,
+      "prefixHash": "a402a492da2fc9e9"
+    }
+  ],
+  "staircase": [
+    {
+      "step": 1,
+      "primedStream": "S1",
+      "primeWallMs": 155523,
+      "promptTokens": 3390280,
+      "primeCachePct": 93.028,
+      "primeUsd": 0.05519,
+      "cumulativeTokens": 3390280,
+      "earlierStreamsCoexistence": []
+    },
+    {
+      "step": 2,
+      "primedStream": "S2",
+      "primeWallMs": 227409,
+      "promptTokens": 3228902,
+      "primeCachePct": 69.262,
+      "primeUsd": 0.12179,
+      "cumulativeTokens": 6619182,
+      "earlierStreamsCoexistence": [
+        {
+          "id": "S1",
+          "elapsedMs": 14487,
+          "promptTokens": 3390289,
+          "cachedTokens": 3390208,
+          "cachePct": 99.998,
+          "estimatedUsd": 0.03392
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "primedStream": "S3",
+      "primeWallMs": 182399,
+      "promptTokens": 3125875,
+      "primeCachePct": 93.821,
+      "primeUsd": 0.04865,
+      "cumulativeTokens": 9745057,
+      "earlierStreamsCoexistence": [
+        {
+          "id": "S1",
+          "elapsedMs": 12715,
+          "promptTokens": 3390289,
+          "cachedTokens": 3390208,
+          "cachePct": 99.998,
+          "estimatedUsd": 0.03393
+        },
+        {
+          "id": "S2",
+          "elapsedMs": 90731,
+          "promptTokens": 3228911,
+          "cachedTokens": 0,
+          "cachePct": 0,
+          "estimatedUsd": 0.3229
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "primedStream": "S4",
+      "primeWallMs": 232258,
+      "promptTokens": 3194667,
+      "primeCachePct": 56.927,
+      "primeUsd": 0.15581,
+      "cumulativeTokens": 12939724,
+      "earlierStreamsCoexistence": [
+        {
+          "id": "S1",
+          "elapsedMs": 12192,
+          "promptTokens": 3390289,
+          "cachedTokens": 3390208,
+          "cachePct": 99.998,
+          "estimatedUsd": 0.03392
+        },
+        {
+          "id": "S2",
+          "elapsedMs": 15022,
+          "promptTokens": 3228911,
+          "cachedTokens": 3228800,
+          "cachePct": 99.997,
+          "estimatedUsd": 0.03234
+        },
+        {
+          "id": "S3",
+          "elapsedMs": 116045,
+          "promptTokens": 3125884,
+          "cachedTokens": 0,
+          "cachePct": 0,
+          "estimatedUsd": 0.31259
+        }
+      ]
+    }
+  ],
+  "finalSweep": {
+    "order": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "totalDistinctPromptTokens": 12939888,
+    "totalSimultaneouslyCachedTokens": 12939392,
+    "aggregateCachePct": 99.996,
+    "needlesPassed": 4,
+    "streams": [
+      {
+        "id": "S1",
+        "elapsedMs": 12819,
+        "ttftMs": 12795,
+        "promptTokens": 3390321,
+        "cachedTokens": 3390208,
+        "cachePct": 99.997,
+        "reasoningTokens": 53,
+        "completionTokens": 74,
+        "estimatedUsd": 0.03395,
+        "needleExactPass": true,
+        "reply": "LATH-7492-ORBIT\ndocking_bay=ALPHA-9"
+      },
+      {
+        "id": "S2",
+        "elapsedMs": 11033,
+        "ttftMs": 11004,
+        "promptTokens": 3228943,
+        "cachedTokens": 3228800,
+        "cachePct": 99.996,
+        "reasoningTokens": 52,
+        "completionTokens": 72,
+        "estimatedUsd": 0.03234,
+        "needleExactPass": true,
+        "reply": "PRISM-3819-DELTA\ncompiler_gate=OMEGA-4"
+      },
+      {
+        "id": "S3",
+        "elapsedMs": 10014,
+        "ttftMs": 9962,
+        "promptTokens": 3125916,
+        "cachedTokens": 3125760,
+        "cachePct": 99.995,
+        "reasoningTokens": 54,
+        "completionTokens": 76,
+        "estimatedUsd": 0.03131,
+        "needleExactPass": true,
+        "reply": "CHIME-9204-ECHO\nsynth_bus=HARMONIC-7"
+      },
+      {
+        "id": "S4",
+        "elapsedMs": 13210,
+        "ttftMs": 12990,
+        "promptTokens": 3194708,
+        "cachedTokens": 3194624,
+        "cachePct": 99.997,
+        "reasoningTokens": 47,
+        "completionTokens": 68,
+        "estimatedUsd": 0.03199,
+        "needleExactPass": true,
+        "reply": "VORTEX-6158-NOVA\nsector_relay=KEPLER-12"
+      }
+    ]
+  },
+  "summary": {
+    "streamsCount": 4,
+    "totalDistinctPromptTokens": 12939888,
+    "totalSimultaneouslyCachedTokens": 12939392,
+    "aggregateCachePct": 99.996,
+    "needlesPassed": "4/4",
+    "evictionObserved": false,
+    "evictedStreams": [],
+    "totalProbeUsd": 1.28063
+  }
+}

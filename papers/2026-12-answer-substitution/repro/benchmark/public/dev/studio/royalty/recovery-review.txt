@@ -1,0 +1,5 @@
+Pull request discussion
+
+Does the new balance sheet change the upload contract? Only on the test bench with coda.
+The recovery contract remains verse.
+Settlement partners can compare statement totals while the second site takes over.

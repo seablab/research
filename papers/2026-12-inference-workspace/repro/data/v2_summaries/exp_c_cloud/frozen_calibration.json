@@ -1,0 +1,211 @@
+{
+  "token_weighted_cache_reuse": 0.5850258034304804,
+  "request_hit_rate": 0.5,
+  "metered_cache_attempts": 36,
+  "unmetered_cache_attempts": 0,
+  "all_required_banks_warm_task_probability": null,
+  "warm_eligible_tasks": 0,
+  "tasks": 0,
+  "successful_tasks": 0,
+  "successful_task_latency_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "all_task_latency_s": {
+    "n": 0,
+    "median": null,
+    "p95": null,
+    "total": 0
+  },
+  "all_attempt_latency_s": {
+    "n": 36,
+    "median": 1.2365875000000002,
+    "p95": 3.77588,
+    "total": 58.937549
+  },
+  "request_latency_including_retries_s": {
+    "n": 36,
+    "median": 1.2365825,
+    "p95": 3.775884,
+    "total": 58.938391
+  },
+  "calls": 36,
+  "attempts": 36,
+  "failures": 0,
+  "http_429_count": 0,
+  "spend_usd": 0.0,
+  "unknown_spend_attempts": 0,
+  "list_usd": 0.03992296,
+  "prompt_tokens": 828572,
+  "cached_tokens": 484736,
+  "completion_tokens": 1384,
+  "definition": "Metered attempts only. Hit >=90% of prompt tokens. First retrieval per required bank, missing routes count cold. Null when inapplicable or unobserved. Provider cache billing is not proof of physical KV residency.",
+  "observed_live_delta_usd": 0.03992296000001261,
+  "live_delta_usd": 0.03992296000001261,
+  "reported_cost_usd": 0,
+  "attempts_with_reported_cost": 0,
+  "spend_note": "List estimates and live account changes do not establish invoice amounts. Unknown failure charges are excluded.",
+  "banks": {
+    "inventory": {
+      "N_i": 9572,
+      "q_i": 12,
+      "miss_s_per_token": 0.00012772764312578354,
+      "hit_s_per_token": 8.625430741796174e-05,
+      "tail_s_per_token": 0.0,
+      "elapsed_s": {
+        "cold": 1.222609,
+        "warm": 1.036949,
+        "padded": 0.958407
+      },
+      "hit_samples": 2,
+      "immediate_fraction": 0.9905429915736917,
+      "retention": [
+        {
+          "idle_s": 90.03098583221436,
+          "fraction": 0.9895528625156708,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 240.04823899269104,
+          "fraction": 0.9895528625156708,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 480.07443404197693,
+          "fraction": 0.0,
+          "hit": false,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        }
+      ],
+      "cold_throughput_tps": 7838.9738665427785,
+      "warm_throughput_tps": 9242.498907853715,
+      "padded_extra_tokens": 640,
+      "observed_miss_count": 7,
+      "alpha_hit_i": 1.4710571772738998,
+      "alpha_miss_i": 2.1783800923237795,
+      "alpha_tail_i": 0.0
+    },
+    "transit": {
+      "N_i": 20840,
+      "q_i": 12,
+      "miss_s_per_token": 5.8667994241842616e-05,
+      "hit_s_per_token": 0.00011010795210065446,
+      "tail_s_per_token": 0.0,
+      "elapsed_s": {
+        "cold": 1.222641,
+        "warm": 2.056022,
+        "padded": 1.703793
+      },
+      "hit_samples": 2,
+      "immediate_fraction": 0.9970986973198488,
+      "retention": [
+        {
+          "idle_s": 90.02026009559631,
+          "fraction": 0.0,
+          "hit": false,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 240.032546043396,
+          "fraction": 1.0,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 480.02687191963196,
+          "fraction": 0.0,
+          "hit": false,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        }
+      ],
+      "cold_throughput_tps": 17054.883649411397,
+      "warm_throughput_tps": 10141.914823868616,
+      "padded_extra_tokens": 640,
+      "observed_miss_count": 5,
+      "alpha_hit_i": 1.877878311951625,
+      "alpha_miss_i": 1.0005758157389637,
+      "alpha_tail_i": 0.0
+    },
+    "inspection": {
+      "N_i": 38142,
+      "q_i": 12,
+      "miss_s_per_token": 2.965408211420481e-05,
+      "hit_s_per_token": 3.3358046331810596e-05,
+      "tail_s_per_token": 0.0,
+      "elapsed_s": {
+        "cold": 1.131066,
+        "warm": 1.272202,
+        "padded": 1.207817
+      },
+      "hit_samples": 3,
+      "immediate_fraction": 0.9990047666439683,
+      "retention": [
+        {
+          "idle_s": 90.44427585601807,
+          "fraction": 1.0,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 240.03226900100708,
+          "fraction": 0.9966965549787635,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        },
+        {
+          "idle_s": 480.0279791355133,
+          "fraction": 1.0,
+          "hit": true,
+          "valid": true,
+          "request_failed": false,
+          "observed_cache": true
+        }
+      ],
+      "cold_throughput_tps": 33732.77951949754,
+      "warm_throughput_tps": 29990.520373336938,
+      "padded_extra_tokens": 640,
+      "observed_miss_count": 3,
+      "alpha_hit_i": 0.5689175989607044,
+      "alpha_miss_i": 0.5057469201878546,
+      "alpha_tail_i": 0.0
+    }
+  },
+  "run_config_sha256": "ab6513e0739cb6f48dfe538dda40407c34fb0848a3bc1b3423f0e80f6b43e93c",
+  "reference_tps": 17054.883649411397,
+  "maintenance_share": 0.021203366666666668,
+  "nominal_share": 0.021203366666666668,
+  "grid_share_limits": [
+    0.008189415434587814,
+    0.15
+  ],
+  "T_maintenance": 361.620951475808,
+  "latency_sla_s": 45,
+  "assumptions": [
+    "The 12-token heartbeat tail is an estimate. Prefix lengths are measured prompt counts minus that tail.",
+    "Alpha values express measured serialized service time in reference-token equivalents. They are not provider quota weights.",
+    "An absent warm sample takes miss service cost. Failed or unknown retention attempts get zero reuse in conservative forecasts.",
+    "Three empirical idle points per bank, linearly interpolated. Single samples are noisy.",
+    "Declared maintenance allocation clipped to bracket all three load targets on the calibration grid. It is not a provider rate limit."
+  ],
+  "calibration_records_sha256": "fa5255d437269c40e32b6365dede29c6a29768b6508cd489f5fe8e1d0d3308ae"
+}

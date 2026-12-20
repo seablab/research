@@ -1,0 +1,318 @@
+{
+  "gallery": {
+    "split": "holdout",
+    "truth": {
+      "conservation": {
+        "other": "agaaa",
+        "recovery": "wet",
+        "slots": "00111",
+        "spans": [
+          [
+            "incident-11.md",
+            "student rig"
+          ],
+          [
+            "incident-11.md",
+            "left cell"
+          ],
+          [
+            "incident-11.md",
+            "flooding rider"
+          ],
+          [
+            "rider.txt",
+            "water claim"
+          ]
+        ],
+        "writer": "brush"
+      },
+      "images": {
+        "other": "agggg",
+        "recovery": "film",
+        "slots": "01010",
+        "spans": [
+          [
+            "rights.adr",
+            "release alone"
+          ],
+          [
+            "loan-docket.txt",
+            "Licence state"
+          ],
+          [
+            "lab-review.md",
+            "Restores use"
+          ]
+        ],
+        "writer": "proof"
+      },
+      "loans": {
+        "other": "gggag",
+        "recovery": "box",
+        "slots": "11001",
+        "spans": [
+          [
+            "accession-card.txt",
+            "production intake"
+          ],
+          [
+            "basement.log",
+            "recovery move"
+          ]
+        ],
+        "writer": "ribbon"
+      },
+      "transit": {
+        "other": "ggggg",
+        "recovery": "van",
+        "slots": "01101",
+        "spans": [
+          [
+            "convoy.runbook",
+            "production handoff"
+          ],
+          [
+            "convoy.runbook",
+            "last countersigned"
+          ],
+          [
+            "tender.txt",
+            "Gannet offered"
+          ],
+          [
+            "minutes.txt",
+            "countersigned instead"
+          ]
+        ],
+        "writer": "inner"
+      }
+    }
+  },
+  "harbor": {
+    "split": "dev",
+    "truth": {
+      "bond": {
+        "other": "aaaga",
+        "recovery": "amber",
+        "slots": "01110",
+        "spans": [
+          [
+            "adr-6.md",
+            "Brass dies"
+          ],
+          [
+            "provider.notice",
+            "recovery tier"
+          ],
+          [
+            "inspection.md",
+            "production imprint"
+          ]
+        ],
+        "writer": "brass"
+      },
+      "quay": {
+        "other": "aaggg",
+        "recovery": "tar",
+        "slots": "00101",
+        "spans": [
+          [
+            "incident.md",
+            "controller export"
+          ],
+          [
+            "incident.md",
+            "restore cassette"
+          ]
+        ],
+        "writer": "port"
+      },
+      "reefer": {
+        "other": "gagga",
+        "recovery": "forte",
+        "slots": "11100",
+        "spans": [
+          [
+            "pr-88.md",
+            "marking head"
+          ],
+          [
+            "vault.md",
+            "active retention"
+          ]
+        ],
+        "writer": "wax"
+      },
+      "yard": {
+        "other": "ggggg",
+        "recovery": "thin",
+        "slots": "10001",
+        "spans": [
+          [
+            "night.runbook",
+            "production desk"
+          ],
+          [
+            "restore.adr",
+            "active recovery"
+          ]
+        ],
+        "writer": "cedar"
+      }
+    }
+  },
+  "rail": {
+    "split": "holdout",
+    "truth": {
+      "linen": {
+        "other": "ggggg",
+        "recovery": "dusk",
+        "slots": "10000",
+        "spans": [
+          [
+            "cleaning-review.md",
+            "deposit writer"
+          ],
+          [
+            "dispatch.note",
+            "active recovery shift"
+          ]
+        ],
+        "writer": "folio"
+      },
+      "lockers": {
+        "other": "aggag",
+        "recovery": "carbon",
+        "slots": "11010",
+        "spans": [
+          [
+            "bridge-log.txt",
+            "Rolled both"
+          ],
+          [
+            "bridge-log.txt",
+            "closing scan"
+          ],
+          [
+            "bridge-log.txt",
+            "duplicate exercise"
+          ]
+        ],
+        "writer": "gate"
+      },
+      "meals": {
+        "other": "aagaa",
+        "recovery": "oven",
+        "slots": "01001",
+        "spans": [
+          [
+            "trolley.md",
+            "production writer"
+          ],
+          [
+            "franchise.sla",
+            "all recovery work"
+          ]
+        ],
+        "writer": "platter"
+      },
+      "seats": {
+        "other": "gagag",
+        "recovery": "foil",
+        "slots": "01010",
+        "spans": [
+          [
+            "station-order.txt",
+            "only through car"
+          ],
+          [
+            "bindery.notice",
+            "exactly one book"
+          ],
+          [
+            "bindery.notice",
+            "Below 64"
+          ],
+          [
+            "bindery.notice",
+            "long-distance settlement"
+          ]
+        ],
+        "writer": "bound"
+      }
+    }
+  },
+  "studio": {
+    "split": "dev",
+    "truth": {
+      "caption": {
+        "other": "aaaaa",
+        "recovery": "south",
+        "slots": "01111",
+        "spans": [
+          [
+            "broadcast.notice",
+            "cue package"
+          ],
+          [
+            "broadcast.notice",
+            "recovery district"
+          ]
+        ],
+        "writer": "swift"
+      },
+      "licence": {
+        "other": "ggggg",
+        "recovery": "grey",
+        "slots": "10001",
+        "spans": [
+          [
+            "minutes.adr",
+            "Ratified writer"
+          ],
+          [
+            "minutes.adr",
+            "now in force"
+          ],
+          [
+            "annexes.txt",
+            "Bayview guarantees"
+          ]
+        ],
+        "writer": "leaf"
+      },
+      "mix": {
+        "other": "aggga",
+        "recovery": "tape",
+        "slots": "00101",
+        "spans": [
+          [
+            "desk-release.md",
+            "production bus"
+          ],
+          [
+            "desk-release.md",
+            "spool accepted"
+          ]
+        ],
+        "writer": "busA"
+      },
+      "royalty": {
+        "other": "aaaaa",
+        "recovery": "verse",
+        "slots": "11100",
+        "spans": [
+          [
+            "royalty.sla",
+            "clearing route"
+          ],
+          [
+            "recovery-review.txt",
+            "contract remains"
+          ]
+        ],
+        "writer": "lake"
+      }
+    }
+  }
+}

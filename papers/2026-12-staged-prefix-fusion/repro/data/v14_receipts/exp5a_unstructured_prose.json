@@ -1,0 +1,291 @@
+{
+  "experiment": "Experiment 5A: Adversarial Unstructured Entity-Free Prose Parity (Oracle vs. 4-Bank SPxF, n=12)",
+  "timestamp_utc": "2026-12-12T01:32:52Z",
+  "oracle_tokens": 753791,
+  "spxf_bank_tokens": {
+    "field_notes": 189020,
+    "legal_handbook": 186593,
+    "engineering_memos": 187410,
+    "executive_emails": 191338
+  },
+  "arm_a_oracle": {
+    "correct": 12,
+    "total": 12,
+    "accuracy_pct": 100.0,
+    "narrative_bridge": "6/6",
+    "diffuse_implicit": "6/6",
+    "median_wall_s": 6.75,
+    "mean_list_usd": 0.00769
+  },
+  "arm_b_spxf": {
+    "correct": 11,
+    "total": 12,
+    "accuracy_pct": 91.67,
+    "narrative_bridge": "5/6",
+    "diffuse_implicit": "6/6",
+    "median_wall_s": 25.29,
+    "mean_list_usd": 0.01131
+  },
+  "paired": {
+    "oracle_only": 1,
+    "spxf_only": 0,
+    "mcnemar_exact_p": 1.0,
+    "relative_parity_pct": 91.67
+  },
+  "oracle_rows": [
+    {
+      "task_id": "PROSE-01",
+      "subcat": "narrative_bridge",
+      "expected": "6000",
+      "predicted": "6000",
+      "correct": true,
+      "cache_pct": 99.978,
+      "wall_s": 9.183,
+      "list_usd": 0.007741
+    },
+    {
+      "task_id": "PROSE-02",
+      "subcat": "narrative_bridge",
+      "expected": "3000",
+      "predicted": "3000",
+      "correct": true,
+      "cache_pct": 99.979,
+      "wall_s": 5.184,
+      "list_usd": 0.007672
+    },
+    {
+      "task_id": "PROSE-03",
+      "subcat": "narrative_bridge",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "cache_pct": 99.978,
+      "wall_s": 9.067,
+      "list_usd": 0.007664
+    },
+    {
+      "task_id": "PROSE-04",
+      "subcat": "narrative_bridge",
+      "expected": "3600",
+      "predicted": "3600",
+      "correct": true,
+      "cache_pct": 99.979,
+      "wall_s": 6.189,
+      "list_usd": 0.007644
+    },
+    {
+      "task_id": "PROSE-05",
+      "subcat": "narrative_bridge",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "cache_pct": 99.997,
+      "wall_s": 12.962,
+      "list_usd": 0.007875
+    },
+    {
+      "task_id": "PROSE-06",
+      "subcat": "narrative_bridge",
+      "expected": "3900",
+      "predicted": "3900",
+      "correct": true,
+      "cache_pct": 99.996,
+      "wall_s": 3.573,
+      "list_usd": 0.007628
+    },
+    {
+      "task_id": "PROSE-07",
+      "subcat": "diffuse_implicit",
+      "expected": "CEDARVILLE",
+      "predicted": "CEDARVILLE",
+      "correct": true,
+      "cache_pct": 99.977,
+      "wall_s": 4.998,
+      "list_usd": 0.007617
+    },
+    {
+      "task_id": "PROSE-08",
+      "subcat": "diffuse_implicit",
+      "expected": "MARTIN ALVAREZ",
+      "predicted": "MARTIN ALVAREZ",
+      "correct": true,
+      "cache_pct": 99.976,
+      "wall_s": 7.309,
+      "list_usd": 0.007651
+    },
+    {
+      "task_id": "PROSE-09",
+      "subcat": "diffuse_implicit",
+      "expected": "NO",
+      "predicted": "NO",
+      "correct": true,
+      "cache_pct": 99.98,
+      "wall_s": 4.432,
+      "list_usd": 0.007596
+    },
+    {
+      "task_id": "PROSE-10",
+      "subcat": "diffuse_implicit",
+      "expected": "WESTSIDE",
+      "predicted": "WESTSIDE",
+      "correct": true,
+      "cache_pct": 99.978,
+      "wall_s": 7.655,
+      "list_usd": 0.007789
+    },
+    {
+      "task_id": "PROSE-11",
+      "subcat": "diffuse_implicit",
+      "expected": "SOLIS PHOTONICS",
+      "predicted": "SOLIS PHOTONICS",
+      "correct": true,
+      "cache_pct": 99.978,
+      "wall_s": 4.522,
+      "list_usd": 0.007618
+    },
+    {
+      "task_id": "PROSE-12",
+      "subcat": "diffuse_implicit",
+      "expected": "1",
+      "predicted": "1",
+      "correct": true,
+      "cache_pct": 99.977,
+      "wall_s": 10.366,
+      "list_usd": 0.007845
+    }
+  ],
+  "spxf_rows": [
+    {
+      "task_id": "PROSE-01",
+      "subcat": "narrative_bridge",
+      "expected": "6000",
+      "predicted": "6000",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.907,
+      "wall_s": 19.81,
+      "list_usd": 0.00884
+    },
+    {
+      "task_id": "PROSE-02",
+      "subcat": "narrative_bridge",
+      "expected": "3000",
+      "predicted": "3000",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.926,
+      "wall_s": 44.56,
+      "list_usd": 0.009681
+    },
+    {
+      "task_id": "PROSE-03",
+      "subcat": "narrative_bridge",
+      "expected": "0",
+      "predicted": "",
+      "correct": false,
+      "hops": 1,
+      "mean_cache_pct": 99.924,
+      "wall_s": 37.15,
+      "list_usd": 0.00978
+    },
+    {
+      "task_id": "PROSE-04",
+      "subcat": "narrative_bridge",
+      "expected": "3600",
+      "predicted": "3600",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.928,
+      "wall_s": 34.44,
+      "list_usd": 0.009125
+    },
+    {
+      "task_id": "PROSE-05",
+      "subcat": "narrative_bridge",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.948,
+      "wall_s": 22.61,
+      "list_usd": 0.009177
+    },
+    {
+      "task_id": "PROSE-06",
+      "subcat": "narrative_bridge",
+      "expected": "3900",
+      "predicted": "3900",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.945,
+      "wall_s": 35.16,
+      "list_usd": 0.00924
+    },
+    {
+      "task_id": "PROSE-07",
+      "subcat": "diffuse_implicit",
+      "expected": "CEDARVILLE",
+      "predicted": "CEDARVILLE",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.921,
+      "wall_s": 23.86,
+      "list_usd": 0.008976
+    },
+    {
+      "task_id": "PROSE-08",
+      "subcat": "diffuse_implicit",
+      "expected": "MARTIN ALVAREZ",
+      "predicted": "MARTIN ALVAREZ",
+      "correct": true,
+      "hops": 3,
+      "mean_cache_pct": 87.418,
+      "wall_s": 57.96,
+      "list_usd": 0.034912
+    },
+    {
+      "task_id": "PROSE-09",
+      "subcat": "diffuse_implicit",
+      "expected": "NO",
+      "predicted": "NO",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.932,
+      "wall_s": 23.94,
+      "list_usd": 0.008742
+    },
+    {
+      "task_id": "PROSE-10",
+      "subcat": "diffuse_implicit",
+      "expected": "WESTSIDE",
+      "predicted": "WESTSIDE",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.924,
+      "wall_s": 20.72,
+      "list_usd": 0.00909
+    },
+    {
+      "task_id": "PROSE-11",
+      "subcat": "diffuse_implicit",
+      "expected": "SOLIS PHOTONICS",
+      "predicted": "SOLIS PHOTONICS",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.94,
+      "wall_s": 16.65,
+      "list_usd": 0.008863
+    },
+    {
+      "task_id": "PROSE-12",
+      "subcat": "diffuse_implicit",
+      "expected": "1",
+      "predicted": "1",
+      "correct": true,
+      "hops": 1,
+      "mean_cache_pct": 99.919,
+      "wall_s": 26.63,
+      "list_usd": 0.00931
+    }
+  ]
+}

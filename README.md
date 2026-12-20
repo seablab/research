@@ -1,25 +1,91 @@
-# Andrew Seabrook — Empirical AI Research & Benchmarks (`seablab/research`)
+# Seabrook Lab Research (`seablab/research`)
 
-Independent, self-funded empirical evaluations of AI models, decision systems, retrieval architectures, and inference infrastructure—conducted on personal time and hardware. Views and work are strictly my own.
+Independent empirical research by Andrew Seabrook on making long-running, multi-agent AI systems more reliable and efficient: inference workspace capacity, multi-bank prefix architectures, downstream agent reliability, decision models, and long-context evaluation. Conducted on personal time and hardware; all views and work are strictly my own.
 
-> **Read the formatted web reports:** [lab.seabrook.co/research](https://lab.seabrook.co/research/) · Direct link to Study 1: [Dedicated Decision Models vs. Frontier LLM Judges (Field Report)](https://lab.seabrook.co/research/decision-models-audit/)
-
-Every study in this repository is built around four simple standards:
-1. **Pinned public corpora with controlled task grounding** pinned to exact public commit SHAs (and strictly license-filtered) so anyone can rebuild identical inputs offline, with tasks grounded in packet membership, synthetically planted metadata/overrides, or both, and verified by counterfactual controls.
-2. **Mandatory failing controls** at three layers: build-time leakage & truncation controls on reconstructed text, runtime counterfactual & repeat controls, and deterministic scorer self-checks.
-3. **Full untruncated receipts & collectors** — every API call, latency, token count, `returned_model`, retry history, UTC window, and representative request/response pair preserved in JSONL/JSON alongside the complete sanitized collector code, with zero private infrastructure identifiers or keys.
-4. **Zero-dependency offline verification** — re-score everything offline (`python3 score.py`) or replay live against the provider API (`python3 replay.py`) using Python 3.11+ standard library only.
-
-See [METHODOLOGY.md](METHODOLOGY.md) for our evaluation principles, statistical standards, and vendor disclosure policy.
+- **Web archive & 1-page technical briefs:** [lab.seabrook.co/research](https://lab.seabrook.co/research/)
+- **Companion live software:** [Tornus](https://github.com/seablab/tornus) ([lab.seabrook.co/tornus](https://lab.seabrook.co/tornus/))
+- **Discussion, reproductions & counterexamples:** [GitHub Issues](https://github.com/seablab/research/issues) · [Substack](https://andrewseabrook.substack.com/) · [lab.seabrook.co](https://lab.seabrook.co/)
 
 ---
 
-## Published Studies
+## Start Here: Papers and Reproduction Bundles
 
-| Date | Study | Systems Audited | Headline Findings (Dec 6–7, 2026) | Bundle |
-|---|---|---|---|---|
-| **2026-12** | **Dedicated Decision Models vs. Generative LLM Judges (12-Arm Audit, Nominal `16K–352K`)** | **6 Decision Endpoints:** `subq-snap-1.3`, `pplx-decider-v1.2`, `pplx-decider-v1.3:free`, `jev-1.14`, `microsoft-decision-1.1`, `gpt-6-luna-decisions` · **6 Generative Configs (3 Models):** `claude-sonnet-5.5` (prompted + strict `json_schema`), `gpt-6-luna` Chat, `qwen3.6-35b` (prompted, strict `json_schema`, raw `logprobs`) | **6-way trade-off across `6,880` choice rotations (`8,540` archived rows, eligible pool of `713` pure CC0/PD PEPs):** **`subq-snap-1.3`** was the only tested decision endpoint with `0/200` cyclic flips (`1.32s` @ `224K`, `1.47s` pooled med @ `352K`, beating `gpt-6-luna-decisions` at `352K` `87.5%` vs `60.0%` acc & `0%` vs `37.5%` flips; Luna Dec had tighter p95 `2.45s` vs `7.47s` and higher `352K` within-family AUROC `0.633` vs `0.381` despite Snap leading pooled `0.869` vs `0.771`); **`pplx-decider-v1.2` (`$0.02/M`) & `v1.3:free`** led matched `16K–224K` (`97.0%`/`96.9%` overall, `91.5%`/`91.1%` shared count+ext vs `64.3%` Snap, `0.976`/`0.985` pooled AUROC, `50/50` status-balanced `B=50` at `$0.095/1K` or `$0`) while flipping `4.4%` (`7/160`), running `7.4×–9.8×` slower at `224K`, and stopping at `224K` (`262K` adv. max); **`claude-sonnet-5.5` prompted (`400/400` extracted, `9.5%` whole-JSON) vs. strict `json_schema` (`381/400`, `99.3%` whole-JSON, `10/100` flips)**; on `20` reused ~30K packets, **Snap → prompted Sonnet scored `20/20` (`-83.5%` vs `$98.66/1K`) and five routers using strict Sonnet scored `16–19/20`** (standalone `pplx-v1.3:free`, `pplx-v1.2`, and fresh `gpt-6-luna` Chat also hit `20/20` at `$0–$3.98/1K`); `20` bidirectional counterfactual abstention swaps (`100%` on 7/9 arms) and status-balanced `B=50` batching (fresh Claude cost `30–144×` as much as paid DMs). | [Field Report (Web)](https://lab.seabrook.co/research/decision-models-audit/) · [2026-12-decision-models-audit/](studies/2026-12-decision-models-audit/) |
-| **2026-12** | **4M-Token Sparse-Attention Reality Check (`subq-savant-1.4`)** | `subq-savant-1.4` (`62K→3.64M`), `gpt-6.1-terra` (1M), `gpt-6-luna` (1M + 1-hop/2-hop RAG), `claude-sonnet-5.5` (1-hop/2-hop RAG), local `qwen3.6-35b` (1-hop/2-hop RAG) | Stratified cold TTFT OLS **`1.33s + 21.09s/M` (`R²=0.9973`)** to **3.64M tokens** (`23.0s` warm TTFT, `211 tok/s` visible stream, `99.8%–100%` message-boundary prefix caching, `3.7¢/q`); with zero opaque-ID leaks & 0%-truncation BGE WordPiece chunks (`top_k=40`), **all four 1-hop RAG arms fell to `0/48` (`0.0%`) strict evidence-verified (`F1=0.0`)**, **frontier 2-hop Agentic RAG plateaued at `22/48` (`45.8%`, `0/16` diffuse)**, and **`subq-savant-1.4` led at `37/48` (`77.1%`) strict (`31/32` binary, `16/18 = 88.9%` at `2.88M` tokens, McNemar `p=0.000275`)**; `8/10` starved at `max_tokens=2048` vs. `10/10` parsed at `8192`. | [2026-12-subq-savant-sparse-reality/](studies/2026-12-subq-savant-sparse-reality/) |
+Every published preprint and field report includes a one-page technical brief (problem, experiment, measured results, limitations, reproduction steps, and open questions) and a self-contained, zero-dependency Python 3.11+ reproduction bundle.
+
+### Preprints (December 18, 2026, Zenodo v1.0)
+
+| Paper | Core Question & Strongest Measured Finding | Start Inspecting |
+| :--- | :--- | :--- |
+| **Paper III: Answer Substitution in Multi-Agent Systems** | **Why does a tool-equipped coding agent adopt an erroneous specialist brief even after reading the contradicting source files?** Across `1,128` sessions (`5` model families, `11` cohorts), an erroneous structured brief cut `GPT-6.1 Terra` from `24/24` to `4/24` (`-83.33 pp`, McNemar `p = 1.91e-06`), overriding `all_files` in `15/20` misses. Across `264` matched blocks (`792` editors), candidate framing + inline `claim` & verbatim `lines` drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`B_evidence_strict`)**, recovering `Terra` to `24/24` and `Opus 5.5` to `21/24` while exposing residual zero-read conformity (`14/24`) on `Sonnet 5.5`. | [1-Page Brief](https://lab.seabrook.co/research/answer-substitution/brief/) ([MD](papers/2026-12-answer-substitution/BRIEF.md)) · [Code & Repro](papers/2026-12-answer-substitution/repro/) · [Full Paper](https://lab.seabrook.co/research/answer-substitution/) · [DOI](https://doi.org/10.5281/zenodo.25397729) |
+| **Paper I: The Inference Workspace** | **How much warm context can a system hold across `K` disjoint prefix banks beyond a single context window `W`?** Derives the Workspace Capacity Law across KV memory, slots, cached-read TPM accounting (`alpha_read`), and queueing. On a `96 GiB` GPU (`3,219` requests), `FP8` KV nearly doubled usable pool (`231,424 -> 452,608` tok, `11.05x W`) and `feasibility_v2.py` predicted `16/16` binding walls (`15/16` exact-`K` median). On `gpt-6-luna` (`132` min), strictly causal `causal_controller.py` matched `76/76` foreground hits with `-72%` warmers (`7` vs. `25`) and `-32.38%` total cost vs. passive. On cloud `subq-savant-1.4`, `4` streams held `12.94M` tokens warm (`99.996%`). | [1-Page Brief](https://lab.seabrook.co/research/inference-workspace/brief/) ([MD](papers/2026-12-inference-workspace/BRIEF.md)) · [Code & Repro](papers/2026-12-inference-workspace/repro/) · [Full Paper](https://lab.seabrook.co/research/inference-workspace/) · [DOI](https://doi.org/10.5281/zenodo.25335403) |
+| **Paper II: Staged Prefix Fusion (`SPxF`)** | **When does a multi-bank warm prefix architecture beat plain file search, and when does search win decisively?** Evaluates a client-side `frozen` + `mutable-tail` reference runtime (`spxf_runtime.py`, `18/18` zero-call egress controls) and a 5-stage autonomous router (`Gate D`, `1,216` settled calls over `2.75M` tokens of IETF RFCs + errata): `18/18` paired latency wins (`p = 7.63e-06`), `2.61x` faster p90 (`28.17 s` vs. `73.53 s`), `78.42%` vs. `74.78%` Micro-F1, `-40.0%` warm bank calls and `-31.4%` warm cost vs. always-warm SPxF. Maps clear negative boundaries where Grep/BM25 wins by `46.45x` cost on sparse needles (`Exp 6`) and Python + search wins by `6.5x` on templated monorepos. | [1-Page Brief](https://lab.seabrook.co/research/staged-prefix-fusion/brief/) ([MD](papers/2026-12-staged-prefix-fusion/BRIEF.md)) · [Code & Repro](papers/2026-12-staged-prefix-fusion/repro/) · [Full Paper](https://lab.seabrook.co/research/staged-prefix-fusion/) · [DOI](https://doi.org/10.5281/zenodo.25396207) |
+
+### Field Reports (December 6–7, 2026)
+
+| Study | Systems Audited | Strongest Measured Finding | Start Inspecting |
+| :--- | :--- | :--- | :--- |
+| **Study 1: Dedicated Decision Models vs. Generative LLM Judges** | `6` decision endpoints (`subq-snap-1.3`, `pplx-decider-v1.2`, `v1.3:free`, `jev-1.14`, `microsoft-decision-1.1`, `gpt-6-luna-decisions`) + `6` generative configs across `16K–352K` | Across `6,880` choice rotations (`8,540` archived rows, `713` pure CC0/PD PEPs), `subq-snap-1.3` was the only decision endpoint with `0/200` cyclic flips (`1.47 s` pooled med at `352K`, `87.5%` vs. `60.0%` for `gpt-6-luna-decisions`); `pplx-decider` led matched `16K–224K` (`97.0%` acc, `0.985` AUROC) before stopping at `224K`; routing Snap -> prompted Sonnet hit `20/20` at `-83.5%` cost vs. fresh Claude. | [Field Report](https://lab.seabrook.co/research/decision-models-audit/) · [Code & Data](studies/2026-12-decision-models-audit/) |
+| **Study 2: 4M-Token Sparse-Attention Reality Check (`subq-savant-1.4`)** | `subq-savant-1.4` (`62K -> 3.64M`), `gpt-6.1-terra` (`1M`), `gpt-6-luna` (`1M` + RAG), `claude-sonnet-5.5` (RAG), local `qwen3.6-35b` (RAG) | Cold TTFT fit `1.33s + 21.09s/M` (`R^2 = 0.9973`) to `3.64M` tokens (`23.0s` warm TTFT, `99.8%–100%` prefix caching). Under zero opaque-ID leaks and `0%`-truncation chunks, all `4` 1-hop RAG arms scored `0/48` strict evidence-verified, frontier 2-hop Agentic RAG plateaued at `22/48` (`45.8%`, `0/16` diffuse), and `subq-savant-1.4` reached `37/48` (`77.1%`, McNemar `p = 0.000275`). | [Field Report](https://lab.seabrook.co/research/subq-savant-sparse-reality/) · [Code & Data](studies/2026-12-subq-savant-sparse-reality/) |
+
+---
+
+## What You Can Run Right Now (`$0.00` Offline, Python 3.11+ Stdlib Only)
+
+Clone once (`~8 MB` across all three paper reproduction bundles; zero third-party packages, zero Git LFS):
+
+```bash
+git clone https://github.com/seablab/research.git
+cd research
+```
+
+### Paper III: Answer Substitution (`1,128` sessions, `2.63M` deterministic plan evaluations)
+
+```bash
+cd papers/2026-12-answer-substitution/repro
+python3 -B score.py        # $0.00 (~3s): re-grades all 1,016 randomized sessions + verifies 112 Sec 4.4 holdout sessions
+python3 -B test_repro.py   # Oracle, Desk sandbox, retrieval timing, prompt zero-leakage, SHA256SUMS, privacy scan
+python3 -B replay.py --dry-run --arms B_opaque B_evidence_strict --limit 2  # Inspect live replay prompts ($0.00)
+```
+
+### Paper I: The Inference Workspace (`3,219` GPU attempts, `132`-min causal refresh trace, cloud receipts)
+
+```bash
+cd papers/2026-12-inference-workspace/repro
+python3 -B score.py        # $0.00 (~2s): Equations 1-5, Gate A (3,219 attempts), Gate B, v1.4/v2 cloud receipts
+python3 -B test_repro.py   # Zero-lookahead causality failing controls, feasibility_v2 controls, SHA256SUMS, privacy scan
+python3 -B spxf_probe.py --dry-run  # Preview live OpenAI-compatible multi-bank provider probe ($0.00)
+```
+
+### Paper II: Staged Prefix Fusion (`spxf_runtime.py`, `18` egress failing controls, `1,216` Gate D receipts)
+
+```bash
+cd papers/2026-12-staged-prefix-fusion/repro
+python3 -B score.py        # $0.00 (~3s): runtime/protocol SHA-256 pins, 1,216 Gate D receipts, 132 runs, regimes
+python3 -B test_repro.py   # 6/6 runtime tests + 18 zero-call egress failing controls + Gate D stats + SHA256SUMS + privacy
+```
+
+### Studies 1 & 2 (Field Reports)
+
+```bash
+cd studies/2026-12-decision-models-audit
+python3 -B score.py --runs-dir runs --out-json scored.json --charts-dir charts
+```
+
+---
+
+## Three Levels of Verification (And What Stays Off-Repo)
+
+This repository explicitly separates three distinct evidence levels:
+
+| Evidence Level | What It Establishes | How to Run It Here |
+| :--- | :--- | :--- |
+| **1. Re-scoring archived outputs (`$0.00` offline)** | Published numbers follow deterministically from the released transcripts, receipts, and grading/scoring code. | `python3 -B score.py` and `python3 -B test_repro.py` inside each paper's `repro/` directory (or study root). |
+| **2. Fresh live model calls / probes (documented budget)** | The observed behavior or hardware wall can be tested again under current model weights, providers, or local GPUs. | Paper III: `replay.py` (with hard `--max-usd` cap; `$0.05–$0.30` for a 4-task smoke run, `$0.16–$2.50` per 24-task arm). Paper I: `spxf_probe.py` (`$0.00` on local `vLLM`, or provider-metered cloud probe). Studies 1 & 2: per-study `replay.py`. |
+| **3. Independent outside reproduction** | Someone outside the original authoring workflow can obtain, challenge, or bound the finding on tasks or environments they control. | Open an issue in [`seablab/research/issues`](https://github.com/seablab/research/issues) with model version, environment, and outcome (including negative results or counterexamples). |
+
+**What stays archived off-repo:** Only raw uncompressed multi-gigabyte per-call HTTP/SSE wire dumps (`~85 MB` for Paper III, `~95 MB` for Paper I, `~4.8 GB` for Paper II Study 3 v2) remain archived off-repo so `git clone` stays fast and lightweight. Every session transcript, submitted plan, tool trace, attempt record, settled cost receipt, benchmark source file, deterministic oracle, runtime, and verifier needed to audit every published table and figure is public in this repository.
+
+See [METHODOLOGY.md](METHODOLOGY.md) for evaluation design, failing-control standards, statistical conventions, and vendor disclosure policy.
 
 ---
 
@@ -27,57 +93,27 @@ See [METHODOLOGY.md](METHODOLOGY.md) for our evaluation principles, statistical 
 
 ```text
 seablab/research/
-├── README.md                                  # Master catalog of all Seabrook Lab studies
-├── METHODOLOGY.md                             # Evaluation design, controls, statistics & disclosure policy
-├── LICENSE                                    # MIT (code) + CC-BY-4.0 (reports, figures & datasets)
-├── templates/
-│   └── study-template/                        # Reusable self-contained blueprint for future studies
-├── docs/                                      # Static GitHub Pages site (https://lab.seabrook.co/research/)
-└── studies/
-    └── YYYY-MM-<study-slug>/                  # Each study is 100% self-contained
-        ├── FIELD_REPORT.md                    # Full narrative field report (where published)
-        ├── README.md                          # Executive report, embedded charts, tables & replay steps
-        ├── corpus_manifest.json               # Pinned public sources, commit SHAs, licenses & build controls
-        ├── build_tasks.py                     # Deterministic task & corpus generator with failing controls
-        ├── run_*.py & subq_bench/             # Complete sanitized collector & token-aware retrieval runtime
-        ├── tasks.jsonl                        # Exact prompts, permutations, traps & ground truth
-        ├── runs/*.jsonl                       # Sanitized untruncated API receipts, retries & raw logprobs
-        ├── representative_examples/*.json     # One full request/response pair per evaluated arm
-        ├── score.py                           # Zero-dependency scorer with failing controls
-        ├── scored.json                        # Full deterministic scored metrics
-        ├── charts/                            # Publication 16:9 PNGs & deterministic vector SVGs
-        └── replay.py                          # Minimal live replay script
+├── README.md                                  # Master catalog & offline verification guide
+├── METHODOLOGY.md                             # Evaluation standards, controls & statistics
+├── LICENSE                                    # MIT (code) + CC-BY-4.0 (papers, briefs & datasets)
+├── papers/
+│   ├── 2026-12-inference-workspace/           # Paper I (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+│   ├── 2026-12-staged-prefix-fusion/          # Paper II (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+│   └── 2026-12-answer-substitution/           # Paper III (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+├── studies/
+│   ├── 2026-12-decision-models-audit/         # Study 1 field report, receipts, scorer & replay
+│   └── 2026-12-subq-savant-sparse-reality/    # Study 2 field report, receipts, scorer & replay
+├── tools/build_pages.py                       # Zero-dependency static site builder
+├── site_assets/                               # Self-hosted Inter + STIX Two Text fonts, CSS, JS
+└── docs/                                      # Built static site mirror (lab.seabrook.co/research/)
 ```
-
-## Reproducing Any Study
-
-Pick any directory under `studies/` and run its standalone scripts with Python 3.11+ (no third-party packages required):
-
-```bash
-cd studies/2026-12-decision-models-audit
-python3 score.py --runs-dir runs --out-json scored.json --charts-dir charts
-```
-
-See each study's `README.md` for live API replay flags.
 
 ---
 
-## Publishing to `lab.seabrook.co/research/`
+## Building `lab.seabrook.co/research/`
 
-GitHub Actions (`.github/workflows/pages.yml`) runs:
+GitHub Actions (`.github/workflows/pages.yml`) runs `python3 -B tools/build_pages.py --out-dir _site` with Python 3.12 standard library only and deploys `_site/` to `https://lab.seabrook.co/research/`.
 
-```bash
-python3 -B tools/build_pages.py --out-dir _site
-```
-
-with Python 3.12 standard library only and deploys `_site/` to `https://lab.seabrook.co/research/`.
-
-- **Adding a preprint:** create `papers/YYYY-MM-<slug>/` containing `paper_meta.json`, `WHITEPAPER.md`, `CITATION.cff`, any `figures/*`, and a byte-identical copy of the deposited Zenodo PDF (named `<pdf_file>` with its MD5 recorded in `pdf_md5`).
-- **Adding a field report:** create `studies/YYYY-MM-<slug>/` containing `FIELD_REPORT.md`, `page_meta.json`, and `charts/*.png`. Every discovered `studies/*/FIELD_REPORT.md` is built and listed automatically.
-- **Keeping the homepage (`seablab-hub`) in sync:** after building, run:
-
-```bash
-python3 -B tools/build_pages.py --out-dir _site --sync-hub ../seablab-hub/index.html
-```
-
-This updates the `<!-- BEGIN:RESEARCH_ENTRIES -->` block on the homepage from the exact same catalog that builds `/research/`, without adding cross-repository dependencies to CI.
+- **Preprints:** `papers/YYYY-MM-<slug>/` containing `paper_meta.json`, `WHITEPAPER.md`, `BRIEF.md`, `CITATION.cff`, `repro/`, optional `figures/*`, and a byte-identical copy of the deposited Zenodo PDF (MD5 verified by `pdf_md5`).
+- **Field reports:** `studies/YYYY-MM-<slug>/` containing `FIELD_REPORT.md`, `page_meta.json`, and `charts/*.png`.
+- **Homepage sync (`seablab-hub`):** `python3 -B tools/build_pages.py --out-dir _site --sync-hub ../seablab-hub/index.html`.

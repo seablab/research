@@ -1,0 +1,360 @@
+{
+  "experiment": "Experiment 5D: Dense 1M OpenAI Single-Window Oracle (~530K >272K) vs. 3-Bank SPxF (3x~176K <272K), n=12",
+  "timestamp_utc": "2026-12-12T01:17:18Z",
+  "model": "openai/gpt-6-luna",
+  "arm_a_dense_oracle": {
+    "prompt_tokens": 528255,
+    "correct": 11,
+    "total": 12,
+    "accuracy_pct": 91.67,
+    "prime_usd": 0.132112,
+    "warm_12q_usd": 0.127786,
+    "total_usd": 0.259897,
+    "mean_warm_usd_per_q": 0.010649,
+    "median_wall_s": 3.25,
+    "mean_cache_pct": 99.99
+  },
+  "arm_b_3bank_spxf": {
+    "bank_tokens": {
+      "aurora_ops": 167275,
+      "aurora_specs": 182063,
+      "aurora_policy": 179209
+    },
+    "combined_tokens": 528547,
+    "correct": 12,
+    "total": 12,
+    "accuracy_pct": 100.0,
+    "prime_usd": 0.066105,
+    "warm_12q_usd": 0.071494,
+    "total_usd": 0.137599,
+    "mean_warm_usd_per_q": 0.005958,
+    "median_wall_s": 11.18,
+    "mean_cache_pct": 99.873
+  },
+  "paired_and_cost_comparison": {
+    "oracle_only_correct": 0,
+    "spxf_only_correct": 1,
+    "mcnemar_exact_p": 1.0,
+    "relative_parity_pct": 109.09,
+    "total_cost_savings_pct": 47.06,
+    "warm_query_cost_savings_pct": 44.05,
+    "prime_cost_savings_pct": 49.96
+  },
+  "live_delta_spend_usd": 0.743445,
+  "oracle_rows": [
+    {
+      "task_id": "OAI12-01",
+      "category": "bridge_3bank",
+      "expected": "21000",
+      "predicted": "21000",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 5.013,
+      "cost_usd": 0.0106729,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-02",
+      "category": "bridge_3bank",
+      "expected": "27000",
+      "predicted": "27000",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 3.163,
+      "cost_usd": 0.0106519,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-03",
+      "category": "bridge_3bank",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 5.543,
+      "cost_usd": 0.0106444,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-04",
+      "category": "bridge_3bank",
+      "expected": "11500",
+      "predicted": "11500",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 3.12,
+      "cost_usd": 0.0106489,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-05",
+      "category": "bridge_3bank",
+      "expected": "21000",
+      "predicted": "16000",
+      "correct": false,
+      "cache_pct": 99.99,
+      "wall_s": 2.374,
+      "cost_usd": 0.0106669,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-06",
+      "category": "bridge_3bank",
+      "expected": "32000",
+      "predicted": "32000",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 2.915,
+      "cost_usd": 0.01067815,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-07",
+      "category": "bridge_3bank",
+      "expected": "20000",
+      "predicted": "20000",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 3.384,
+      "cost_usd": 0.0106354,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-08",
+      "category": "bridge_3bank",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "cache_pct": 99.99,
+      "wall_s": 3.203,
+      "cost_usd": 0.01063465,
+      "prompt_tokens": 528295
+    },
+    {
+      "task_id": "OAI12-09",
+      "category": "conflict_3bank",
+      "expected": "SITE-C3",
+      "predicted": "SITE-C3",
+      "correct": true,
+      "cache_pct": 99.989,
+      "wall_s": 5.346,
+      "cost_usd": 0.01064415,
+      "prompt_tokens": 528297
+    },
+    {
+      "task_id": "OAI12-10",
+      "category": "conflict_3bank",
+      "expected": "SITE-J1",
+      "predicted": "SITE-J1",
+      "correct": true,
+      "cache_pct": 99.989,
+      "wall_s": 3.65,
+      "cost_usd": 0.0106674,
+      "prompt_tokens": 528297
+    },
+    {
+      "task_id": "OAI12-11",
+      "category": "silent_absence",
+      "expected": "NONE_FOUND",
+      "predicted": "NONE_FOUND",
+      "correct": true,
+      "cache_pct": 99.993,
+      "wall_s": 3.294,
+      "cost_usd": 0.0106309,
+      "prompt_tokens": 528277
+    },
+    {
+      "task_id": "OAI12-12",
+      "category": "silent_absence",
+      "expected": "NONE_FOUND",
+      "predicted": "NONE_FOUND",
+      "correct": true,
+      "cache_pct": 99.993,
+      "wall_s": 2.078,
+      "cost_usd": 0.0106099,
+      "prompt_tokens": 528277
+    }
+  ],
+  "spxf_rows": [
+    {
+      "task_id": "OAI12-01",
+      "category": "bridge_3bank",
+      "expected": "21000",
+      "predicted": "21000",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 10.8,
+      "cost_usd": 0.005959
+    },
+    {
+      "task_id": "OAI12-02",
+      "category": "bridge_3bank",
+      "expected": "27000",
+      "predicted": "27000",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 10.52,
+      "cost_usd": 0.005819
+    },
+    {
+      "task_id": "OAI12-03",
+      "category": "bridge_3bank",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 10.95,
+      "cost_usd": 0.005966
+    },
+    {
+      "task_id": "OAI12-04",
+      "category": "bridge_3bank",
+      "expected": "11500",
+      "predicted": "11500",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 11.41,
+      "cost_usd": 0.005987
+    },
+    {
+      "task_id": "OAI12-05",
+      "category": "bridge_3bank",
+      "expected": "21000",
+      "predicted": "21000",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 10.47,
+      "cost_usd": 0.005888
+    },
+    {
+      "task_id": "OAI12-06",
+      "category": "bridge_3bank",
+      "expected": "32000",
+      "predicted": "32000",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 11.89,
+      "cost_usd": 0.005933
+    },
+    {
+      "task_id": "OAI12-07",
+      "category": "bridge_3bank",
+      "expected": "20000",
+      "predicted": "20000",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.805
+      ],
+      "mean_cache_pct": 99.879,
+      "wall_s": 10.6,
+      "cost_usd": 0.005946
+    },
+    {
+      "task_id": "OAI12-08",
+      "category": "bridge_3bank",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "bank_caches": [
+        99.945,
+        99.888,
+        99.868
+      ],
+      "mean_cache_pct": 99.9,
+      "wall_s": 12.51,
+      "cost_usd": 0.005882
+    },
+    {
+      "task_id": "OAI12-09",
+      "category": "conflict_3bank",
+      "expected": "SITE-C3",
+      "predicted": "SITE-C3",
+      "correct": true,
+      "bank_caches": [
+        99.944,
+        99.769,
+        99.561
+      ],
+      "mean_cache_pct": 99.758,
+      "wall_s": 15.08,
+      "cost_usd": 0.006608
+    },
+    {
+      "task_id": "OAI12-10",
+      "category": "conflict_3bank",
+      "expected": "SITE-J1",
+      "predicted": "SITE-J1",
+      "correct": true,
+      "bank_caches": [
+        99.944,
+        99.765,
+        99.554
+      ],
+      "mean_cache_pct": 99.754,
+      "wall_s": 13.14,
+      "cost_usd": 0.006286
+    },
+    {
+      "task_id": "OAI12-11",
+      "category": "silent_absence",
+      "expected": "NONE_FOUND",
+      "predicted": "NONE_FOUND",
+      "correct": true,
+      "bank_caches": [
+        99.956,
+        99.959,
+        99.956
+      ],
+      "mean_cache_pct": 99.957,
+      "wall_s": 9.05,
+      "cost_usd": 0.005597
+    },
+    {
+      "task_id": "OAI12-12",
+      "category": "silent_absence",
+      "expected": "NONE_FOUND",
+      "predicted": "NONE_FOUND",
+      "correct": true,
+      "bank_caches": [
+        99.956,
+        99.959,
+        99.94
+      ],
+      "mean_cache_pct": 99.952,
+      "wall_s": 11.49,
+      "cost_usd": 0.005623
+    }
+  ]
+}

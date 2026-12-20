@@ -1,0 +1,57 @@
+{
+  "gate_d_mixed_cascade": {
+    "corpus": {
+      "banks": 19,
+      "errata": 511,
+      "rfcs": 142,
+      "tokens_o200k": 2752693
+    },
+    "latency_s": {
+      "search_mean": 28.59,
+      "search_p90": 73.53,
+      "unified_mean": 15.28,
+      "unified_p90": 28.17
+    },
+    "metered_usd": "19.44684775",
+    "pooled_n18_micro_f1_pct": {
+      "Python_Search_Terra": 74.78,
+      "Unified_SPxF_5Stage": 78.42,
+      "Unstaged_AlwaysWarm_SPxF": 78.61
+    },
+    "pooled_n18_perm_p": 7.63e-06,
+    "pooled_n18_sign_wins": "18/18",
+    "run_records": 132,
+    "settled_journal_receipts": 1216,
+    "stage2_compiler": {
+      "auditor_false_vetoes": 6,
+      "exact_compiled": 9,
+      "invocations": 27,
+      "true_rejections": 18
+    },
+    "warm_bank_call_reduction_pct": 40.0,
+    "warm_cost_reduction_pct": 31.4
+  },
+  "pins_and_equations": {
+    "exp_d_speedup_vs_summarization": 2.46,
+    "gate_d_protocol_sha256": "70ba6bd6c6afbfc3784bbfc905bdce2e5c1442515ec150ec556c4f757ccc75c0",
+    "k_trim_500k_250k": {
+      "r_0.05": 9,
+      "r_0.10": 4
+    },
+    "migration_v2_boilerplate_deletion_pct": 99.63,
+    "spxf_runtime_sha256": "79ad0227d9666cdefc3557aca5c33816334329072ad1efe9a863a6bc97e7766c"
+  },
+  "regimes_and_boundaries": {
+    "exp5d_272k_cliff_cost_savings_pct": 47.06,
+    "exp6_grep_bm25_suites_present": [
+      "exp2_overwindow_10m",
+      "exp5a_prose",
+      "exp5b_join60"
+    ],
+    "exp_d_green_final_test_hidden_corruptions": 12,
+    "exp_d_mutation_turns": 224,
+    "exp_d_tests_passed": 172032,
+    "rfc_crossover_N_star": 274,
+    "rfc_direct_compact_speedup_vs_search_a": 5.94
+  }
+}

@@ -1,0 +1,7 @@
+alpha_read,binding_obs,first_failure,first_failure_wall,k_obs,last_pass,profile,slots,supplemental,v1_absolute_error,v1_binding,v1_binding_correct,v1_k_pred,v2_absolute_error,v2_binding,v2_binding_correct,v2_k_pred,v2_median_absolute_error,v2_median_binding,v2_median_binding_correct,v2_median_k_pred
+1.0,quota,6,quota,5,5,spread,8,False,0,quota,True,5,0,quota,True,5,0,quota,True,5
+0.1,memory,14,memory,13,13,spread,8,False,0,memory,True,13,0,memory,True,13,0,memory,True,13
+0.0,memory,14,memory,13,13,spread,8,False,0,memory,True,13,0,memory,True,13,0,memory,True,13
+1.0,quota,4,quota,3,3,burst,8,False,0,quota,True,3,0,quota,True,3,0,quota,True,3
+0.1,queue_sla,5,queue_sla,4,4,burst,8,False,1,queue_sla,True,5,1,queue_sla,True,3,1,queue_sla,True,3
+0.0,queue_sla,4,queue_sla,3,3,burst,8,True,2,queue_sla,True,5,0,queue_sla,True,3,0,queue_sla,True,3

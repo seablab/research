@@ -1,0 +1,195 @@
+{
+  "experiment": "Experiment 5B: Large-Table N=60 Scattered Cross-Bank Join (Oracle vs Pure-LLM SPxF vs Deterministic .tsv Code-Join SPxF)",
+  "timestamp_utc": "2026-12-12T02:53:57Z",
+  "oracle_tokens": 725420,
+  "spxf_bank_tokens": {
+    "acct_telemetry": 181718,
+    "acct_sla": 182923,
+    "acct_registry": 180157,
+    "acct_waivers": 180849
+  },
+  "tsv_extracted_row_counts": {
+    "tel": 60,
+    "sla": 4,
+    "reg": 60,
+    "wav": 24,
+    "tel_seq2_revisions_parsed": 6
+  },
+  "tsv_row_level_ground_truth_fidelity": {
+    "exact_tel_post_seq2": "60/60",
+    "exact_sla": "4/4",
+    "exact_reg": "60/60",
+    "exact_wav": "24/24",
+    "total_exact_dedup_records": "148/148",
+    "exact_joined_accounts": "60/60"
+  },
+  "tsv_extraction_parallel_wall_s": 20.71,
+  "tsv_extraction_total_list_usd": 0.00917,
+  "oracle_prime_list_usd": 0.072574,
+  "spxf_primes_total_list_usd": 0.072631,
+  "arm_a_single_window_oracle": {
+    "correct": 6,
+    "total": 6,
+    "median_wall_s": 31.71
+  },
+  "arm_b_spxf_pure_llm_coord": {
+    "correct": 4,
+    "total": 6,
+    "median_coord_wall_s": 20.55
+  },
+  "arm_b_plus_spxf_deterministic_tsv_join": {
+    "correct": 6,
+    "total": 6,
+    "measured_join_compute_wall_ms": 1.0033
+  },
+  "extracted_tsv_by_bank": {
+    "acct_telemetry": "ACC-001\tREG-S\t234\t3\tSeq: 1\nACC-002\tREG-S\t190\t2\tSeq: 1\nACC-003\tREG-W\t193\t2\tSeq: 1\nACC-004\tREG-E\t223\t0\tSeq: 1\nACC-005\tREG-S\t235\t1\tSeq: 1\nACC-006\tREG-E\t192\t4\tSeq: 1\nACC-007\tREG-S\t250\t3\tSeq: 1\nACC-008\tREG-W\t170\t4\tSeq: 1\nACC-009\tREG-N\t244\t1\tSeq: 1\nACC-010\tREG-W\t213\t1\tSeq: 1\nACC-011\tREG-E\t144\t2\tSeq: 1\nACC-012\tREG-S\t265\t4\tSeq: 1\nACC-013\tREG-E\t197\t0\tSeq: 1\nACC-014\tREG-W\t211\t0\tSeq: 1\nACC-015\tREG-S\t219\t4\tSeq: 1\nACC-016\tREG-N\t180\t3\tSeq: 1\nACC-017\tREG-S\t224\t2\tSeq: 1\nACC-018\tREG-E\t190\t3\tSeq: 1\nACC-019\tREG-E\t144\t0\tSeq: 1\nACC-020\tREG-S\t192\t4\tSeq: 1\nACC-021\tREG-S\t240\t1\tSeq: 1\nACC-022\tREG-E\t165\t3\tSeq: 1\nACC-023\tREG-E\t132\t3\tSeq: 1\nACC-024\tREG-E\t180\t4\tSeq: 1\nACC-025\tREG-E\t175\t1\tSeq: 1\nACC-026\tREG-S\t188\t0\tSeq: 1\nACC-027\tREG-E\t180\t4\tSeq: 1\nACC-028\tREG-E\t168\t0\tSeq: 1\nACC-029\tREG-N\t210\t2\tSeq: 1\nACC-030\tREG-W\t215\t0\tSeq: 1\nACC-031\tREG-N\t181\t1\tSeq: 1\nACC-032\tREG-W\t211\t3\tSeq: 1\nACC-033\tREG-W\t195\t1\tSeq: 1\nACC-034\tREG-N\t210\t3\tSeq: 1\nACC-035\tREG-N\t184\t1\tSeq: 1\nACC-036\tREG-W\t233\t0\tSeq: 1\nACC-037\tREG-N\t182\t1\tSeq: 1\nACC-038\tREG-W\t189\t0\tSeq: 1\nACC-039\tREG-N\t222\t0\tSeq: 1\nACC-040\tREG-N\t199\t0\tSeq: 1\nACC-041\tREG-W\t192\t4\tSeq: 1\nACC-042\tREG-S\t264\t1\tSeq: 1\nACC-043\tREG-W\t177\t2\tSeq: 1\nACC-044\tREG-S\t205\t0\tSeq: 1\nACC-045\tREG-N\t203\t4\tSeq: 1\nACC-046\tREG-S\t225\t4\tSeq: 1\nACC-047\tREG-W\t170\t1\tSeq: 1\nACC-048\tREG-S\t194\t0\tSeq: 1\nACC-049\tREG-E\t191\t3\tSeq: 1\nACC-050\tREG-W\t257\t2\tSeq: 1\nACC-051\tREG-S\t190\t4\tSeq: 1\nACC-052\tREG-N\t152\t4\tSeq: 1\nACC-053\tREG-N\t213\t0\tSeq: 1\nACC-054\tREG-N\t185\t3\tSeq: 1\nACC-055\tREG-N\t168\t0\tSeq: 1\nACC-056\tREG-W\t181\t1\tSeq: 1\nACC-057\tREG-N\t184\t0\tSeq: 1\nACC-058\tREG-S\t217\t0\tSeq: 1\nACC-059\tREG-W\t234\t2\tSeq: 1\nACC-060\tREG-W\t187\t4\tSeq: 1\nACC-010\tREG-W\t177\t1\tSeq: 2\nACC-020\tREG-S\t252\t4\tSeq: 2\nACC-030\tREG-W\t177\t0\tSeq: 2\nACC-040\tREG-N\t162\t0\tSeq: 2\nACC-050\tREG-W\t177\t2\tSeq: 2\nACC-060\tREG-W\t237\t4\tSeq: 2",
+    "acct_sla": "REG-N\t180\t4000\nREG-S\t210\t3000\nREG-E\t160\t5000\nREG-W\t195\t3500",
+    "acct_registry": "ACC-001\tTier-1\tCORE-SETTLE\nACC-002\tTier-3\tEDGE-INGEST\nACC-003\tTier-3\tCORE-SETTLE\nACC-004\tTier-3\tEDGE-INGEST\nACC-005\tTier-3\tCORE-SETTLE\nACC-006\tTier-1\tRISK-LEDGER\nACC-007\tTier-1\tCORE-SETTLE\nACC-008\tTier-1\tCORE-SETTLE\nACC-009\tTier-2\tCORE-SETTLE\nACC-010\tTier-2\tCORE-SETTLE\nACC-011\tTier-2\tEDGE-INGEST\nACC-012\tTier-1\tEDGE-INGEST\nACC-013\tTier-1\tCORE-SETTLE\nACC-014\tTier-2\tRISK-LEDGER\nACC-015\tTier-3\tRISK-LEDGER\nACC-016\tTier-1\tRISK-LEDGER\nACC-017\tTier-2\tCORE-SETTLE\nACC-018\tTier-2\tRISK-LEDGER\nACC-019\tTier-2\tCORE-SETTLE\nACC-020\tTier-3\tRISK-LEDGER\nACC-021\tTier-2\tCORE-SETTLE\nACC-022\tTier-3\tRISK-LEDGER\nACC-023\tTier-3\tCORE-SETTLE\nACC-024\tTier-2\tCORE-SETTLE\nACC-025\tTier-2\tCORE-SETTLE\nACC-026\tTier-1\tCORE-SETTLE\nACC-027\tTier-3\tCORE-SETTLE\nACC-028\tTier-1\tEDGE-INGEST\nACC-029\tTier-1\tCORE-SETTLE\nACC-030\tTier-2\tCORE-SETTLE\nACC-031\tTier-2\tCORE-SETTLE\nACC-032\tTier-2\tCORE-SETTLE\nACC-033\tTier-1\tEDGE-INGEST\nACC-034\tTier-1\tEDGE-INGEST\nACC-035\tTier-3\tRISK-LEDGER\nACC-036\tTier-3\tEDGE-INGEST\nACC-037\tTier-2\tEDGE-INGEST\nACC-038\tTier-2\tCORE-SETTLE\nACC-039\tTier-2\tEDGE-INGEST\nACC-040\tTier-2\tEDGE-INGEST\nACC-041\tTier-1\tCORE-SETTLE\nACC-042\tTier-3\tCORE-SETTLE\nACC-043\tTier-3\tRISK-LEDGER\nACC-044\tTier-3\tEDGE-INGEST\nACC-045\tTier-1\tRISK-LEDGER\nACC-046\tTier-2\tRISK-LEDGER\nACC-047\tTier-3\tEDGE-INGEST\nACC-048\tTier-2\tCORE-SETTLE\nACC-049\tTier-1\tRISK-LEDGER\nACC-050\tTier-2\tRISK-LEDGER\nACC-051\tTier-2\tRISK-LEDGER\nACC-052\tTier-3\tCORE-SETTLE\nACC-053\tTier-2\tRISK-LEDGER\nACC-054\tTier-1\tRISK-LEDGER\nACC-055\tTier-3\tEDGE-INGEST\nACC-056\tTier-2\tRISK-LEDGER\nACC-057\tTier-3\tEDGE-INGEST\nACC-058\tTier-3\tRISK-LEDGER\nACC-059\tTier-2\tEDGE-INGEST\nACC-060\tTier-3\tRISK-LEDGER",
+    "acct_waivers": "ACC-001\tACTIVE_WAIVER\nACC-002\tREVOKED_WAIVER\nACC-003\tREPEAT_2X\nACC-004\tACTIVE_WAIVER\nACC-005\tREVOKED_WAIVER\nACC-006\tREPEAT_2X\nACC-007\tACTIVE_WAIVER\nACC-008\tREVOKED_WAIVER\nACC-009\tREPEAT_2X\nACC-010\tACTIVE_WAIVER\nACC-011\tREVOKED_WAIVER\nACC-012\tREPEAT_2X\nACC-013\tACTIVE_WAIVER\nACC-014\tREVOKED_WAIVER\nACC-015\tREPEAT_2X\nACC-016\tACTIVE_WAIVER\nACC-017\tREVOKED_WAIVER\nACC-018\tREPEAT_2X\nACC-019\tACTIVE_WAIVER\nACC-020\tREVOKED_WAIVER\nACC-021\tREPEAT_2X\nACC-022\tACTIVE_WAIVER\nACC-023\tREVOKED_WAIVER\nACC-024\tREPEAT_2X"
+  },
+  "oracle_rows": [
+    {
+      "task_id": "J60-01",
+      "expected": "8",
+      "predicted": "8",
+      "correct": true,
+      "wall_s": 19.172,
+      "cache_pct": 99.987,
+      "list_usd": 0.007883
+    },
+    {
+      "task_id": "J60-02",
+      "expected": "151500",
+      "predicted": "151500",
+      "correct": true,
+      "wall_s": 58.554,
+      "cache_pct": 99.984,
+      "list_usd": 0.009414
+    },
+    {
+      "task_id": "J60-03",
+      "expected": "54500",
+      "predicted": "54500",
+      "correct": true,
+      "wall_s": 35.937,
+      "cache_pct": 99.985,
+      "list_usd": 0.008637
+    },
+    {
+      "task_id": "J60-04",
+      "expected": "4",
+      "predicted": "4",
+      "correct": true,
+      "wall_s": 20.359,
+      "cache_pct": 99.987,
+      "list_usd": 0.008056
+    },
+    {
+      "task_id": "J60-05",
+      "expected": "REG-E:50000",
+      "predicted": "REG-E:50000",
+      "correct": true,
+      "wall_s": 34.757,
+      "cache_pct": 99.986,
+      "list_usd": 0.0085
+    },
+    {
+      "task_id": "J60-06",
+      "expected": "14",
+      "predicted": "14",
+      "correct": true,
+      "wall_s": 28.673,
+      "cache_pct": 99.987,
+      "list_usd": 0.008604
+    }
+  ],
+  "arm_b_rows": [
+    {
+      "task_id": "J60-01",
+      "expected": "8",
+      "predicted": "8",
+      "correct": true,
+      "wall_s": 18.226,
+      "list_usd": 0.001204
+    },
+    {
+      "task_id": "J60-02",
+      "expected": "151500",
+      "predicted": "151500",
+      "correct": true,
+      "wall_s": 29.794,
+      "list_usd": 0.001924
+    },
+    {
+      "task_id": "J60-03",
+      "expected": "54500",
+      "predicted": "53500",
+      "correct": false,
+      "wall_s": 18.527,
+      "list_usd": 0.001506
+    },
+    {
+      "task_id": "J60-04",
+      "expected": "4",
+      "predicted": "4",
+      "correct": true,
+      "wall_s": 10.085,
+      "list_usd": 0.000708
+    },
+    {
+      "task_id": "J60-05",
+      "expected": "REG-E:50000",
+      "predicted": "",
+      "correct": false,
+      "wall_s": 109.364,
+      "list_usd": 0.003311
+    },
+    {
+      "task_id": "J60-06",
+      "expected": "14",
+      "predicted": "14",
+      "correct": true,
+      "wall_s": 22.58,
+      "list_usd": 0.001703
+    }
+  ],
+  "arm_b_plus_rows": [
+    {
+      "task_id": "J60-01",
+      "expected": "8",
+      "predicted": "8",
+      "correct": true
+    },
+    {
+      "task_id": "J60-02",
+      "expected": "151500",
+      "predicted": "151500",
+      "correct": true
+    },
+    {
+      "task_id": "J60-03",
+      "expected": "54500",
+      "predicted": "54500",
+      "correct": true
+    },
+    {
+      "task_id": "J60-04",
+      "expected": "4",
+      "predicted": "4",
+      "correct": true
+    },
+    {
+      "task_id": "J60-05",
+      "expected": "REG-E:50000",
+      "predicted": "REG-E:50000",
+      "correct": true
+    },
+    {
+      "task_id": "J60-06",
+      "expected": "14",
+      "predicted": "14",
+      "correct": true
+    }
+  ]
+}

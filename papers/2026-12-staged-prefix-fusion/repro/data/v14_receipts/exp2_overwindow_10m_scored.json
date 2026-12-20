@@ -1,0 +1,266 @@
+{
+  "measured_simultaneous_hot_tokens": 10832434,
+  "window_multiple_vs_4194304": 2.583,
+  "bank_measured_tokens": {
+    "fleet_ops": 1725123,
+    "tariff_rules": 1800000,
+    "vessel_specs": 1753513,
+    "customs_audit": 1824149,
+    "port_incidents": 1774050,
+    "marine_sdks": 1955599
+  },
+  "completed_tasks": 12,
+  "correct": 12,
+  "accuracy_pct": 100.0,
+  "original_uncued_subset": {
+    "correct": 10,
+    "total": 10,
+    "cued_example_tasks_disclosed": [
+      "OVW-JOIN-01",
+      "OVW-JOIN-03"
+    ]
+  },
+  "uncued_join_rescue_verification": {
+    "purpose": "Uncued re-verification of OVW-JOIN-01 (e.g., VSL-901,VSL-902) and OVW-JOIN-03 (e.g., CORR-EXAMPLE:12345) after audit disclosed example overlap in original prompts.",
+    "measured_simultaneous_hot_tokens": 10832434,
+    "correct": 2,
+    "total": 2,
+    "warm_bank_calls": 13,
+    "total_bank_calls": 13,
+    "min_warm_cache_pct": 99.983,
+    "max_warm_cache_pct": 99.994,
+    "primes_list_usd": 1.083346,
+    "keepwarms_list_usd": 0.053049,
+    "tasks_list_usd": 0.251226,
+    "per_task": {
+      "OVW-JOIN-01": {
+        "uncued_question_suffix": "Return a comma-separated sorted list of vessel IDs (e.g., VSL-901,VSL-902).",
+        "expected": "VSL-201,VSL-207,VSL-208,VSL-212",
+        "predicted": "VSL-201,VSL-207,VSL-208,VSL-212",
+        "correct": true,
+        "hops": 2,
+        "wall_s": 235.43,
+        "list_usd": 0.116191,
+        "bank_cache_pcts": [
+          99.988,
+          99.988,
+          99.989,
+          99.991,
+          99.99,
+          99.989
+        ]
+      },
+      "OVW-JOIN-03": {
+        "uncued_question_suffix": "exact total? Return strictly as CORRIDOR:AMOUNT (e.g., CORR-EXAMPLE:12345).",
+        "expected": "CORR-EAST:45000",
+        "predicted": "CORR-EAST:45000",
+        "correct": true,
+        "hops": 2,
+        "wall_s": 262.07,
+        "list_usd": 0.135035,
+        "bank_cache_pcts": [
+          99.994,
+          99.994,
+          99.989,
+          99.986,
+          99.983,
+          99.989,
+          99.986
+        ]
+      }
+    }
+  },
+  "by_category": {
+    "cat1_5bank_bridge": {
+      "correct": 3,
+      "total": 3,
+      "accuracy_pct": 100.0
+    },
+    "cat2_5bank_conflict": {
+      "correct": 3,
+      "total": 3,
+      "accuracy_pct": 100.0
+    },
+    "cat3_4way_join": {
+      "correct": 3,
+      "total": 3,
+      "accuracy_pct": 100.0
+    },
+    "cat4_oblique_routing_absence": {
+      "correct": 3,
+      "total": 3,
+      "accuracy_pct": 100.0
+    }
+  },
+  "total_bank_calls": 82,
+  "warm_bank_calls": 78,
+  "cold_bank_calls": 4,
+  "warm_hit_rate_pct": 95.12,
+  "mean_warm_cache_pct": 99.991,
+  "keepwarm_pings_count": 14,
+  "median_wall_s": 231.31,
+  "p90_wall_s": 412.15,
+  "task_only_cost_accounting": {
+    "mean_list_usd": 0.1549,
+    "median_list_usd": 0.1298,
+    "total_task_list_usd": 1.858993,
+    "strict_ge_90pct_all_warm_tasks_count": 8,
+    "strict_ge_90pct_all_warm_median_usd": 0.113779
+  },
+  "complete_recorded_cost_accounting": {
+    "completed_tasks_list_usd": 1.858993,
+    "primes_and_reprimes_list_usd": 1.699038,
+    "keepwarms_list_usd": 0.250471,
+    "complete_recorded_list_usd": 3.808502,
+    "complete_per_completed_task_usd": 0.31738
+  },
+  "mean_list_usd": 0.1549,
+  "median_list_usd": 0.1298,
+  "total_task_list_usd": 1.859,
+  "hop_distribution": {
+    "2": 5,
+    "1": 4,
+    "3": 3
+  },
+  "blackboard_volunteer_telemetry": {
+    "tasks_triggered": 7,
+    "raw_volunteer_packets": 9,
+    "raw_volunteer_abstains": 13,
+    "forwarded_volunteer_responses": 15,
+    "discarded_volunteer_abstains": 7
+  },
+  "per_task": {
+    "OVW-BRIDGE-01": {
+      "category": "cat1_5bank_bridge",
+      "expected": "36000",
+      "predicted": "36000",
+      "correct": true,
+      "hops": 2,
+      "evidence_recall": 1.0,
+      "wall_s": 215.07,
+      "list_usd": 0.11354,
+      "bank_calls_count": 6
+    },
+    "OVW-BRIDGE-02": {
+      "category": "cat1_5bank_bridge",
+      "expected": "80000",
+      "predicted": "80000",
+      "correct": true,
+      "hops": 2,
+      "evidence_recall": 1.0,
+      "wall_s": 242.33,
+      "list_usd": 0.114018,
+      "bank_calls_count": 6
+    },
+    "OVW-BRIDGE-03": {
+      "category": "cat1_5bank_bridge",
+      "expected": "0",
+      "predicted": "0",
+      "correct": true,
+      "hops": 2,
+      "evidence_recall": 1.0,
+      "wall_s": 221.63,
+      "list_usd": 0.113243,
+      "bank_calls_count": 6
+    },
+    "OVW-CONFLICT-01": {
+      "category": "cat2_5bank_conflict",
+      "expected": "SHIP-K19",
+      "predicted": "SHIP-K19",
+      "correct": true,
+      "hops": 1,
+      "evidence_recall": 1.0,
+      "wall_s": 192.64,
+      "list_usd": 0.267949,
+      "bank_calls_count": 6
+    },
+    "OVW-CONFLICT-02": {
+      "category": "cat2_5bank_conflict",
+      "expected": "SHIP-L25",
+      "predicted": "SHIP-L25",
+      "correct": true,
+      "hops": 1,
+      "evidence_recall": 1.0,
+      "wall_s": 186.79,
+      "list_usd": 0.26766,
+      "bank_calls_count": 6
+    },
+    "OVW-CONFLICT-03": {
+      "category": "cat2_5bank_conflict",
+      "expected": "SHIP-T31",
+      "predicted": "SHIP-T31",
+      "correct": true,
+      "hops": 2,
+      "evidence_recall": 1.0,
+      "wall_s": 290.55,
+      "list_usd": 0.11277,
+      "bank_calls_count": 7
+    },
+    "OVW-JOIN-01": {
+      "category": "cat3_4way_join",
+      "expected": "VSL-201,VSL-207,VSL-208,VSL-212",
+      "predicted": "VSL-201,VSL-207,VSL-208,VSL-212",
+      "correct": true,
+      "hops": 1,
+      "evidence_recall": 1.0,
+      "wall_s": 194.71,
+      "list_usd": 0.095878,
+      "bank_calls_count": 5
+    },
+    "OVW-JOIN-02": {
+      "category": "cat3_4way_join",
+      "expected": "81000",
+      "predicted": "81000",
+      "correct": true,
+      "hops": 3,
+      "evidence_recall": 1.0,
+      "wall_s": 590.17,
+      "list_usd": 0.196052,
+      "bank_calls_count": 9
+    },
+    "OVW-JOIN-03": {
+      "category": "cat3_4way_join",
+      "expected": "CORR-EAST:45000",
+      "predicted": "CORR-EAST:45000",
+      "correct": true,
+      "hops": 3,
+      "evidence_recall": 1.0,
+      "wall_s": 412.15,
+      "list_usd": 0.175386,
+      "bank_calls_count": 9
+    },
+    "OVW-ROUTE-01": {
+      "category": "cat4_oblique_routing_absence",
+      "expected": "15300",
+      "predicted": "15300",
+      "correct": true,
+      "hops": 2,
+      "evidence_recall": 1.0,
+      "wall_s": 241.0,
+      "list_usd": 0.145695,
+      "bank_calls_count": 8
+    },
+    "OVW-ROUTE-02": {
+      "category": "cat4_oblique_routing_absence",
+      "expected": "630",
+      "predicted": "630",
+      "correct": true,
+      "hops": 3,
+      "evidence_recall": 1.0,
+      "wall_s": 281.54,
+      "list_usd": 0.145595,
+      "bank_calls_count": 8
+    },
+    "OVW-ROUTE-03": {
+      "category": "cat4_oblique_routing_absence",
+      "expected": "NONE_FOUND",
+      "predicted": "NONE_FOUND",
+      "correct": true,
+      "hops": 1,
+      "evidence_recall": 0.5,
+      "wall_s": 192.74,
+      "list_usd": 0.111207,
+      "bank_calls_count": 6
+    }
+  }
+}

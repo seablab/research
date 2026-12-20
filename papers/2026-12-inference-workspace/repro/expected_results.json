@@ -1,0 +1,93 @@
+{
+  "cloud_and_hybrid_receipts": {
+    "exp_c_cloud_tasks": 207,
+    "exp_c_cloud_token_reuse": 0.820703,
+    "local_hybrid_moe_native_W": 262144,
+    "paper1_total_metered_plus_reconstructed_usd": "4.116950",
+    "subq_4stream_sweep_cache_pct": 99.9962,
+    "subq_4stream_sweep_cached_tokens": 12939392,
+    "subq_4stream_sweep_prompt_tokens": 12939888,
+    "subq_k12_slots_verified": 12
+  },
+  "equations": {
+    "alpha_0.0_multiplier": 32.75,
+    "alpha_0.1_multiplier": 7.844311,
+    "dense_to_hybrid_kv_ratio": 12.8,
+    "idle_break_even_min": {
+      "gpt56_0.10": 349.0,
+      "gpt6_0.05": 697.0,
+      "subq_5m": 39.0
+    },
+    "k_trim": {
+      "r0.05_N300k_M250k": 18,
+      "r0.05_N500k_M250k": 9,
+      "r0.10_N300k_M250k": 9,
+      "r0.10_N500k_M250k": 4
+    },
+    "kv_bytes_per_token": {
+      "dense_bf16": 262144,
+      "dense_fp8": 131072,
+      "hybrid_moe_bf16": 20480
+    }
+  },
+  "gate_a_local_dense_gpu": {
+    "all_conditions_median": {
+      "all_cells": 51,
+      "all_correct": 50,
+      "known_exact": 15,
+      "known_misses": 1,
+      "max_mae": 0.0625,
+      "min_mae": 0.0625,
+      "n": 16,
+      "primary_cells": 46,
+      "primary_correct": 45
+    },
+    "all_conditions_p95": {
+      "all_cells": 51,
+      "all_correct": 46,
+      "known_exact": 13,
+      "known_misses": 3,
+      "max_mae": 0.3125,
+      "min_mae": 0.3125,
+      "n": 16,
+      "primary_cells": 46,
+      "primary_correct": 43
+    },
+    "attempts_by_lane": {
+      "d1": 1376,
+      "d2": 1773,
+      "d2_followup": 70
+    },
+    "attempts_rescanned": 3219,
+    "d1_M_pool_tokens": 231424,
+    "d2_M_pool_tokens": 452608,
+    "fp8_native_window_multiplier": 11.05,
+    "fp8_pool_multiplier": 1.955752,
+    "prospective_walls_median": {
+      "correct_walls": 16,
+      "exact_k": 15,
+      "mae": 0.0625
+    },
+    "prospective_walls_p95": {
+      "correct_walls": 16,
+      "exact_k": 13,
+      "mae": 0.3125
+    }
+  },
+  "gate_b_causal_refresh": {
+    "causal_savings_vs_passive_pct": 32.3807,
+    "foreground_hits": {
+      "causal_online": "76/76",
+      "fixed_25m": "76/76",
+      "passive": "70/76"
+    },
+    "foreground_tasks": 144,
+    "primes": 15,
+    "total_metered_usd": "1.014612010",
+    "warmer_reduction_pct": 72.0,
+    "warmers_by_policy": {
+      "causal_online": 7,
+      "fixed_25m": 25
+    }
+  }
+}

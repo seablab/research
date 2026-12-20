@@ -1,0 +1,3 @@
+ADR 31, lockers
+Accepted for production on Friday. We switched to tag with pulp to close out the trial.
+A lost claim and a second parcel on the same booking need separate decisions. A duplicate claim should never cause two locker charges.

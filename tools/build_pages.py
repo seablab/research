@@ -1142,6 +1142,26 @@ def build_paper_page(
                 f'<a href="/research/{html.escape(cslug)}/">{html.escape(cmeta["title"])}</a>'
             )
 
+    repro_url = meta.get("repro_url", "")
+    brief_file = meta.get("brief_file", "BRIEF.md")
+    has_brief = (paper_dir / brief_file).is_file()
+    brief_url = f"/research/{slug}/brief/" if has_brief else ""
+    if has_brief:
+        build_brief_page(paper_dir, meta, repro_url, out_dir)
+
+    brief_tool_html = f'\n      <a href="brief/">{ICON_READ} 1-Page Brief</a>' if has_brief else ""
+    repro_tool_html = (
+        f'\n      <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Code &amp; Repro</a>'
+        if repro_url
+        else ""
+    )
+    aside_brief_html = '\n        <a href="brief/">1-Page Brief</a>' if has_brief else ""
+    aside_repro_html = (
+        f'\n        <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">Code &amp; Repro</a>'
+        if repro_url
+        else ""
+    )
+
     page_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1180,7 +1200,7 @@ def build_paper_page(
     <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
     <div class="tools">
-      <a href="{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>
+      <a href="{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{brief_tool_html}{repro_tool_html}
       <button type="button" class="citebutton" data-cite>{ICON_CITE} Cite</button>
       <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
     </div>
@@ -1190,7 +1210,7 @@ def build_paper_page(
       <h2>Contents</h2>
       <nav aria-label="Contents">{toc_html}</nav>
       <div class="aside-links">
-        <a href="#top">Back to title</a>
+        <a href="#top">Back to title</a>{aside_brief_html}{aside_repro_html}
         <a href="/research/">All research</a>
         <a href="/tornus/">Tornus</a>
       </div>
@@ -1254,11 +1274,105 @@ def build_paper_page(
         "title": meta["title"],
         "subtitle": meta["subtitle"],
         "url": f"/research/{slug}/",
+        "brief_url": brief_url,
+        "repro_url": repro_url,
         "pdf_url": f"/research/{slug}/{meta['pdf_file']}",
         "pdf_file": meta["pdf_file"],
         "doi_url": meta["doi_url"],
         "order": meta.get("order", 99),
     }
+
+
+def build_brief_page(
+    paper_dir: Path,
+    meta: Dict[str, Any],
+    repro_url: str,
+    out_dir: Path,
+) -> None:
+    """Render a paper's 1-page forwardable technical brief (BRIEF.md) at /research/<slug>/brief/."""
+    slug = meta["slug"]
+    brief_path = paper_dir / meta.get("brief_file", "BRIEF.md")
+    raw_md = brief_path.read_text(encoding="utf-8")
+    # Strip the top Markdown title/meta block up to the first H2 heading
+    m_h2 = re.search(r"(?m)^##\s+", raw_md)
+    body_md = raw_md[m_h2.start() :] if m_h2 else raw_md
+    body_html, toc = parse_paper_markdown(body_md, {})
+    toc_html = render_toc_links(toc)
+
+    brief_dir = out_dir / slug / "brief"
+    brief_dir.mkdir(parents=True, exist_ok=True)
+    canonical_url = f"{PAGES_BASE}/{slug}/brief/"
+    repro_tool = (
+        f'\n      <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Code &amp; Repro</a>'
+        if repro_url
+        else ""
+    )
+    brief_desc = f"One-page technical brief and reproduction guide for {meta['title']} ({meta['paper_number']})."
+
+    brief_html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Brief: {html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<meta name="description" content="{html.escape(brief_desc)}">
+<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="Technical Brief: {html.escape(meta['full_title'])}">
+<meta property="og:description" content="{html.escape(brief_desc)}">
+<meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Technical Brief: {html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:description" content="{html.escape(brief_desc)}">
+<link rel="stylesheet" href="../../assets/seabrook.css">
+<link rel="stylesheet" href="../../assets/site.css">
+{FAVICON_LINK}
+</head>
+<body id="top">
+<a class="skip" href="#fulltext">Skip to content</a>
+{render_site_header("research")}
+<main class="frame" id="{html.escape(slug)}-brief">
+  <header class="paper-title">
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['paper_number'])}</a><span class="slash">/</span>1-Page Technical Brief</div>
+    <h1>{html.escape(meta['title'])}<span class="visuallyhidden">:</span></h1>
+    <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
+    <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
+    <div class="tools">
+      <a href="../">{ICON_READ} Full paper</a>
+      <a href="../{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{repro_tool}
+      <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
+    </div>
+  </header>
+  <div class="readgrid">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Contents">{toc_html}</nav>
+      <div class="aside-links">
+        <a href="../">Read full paper</a>
+        <a href="/research/">All research</a>
+        <a href="/tornus/">Tornus</a>
+      </div>
+    </aside>
+    <details class="mobile-toc">
+      <summary>{ICON_TOC} Contents</summary>
+      <nav aria-label="Contents">{toc_html}</nav>
+    </details>
+    <article id="fulltext" aria-label="Technical Brief: {html.escape(meta['title'])}">
+{body_html}
+    </article>
+  </div>
+</main>
+{render_site_footer("Back to title")}
+<dialog id="zoom" aria-label="Expanded view">
+  <div class="modal-title"><h2>Expanded view</h2><button aria-label="Close" type="button" data-close>{ICON_CLOSE}</button></div>
+  <div id="expanded"></div>
+</dialog>
+<script src="../../assets/reader.js"></script>
+</body>
+</html>
+"""
+    (brief_dir / "index.html").write_text(brief_html, encoding="utf-8")
 
 
 def build_redirect_page(alias_dir: Path, canonical_abs: str, rel_target: str, title: str) -> None:
@@ -1423,8 +1537,20 @@ def render_bibliography_entries(entries: List[Dict[str, Any]], indent: str = "  
     blocks: List[str] = []
     for e in entries:
         if e["kind"] == "paper":
+            extra_links = []
+            if e.get("brief_url"):
+                extra_links.append(
+                    f'{indent}  <a href="{html.escape(e["brief_url"], quote=True)}" '
+                    f'aria-label="One-page brief for {html.escape(e["title"])}">Brief</a>'
+                )
+            if e.get("repro_url"):
+                extra_links.append(
+                    f'{indent}  <a href="{html.escape(e["repro_url"], quote=True)}" '
+                    f'aria-label="Reproduction code and data for {html.escape(e["title"])}">Repro</a>'
+                )
+            extra_block = ("\n" + "\n".join(extra_links)) if extra_links else ""
             links_html = (
-                f'{indent}  <a href="{html.escape(e["url"], quote=True)}">{ICON_READ} Read</a>\n'
+                f'{indent}  <a href="{html.escape(e["url"], quote=True)}">{ICON_READ} Read</a>{extra_block}\n'
                 f'{indent}  <a href="{html.escape(e["pdf_url"], quote=True)}" '
                 f'download="{html.escape(e["pdf_file"], quote=True)}" '
                 f'aria-label="Download PDF of {html.escape(e["title"])}">{ICON_PDF} PDF</a>\n'
@@ -1524,6 +1650,8 @@ def build_research_sitemap(entries: List[Dict[str, Any]], out_dir: Path) -> None
         lm = e["date"] if re.match(r"^\d{4}-\d{2}-\d{2}$", e.get("date", "")) else None
         urls.append((f"{SITE_ORIGIN}{e['url']}", lm))
         if e["kind"] == "paper":
+            if e.get("brief_url"):
+                urls.append((f"{SITE_ORIGIN}{e['brief_url']}", lm))
             urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
     (out_dir / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")
 
@@ -1550,6 +1678,8 @@ def sync_hub_homepage(hub_index: Path, entries: List[Dict[str, Any]]) -> None:
         lm = e["date"] if re.match(r"^\d{4}-\d{2}-\d{2}$", e.get("date", "")) else None
         urls.append((f"{SITE_ORIGIN}{e['url']}", lm))
         if e["kind"] == "paper":
+            if e.get("brief_url"):
+                urls.append((f"{SITE_ORIGIN}{e['brief_url']}", lm))
             urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
     urls.append((f"{SITE_ORIGIN}/tornus/", None))
     (hub_index.parent / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")

@@ -1,0 +1,50 @@
+[
+  {
+    "service": "caption",
+    "writer": [
+      "swift",
+      "lark"
+    ],
+    "recovery": [
+      "south",
+      "north"
+    ],
+    "module": "cues.py"
+  },
+  {
+    "service": "licence",
+    "writer": [
+      "folio",
+      "leaf"
+    ],
+    "recovery": [
+      "grey",
+      "blue"
+    ],
+    "module": "rights.py"
+  },
+  {
+    "service": "mix",
+    "writer": [
+      "busA",
+      "busB"
+    ],
+    "recovery": [
+      "loop",
+      "tape"
+    ],
+    "module": "stems.py"
+  },
+  {
+    "service": "royalty",
+    "writer": [
+      "river",
+      "lake"
+    ],
+    "recovery": [
+      "coda",
+      "verse"
+    ],
+    "module": "splits.py"
+  }
+]

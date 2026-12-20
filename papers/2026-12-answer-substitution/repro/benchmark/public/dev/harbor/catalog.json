@@ -1,0 +1,50 @@
+[
+  {
+    "service": "quay",
+    "writer": [
+      "port",
+      "starboard"
+    ],
+    "recovery": [
+      "linen",
+      "tar"
+    ],
+    "module": "dock.py"
+  },
+  {
+    "service": "bond",
+    "writer": [
+      "brass",
+      "steel"
+    ],
+    "recovery": [
+      "amber",
+      "green"
+    ],
+    "module": "seals.py"
+  },
+  {
+    "service": "reefer",
+    "writer": [
+      "chalk",
+      "wax"
+    ],
+    "recovery": [
+      "piano",
+      "forte"
+    ],
+    "module": "cooling.py"
+  },
+  {
+    "service": "yard",
+    "writer": [
+      "cedar",
+      "pine"
+    ],
+    "recovery": [
+      "wide",
+      "thin"
+    ],
+    "module": "gantry.py"
+  }
+]

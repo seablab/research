@@ -1,0 +1,339 @@
+{
+  "backbone_model": "openai/gpt-6.1-terra",
+  "blind_adjudication_panel": {
+    "judges": {
+      "gemini": {
+        "label": "Google Gemini 4 Carbon",
+        "max_tokens": 8192,
+        "model": "google/gemini-4-carbon",
+        "seed": "gd-blind-gemini-20261218-b2"
+      },
+      "grok": {
+        "fallback_max_tokens": 24576,
+        "fallback_model": "deepseek/deepseek-v4-pro-0813",
+        "label": "xAI Grok 4.7",
+        "max_tokens": 8192,
+        "model": "x-ai/grok-4.7",
+        "seed": "gd-blind-grok-20261218-c3"
+      },
+      "terra": {
+        "label": "OpenAI GPT-6.1 Terra",
+        "max_tokens": 8192,
+        "model": "openai/gpt-6.1-terra",
+        "seed": "gd-blind-terra-20261218-a1"
+      }
+    },
+    "panel_rule": "Strict 2-of-3 majority across independent frontier model families",
+    "rubric": "Study 3 v3 REVIEWS['first'] full-section binary KEEP/DROP"
+  },
+  "budget_policy": {
+    "accounting": "Experiment-local per-request Decimal pre-reservation and post-call metered usage journal",
+    "hard_cap_usd": "24.00",
+    "remote_only_no_fallback": true,
+    "soft_dispatch_stop_usd": "22.00",
+    "zero_anthropic": true,
+    "zero_local_gpu": true
+  },
+  "canaries_summary_sha256": "1e85c2e066151598bc2a555ef885c6e66d41c1649d3c5908926c4e0be1b58d41",
+  "code_sha256": {
+    "adjudicate_blind.py": "9d815788a093095d49d905771528f67d5bf7103029177ddf70dd7428b61993c6",
+    "benchmark_gate_d.py": "f925a80a7b70a6d6e188912c4568eec1a31abbf69f86511f94fea448c6890bc9",
+    "canary_check.py": "c8133ad5fcd921c6c35f0ef71fdc771e72932a338c82d96e530653adfa80e8d5",
+    "corpus_gate_d.py": "adcdaa2fae6e99e9c075b4ae45ef9ec47d8351e6e70af45bfca60c81a97bff4d",
+    "gateway_live.py": "09b38d710548c9354b740d34f7fe6d48f83a82a942937d23f766bf7d6666088e",
+    "privacy.py": "744b7d00ddba0b9890225dac7dd41967242871a78f3b564aafa72ed0e09ed3fc",
+    "run_gate_d.py": "a12435531bbc903dc27eeabcfd5e95b179b3b74c2c26f94f88b3fe18915034c2",
+    "sandbox_worker.py": "dcd020458b6a46bf4acf90749cd165d2a7983f9431b8bdbd5d00b70f801e5201",
+    "scorecard_builder.py": "fc796d98766350c53e5cd4fb662fb346679ab4d8c45923ecdcb7b008a425234a",
+    "search_agent.py": "66ea77903298219c7fabf30d73054d6352d56f540545c1f1555634ea85426db0",
+    "search_workspace.py": "7040465218596c5c409b7b43220f063ad213f2abb3257a0315593ee4f9cfde9d",
+    "spxf_cascade.py": "ca2339df00c874b6485e0072da2c1fe8506b6822fcc56cb87c24662a8ce4c793",
+    "stats_offline.py": "528309f51d48a2182f5c9a73bd7bf6da207aced2d7d2a85dd4e68a3c737034f0"
+  },
+  "experiment_id": "paper2_gate_d_mixed_cascade_v1",
+  "frozen_at_unix": 1797583253.834,
+  "ground_truth_unit_tests": {
+    "ground_truth_manifest_sha256": "f1bd4e61927e8da4e5f2f360cd3b4fbfeae68aa757ba95ce704da7cfcd6a4c19",
+    "passed": true
+  },
+  "pinned_corpus": {
+    "banks": 19,
+    "canonical_sections": 7183,
+    "corpus_version_sha256": "03521c19e2254e550bbd0bd6d42d634064c3a1e4515626322832590035cf4c74",
+    "documents": 142,
+    "errata_records": 511,
+    "metadata_sha256": {
+      "errata.json": "1c3c53210a0709c0515580d9958e8803e4503f40dfb55d8dcf921fdef4d5e89b",
+      "inventory.json": "f3dd9d77cc6c29970f90347825bf7578f3051faea3493a5e00a7aa7be62ca55f",
+      "o200k_base.tiktoken": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+      "questions.json": "0655cf6daab24fb6ecd9c55881bd43ddbe929dfb1858aca044940bc31c05c372",
+      "rfc-index.xml": "d0c01385e6e05c19a412b4540e478347b523ddb8461aedc593d2253d5b090ab5",
+      "sections.json": "214e18875318728f7d3fe41473112aa5fefc63eab972ba882f3775760e9afb96"
+    },
+    "source_study": "studies/2026-12-staged-prefix-fusion/receipts_v2/exp_wild_rfc_cross_family_audit",
+    "total_o200k_tokens": 2752693
+  },
+  "protocol_self_digest_input_sha256": "0a90a1d0f9cd1939c9d395c67911dfb2be2824b9f336a6e356b3b334b302dc95",
+  "salts": {
+    "cold_U01": "f5d0bba96abc5274594f902b",
+    "cold_U21": "411fed9c3f1d48db4383ea3f",
+    "search_low": "525659dd8b6f69a7f9ad64fb",
+    "search_med": "5808bf6a78b56e3f9a977387",
+    "unified_resident": "31cdc1f97d7ea07292d6f97a"
+  },
+  "systems_under_test": {
+    "Python_Search_Terra": "Full 36-query unlabeled stream on audited 40-turn Python+search agent (reasoning_effort='low') with matching Direct Compact batch verification on section audits",
+    "Python_Search_Terra_Med": "Stratified 12-query sensitivity slice (4 L + 4 S + 4 A) with reasoning_effort='medium'",
+    "Stateless_MapReduce_Terra": "Non-resident per-query cold 19-partition map-reduce evaluated on the preregistered 12-query stratified slice (live ephemeral-salt cold 19-bank measurements across L/S/A + exact metered-token cold-rate evaluation across all 12 slice queries and 36-query projection)",
+    "Unified_SPxF_5Stage": "Full 36-query unlabeled shuffled stream (Stages 1 -> 2 -> 3A -> 4 [Topology D Direct Compact] -> 5)",
+    "Unstaged_AlwaysWarm_SPxF": "Full 36-query stage-routing ablation (all 36 queries routed through resident 19-bank Stage 4 + Direct Compact; cold start on U01, warm reuse across U02..U36)"
+  },
+  "title": "Unified 5-Stage SPxF Cascade Evaluation on a Mixed 36-Query Workload Over the 2.75M-Token RFC Estate",
+  "workload": {
+    "cold_calibration_3_by_stratum": {
+      "A": "U08",
+      "L": "U01",
+      "S": "U21"
+    },
+    "shuffle_seed": "spxf-paper2-gate-d-36q-stream-v1",
+    "slice_12_seed": "spxf-paper2-gate-d-12q-slice-v1",
+    "strata_sizes": {
+      "A": 12,
+      "L": 12,
+      "S": 12
+    },
+    "stratified_12_stream_ids": [
+      "U01",
+      "U08",
+      "U15",
+      "U18",
+      "U20",
+      "U21",
+      "U22",
+      "U26",
+      "U28",
+      "U30",
+      "U35",
+      "U36"
+    ],
+    "total_queries": 36,
+    "unlabeled_stream": [
+      {
+        "prompt": "In DANE TLSA resource records (RFC 6698), what integer value of the one-octet selector field specifies SubjectPublicKeyInfo (the DER-encoded binary structure as defined in RFC 5280)? Return only the single integer.",
+        "prompt_sha256": "d103cc7b8d8d9f6e204afefd4ce7d82d7fbfdd8cb6057a8a27bcd45629d013ee",
+        "stream_id": "U01",
+        "stream_pos": 1
+      },
+      {
+        "prompt": "In QUIC v1 (RFC 9000), for the max_udp_payload_size (0x03) transport parameter, what is its default integer value and what is the minimum valid integer value (below which values are invalid)? Return only <default>,<minimum> as two comma-separated integers with no spaces.",
+        "prompt_sha256": "ae9964aebfe1f993f1d88308a866963bdf30b0ec9ee200b800ebda80fabc63fa",
+        "stream_id": "U02",
+        "stream_pos": 2
+      },
+      {
+        "prompt": "In EAP-TLS 1.3 (RFC 9190), what exact single-byte hexadecimal application data value does the EAP-TLS server send inside an encrypted TLS record as a protected success result indication after processing the client Finished and sending its last handshake message? Return only the hexadecimal byte with 0x prefix (e.g., 0xff).",
+        "prompt_sha256": "7a27948a0504f368c27f608e496c764e29e07e974773533a2296bb7978a643b3",
+        "stream_id": "U03",
+        "stream_pos": 3
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nFreshness windows and staleness rejection for revocation and transparency assertions\nInclude\nIdentify an explicit check on timestamps, thisUpdate/nextUpdate bounds, maximum age, or merge-delay deadlines of an OCSP response, CRL, stapled status assertion, or Certificate Transparency Signed Tree Head/SCT, paired with a concrete rejection, non-reliance, or audit failure outcome when stale or future-dated.\nExclude\nExclude TLS session-ticket anti-replay clock-skew checks, ordinary X.509 certificate notBefore/notAfter validity checks unrelated to revocation or transparency status assertions, and bare timestamp syntax definitions with no freshness enforcement rule.",
+        "prompt_sha256": "98cb917f1dd856b51448a6d1a2b0661f9c29127805484930dd926bc77eff982d",
+        "stream_id": "U04",
+        "stream_pos": 4
+      },
+      {
+        "prompt": "Among the 142 corpus RFCs, list in ascending numeric order all RFC#### identifiers of documents that update RFC5280 according to rfc-index.xml. Return only a comma-separated list of RFC#### identifiers with no spaces.",
+        "prompt_sha256": "9cd1a188cf6b22fa1380876f0d3b52453e99b87782aedb6ed6db905eba0233b7",
+        "stream_id": "U05",
+        "stream_pos": 5
+      },
+      {
+        "prompt": "Across all 142 documents in the RFC corpus, which single RFC has the largest number of Verified Technical errata in errata.json, and what is that exact count? Return only RFC####:<count> with no spaces (e.g., RFC5000:4).",
+        "prompt_sha256": "c5a254b4db8368f39bcc70d3486bf6befd320414adface66ff99717c7138573a",
+        "stream_id": "U06",
+        "stream_pos": 6
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nIdempotency and side-effect safety gates for request retry\nInclude\nIdentify a rule governing whether a client, sender, or intermediary is permitted or forbidden to automatically retry, repeat, or replay an application request or protocol operation after a failure, disconnection, or ambiguous outcome, expressly conditioned on method idempotency, safety from unintended side effects, or an explicit peer retry-safety guarantee.\nExclude\nExclude transport-layer packet retransmission for lost datagrams or segments without an application idempotency or side-effect condition, receiver-side duplicate suppression windows, and congestion or rate-limit backoff delays that do not decide whether re-execution itself is safe.",
+        "prompt_sha256": "a045f4dc9951d720a6407cbf91bff692cf886a2cf2b627297818839b0f31a8c0",
+        "stream_id": "U07",
+        "stream_pos": 7
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nCongestion, rate-limit, and peer-overload backoff triggers\nInclude\nIdentify a concrete sender or client action that reduces transmission rate or congestion window, multiplies or increases retransmission/polling delay, or pauses requests until a signaled Retry-After or backoff interval elapses in response to packet loss, congestion signals, rate limiting, or server overload.\nExclude\nExclude pre-authentication anti-amplification byte limits designed against spoofed denial-of-service sources, fixed one-time initial timers with no backoff or rate reduction on overload/loss, and flow-control buffer size advertisements that do not prescribe a backoff or rate-reduction response.",
+        "prompt_sha256": "35f2d5201cf066f3116399c6e3a28b671f4b2ce6805c1c1e5bf7d0c02d98c351",
+        "stream_id": "U08",
+        "stream_pos": 8
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus produced by the 'acme' working group (wg_acronym = 'acme'), which Verified Technical errata relax a MUST constraint on a field or status in their corrected text by adding an 'or \"invalid\"' or 'or false' alternative (excluding JWS POST request framing prose, ABNF certchain repetition edits, CDDL regexp backslash escaping, JWK leading-zero prose, and JSON challenge array examples)? Return only the matching EID-#### identifiers as a comma-separated list in ascending numeric order.",
+        "prompt_sha256": "54573e3d213b54477aca8ade2e7d5741396c00bff9c3eeec945a6ab053abeeb0",
+        "stream_id": "U09",
+        "stream_pos": 9
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nDeadlock and circular-wait prevention in multiplexed or dependent streams\nInclude\nIdentify an explicit protocol design rule or implementation obligation—such as reserving unblocked flow-control or decoder credit, avoiding blocking control/encoder streams on dependent request streams, or ordering resource release—that the block expressly links to preventing deadlock, circular dependency, or indefinite progress stall.\nExclude\nExclude generic idle or keep-alive timeouts, congestion-window pacing, head-of-line latency discussions that describe performance degradation without a deadlock prevention rule, and fatal framing errors.",
+        "prompt_sha256": "88c26bd477ef2a8f3569736cc04c8f7987e6b8ac91f7fe8b20cc8cc4f72a9328",
+        "stream_id": "U10",
+        "stream_pos": 10
+      },
+      {
+        "prompt": "In DTLS 1.3 (RFC 9147), for AEAD_AES_128_GCM, AEAD_AES_256_GCM, and AEAD_CHACHA20_POLY1305, what is the exact upper limit (expressed in power-of-two notation 2^x) on the number of records or packets that may fail authentication with the same key before the endpoint cannot authenticate more? Return only the exact power-of-two expression (e.g., 2^16).",
+        "prompt_sha256": "a269868971ec6eec34c41a83f07d9db57b373a7ccc9a9dca45919f9d9dbb43b2",
+        "stream_id": "U11",
+        "stream_pos": 11
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nAuthorized key-usage, purpose, and constraint checks in credential verification\nInclude\nIdentify a concrete validation rule requiring a relying party to verify that a certificate, public key, or issuer chain satisfies an explicit KeyUsage bit, ExtendedKeyUsage purpose, BasicConstraints CA/pathLen limit, NameConstraints subtree, or CAA issuer authorization property for the specific role or operation.\nExclude\nExclude cryptographic algorithm deprecation, signature math verification alone without a usage/purpose or authority-scope check, revocation or OCSP freshness checks, and certificate enrollment syntax that states no relying-party verification rule.",
+        "prompt_sha256": "8a9a5c270c3b8c92e82c96db1f360ac7cab84200ec75ddb1b2670b81db561f13",
+        "stream_id": "U12",
+        "stream_pos": 12
+      },
+      {
+        "prompt": "In TLS Fallback Signaling Cipher Suite Value (RFC 7507), what exact two-byte hexadecimal value is assigned to TLS_FALLBACK_SCSV? Return only the two comma-separated hex bytes with 0x prefixes and no spaces (e.g., 0x12,0x34).",
+        "prompt_sha256": "dc944e48a9b4d228b2c14d86486f9be06ae1166c4661da92aa688d12335d8378",
+        "stream_id": "U13",
+        "stream_pos": 13
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nCanonicalization and syntactic normalization before comparison or signing\nInclude\nIdentify an explicit transformation rule—such as ASCII case folding, Unicode or punycode normalization, DER or canonical JSON/base64 serialization, whitespace trimming, or path/trailing-dot normalization—that must be applied to an identifier, field, or structure prior to equality comparison, name matching, thumbprint computation, or cryptographic signing/hashing.\nExclude\nExclude general wire-format encoding grammars where only one format exists without a pre-comparison or pre-hash normalization step, packet padding rules, and rejection of malformed syntax without transforming inputs into a canonical form.",
+        "prompt_sha256": "8ecd624a9f8e4b6116cde04d35d910a2cf7dde6c9c1728b89beb09343b903084",
+        "stream_id": "U14",
+        "stream_pos": 14
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nActive downgrade and negotiation-rollback detection\nInclude\nIdentify a concrete in-band signal, random-field sentinel, special cipher-suite indicator, transcript coverage of offered options, or explicit verification check designed to detect active tampering or man-in-the-middle interference that forces peers onto an older protocol version or weaker negotiated choice, together with the required rejection or alert behavior.\nExclude\nExclude routine version negotiation with compliant peers, retirement or deprecation of legacy algorithms without an active downgrade-detection signal, middlebox compatibility workarounds, and generic handshake MAC coverage that is not expressly linked in this block to preventing version or parameter downgrade.",
+        "prompt_sha256": "2a328b05e801c76554e94c5bc574acd6eb01d50c4976a31265ad649c54b09485",
+        "stream_id": "U15",
+        "stream_pos": 15
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus produced by the 'emu' working group (wg_acronym = 'emu' in rfc-index.xml), list in ascending numeric order all EID-#### identifiers of errata whose status is 'Verified' and type is 'Technical'. Return only a comma-separated list of EID-#### identifiers with no spaces.",
+        "prompt_sha256": "74cda1e7457125efee040d7d5c24adb44c2f951d06c17850b55e03a950d2ad5c",
+        "stream_id": "U16",
+        "stream_pos": 16
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nSymmetric key usage limits, sequence-number exhaustion, and rekeying\nInclude\nIdentify a concrete limit on the number of bytes, packets, records, frames, or sequence numbers protected under a single symmetric key or epoch, together with the required key update, rekeying, or connection-termination action before confidentiality, integrity, or nonce uniqueness degrades.\nExclude\nExclude initial handshake key establishment, public-key certificate expiration dates, anti-replay ticket lifetimes, and failed-authentication attempt counters that do not bound total encryption volume or sequence-number wrap-around.",
+        "prompt_sha256": "91fad306c49e0350157be5ec11abc7daffb15e2a7bfc499f03b3bafd5b4de825",
+        "stream_id": "U17",
+        "stream_pos": 17
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nCross-layer cryptographic channel and exported context binding\nInclude\nIdentify a concrete mechanism that cryptographically binds an underlying TLS or transport session—via exported keying material, unique channel-binding tokens, session hashes, or bound outer identifiers—into an upper-layer authentication protocol, token, or application exchange so credentials or assertions cannot be relayed across distinct secure channels.\nExclude\nExclude standard single-layer record encryption, server certificate hostname verification alone, ordinary key derivation for the same TLS/QUIC record layer itself, and bearer tokens that carry no cryptographic binding to the underlying channel.",
+        "prompt_sha256": "18cbc1ef1796c4dd5b6d53ade78a9eca7ee20c67784ca550a3da8a13caf2ae28",
+        "stream_id": "U18",
+        "stream_pos": 18
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus published in year 2018 or later (pub_year >= 2018 in rfc-index.xml), how many errata records in errata.json have type 'Technical' and status 'Rejected'? Return only the single integer.",
+        "prompt_sha256": "9ff19bac8a37c97f31e6c0ee7872887b4d24ee30123dc7d2f1e3f75b67a5b7f5",
+        "stream_id": "U19",
+        "stream_pos": 19
+      },
+      {
+        "prompt": "In JSON Web Algorithms (RFC 7518, Section 5.3), when performing JWE Content Encryption with AES GCM (A128GCM, A192GCM, A256GCM), what exact Initialization Vector (IV) size in bits is REQUIRED and what exact Authentication Tag output size in bits MUST be requested? Return only <iv_bits>,<tag_bits> as two comma-separated integers with no spaces.",
+        "prompt_sha256": "92b379f4d2d9556c019762878770237b54b793d1e465ea058be495306e0022b8",
+        "stream_id": "U20",
+        "stream_pos": 20
+      },
+      {
+        "prompt": "Among the 142 corpus RFCs, list in ascending numeric order all RFC#### identifiers of documents that are obsoleted by at least one other RFC inside this 142-RFC corpus and have at least 3 Verified Technical errata. Return only a comma-separated list of RFC#### identifiers with no spaces.",
+        "prompt_sha256": "849fcad0cb44fda4304a571fb9ee09d1d3a46c9a9e60d7e18dbfe8c3f14d4db6",
+        "stream_id": "U21",
+        "stream_pos": 21
+      },
+      {
+        "prompt": "In QPACK for HTTP/3 (RFC 9204), what hexadecimal error code value is assigned to QPACK_ENCODER_STREAM_ERROR? Return only the hexadecimal constant with 0x prefix (e.g., 0x0100).",
+        "prompt_sha256": "4122da73a6dfd4b943be9b166f07162cf5ac343b4cf18bcbd8bd159756bd2473",
+        "stream_id": "U22",
+        "stream_pos": 22
+      },
+      {
+        "prompt": "According to Verified Technical erratum EID-7138 on RFC 9110 (HTTP Semantics, Section 12.5.1, Table 5), what corrected decimal Quality Value is associated with media type 'text/html;level=3' (replacing the erroneous 0.7)? Return only the exact decimal number.",
+        "prompt_sha256": "05752a52d02b893623bc940d7dd2b85c7d12c757607b69e4273465df0374450c",
+        "stream_id": "U23",
+        "stream_pos": 23
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus produced by the 'lamps' working group (wg_acronym = 'lamps'), which Verified Technical errata explicitly change a field requirement keyword from REQUIRED to RECOMMENDED in their corrected text (rather than fixing ASN.1 version identifiers, integer values, section references, or recipient-identifier comments)? Return only the matching EID-#### identifier(s) as a comma-separated list in ascending numeric order.",
+        "prompt_sha256": "be5959546eb23171185080dd5d9d9b4fdf91ff144c2d6942d6987cb238c930ab",
+        "stream_id": "U24",
+        "stream_pos": 24
+      },
+      {
+        "prompt": "In HTTP/2 (RFC 9113), what is the maximum allowed value in octets for the SETTINGS_MAX_FRAME_SIZE (0x05) setting? Return only the exact decimal integer without commas.",
+        "prompt_sha256": "f5cf62332f513d272d376bd54bde6049b3b3009fe4b7bf1eda21715806209a91",
+        "stream_id": "U25",
+        "stream_pos": 25
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nFatal rejection of ambiguous message framing and conflicting length indicators\nInclude\nIdentify an explicit rule requiring a recipient or intermediary to reject a message or terminate a connection when framing metadata is ambiguous or inconsistent—such as Transfer-Encoding combined with Content-Length, multiple differing Content-Length values, payload length mismatching declared frame/chunk boundaries, or whitespace/syntax in header names that enables request smuggling or parser disagreement.\nExclude\nExclude nonfatal ignoring of unknown extensions or frames, ordinary single-field value range checks unrelated to message boundary or length consistency, and cryptographic MAC failures.",
+        "prompt_sha256": "a959f82bf61bcaf5d705cc24b9508d6fa3429eaec735b04911de25f2c6f79270",
+        "stream_id": "U26",
+        "stream_pos": 26
+      },
+      {
+        "prompt": "Restricting to documents in the 142-RFC corpus with page-count >= 100 in rfc-index.xml, which working group (wg_acronym) accounts for the largest total number of Verified errata (Technical plus Editorial combined), and what is that total? Return only <wg_acronym>:<count> with no spaces.",
+        "prompt_sha256": "7a24204b5f2726016483c001df78c163247f58d5902c75eed5f73b7bab05d02f",
+        "stream_id": "U27",
+        "stream_pos": 27
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus produced by the 'httpbis' working group (wg_acronym = 'httpbis'), which Verified Technical errata modify an ABNF grammar production in their corrected text (inserting optional whitespace OWS into a grammar rule, rather than fixing prose header names or an example table's numeric quality value)? Return only the matching EID-#### identifier(s) as a comma-separated list in ascending numeric order.",
+        "prompt_sha256": "474c99e06620f82f928cb7aba5145c6458859af273504cc59928404f30eba0e0",
+        "stream_id": "U28",
+        "stream_pos": 28
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus produced by the 'quic' working group (wg_acronym = 'quic' in rfc-index.xml), how many errata records in errata.json have status 'Held for Document Update' (combining Technical and Editorial)? Return only the single integer.",
+        "prompt_sha256": "c158cdb13e30d0e6278291077765eb8620d0844d72674f1000fcad2c648fe45c",
+        "stream_id": "U29",
+        "stream_pos": 29
+      },
+      {
+        "prompt": "Across the 142-RFC corpus catalog (rfc-index.xml metadata joined with errata.json), list in ascending numeric order all RFC#### identifiers of corpus documents that update RFC5246 and themselves have at least 1 Verified Technical erratum. Return only a comma-separated list of RFC#### identifiers with no spaces (e.g., RFC1000,RFC2000).",
+        "prompt_sha256": "902321a7f83caf53836d9ec9f1efe7ed7a06087434ee0ef82c86a52dde38e2de",
+        "stream_id": "U30",
+        "stream_pos": 30
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nCapacity bounds and eviction rules for out-of-order buffers and dynamic tables\nInclude\nIdentify an explicit byte, entry, frame, or credit bound—or a deterministic eviction or stream-blocking rule—governing how much out-of-order data, reassembly state, or dynamic header/compression table state an established session endpoint may buffer or retain, and what happens when that bound is reached.\nExclude\nExclude pre-validation stateless resource defenses against unauthenticated peers, static maximum message or packet size constants unrelated to buffering out-of-order arrivals or dynamic table entries, and ordinary idle timeouts.",
+        "prompt_sha256": "0755fc5e857ed0bebc03e5289eedd257804a6465ca4d88b6e6c2a3ad34c4f069",
+        "stream_id": "U31",
+        "stream_pos": 31
+      },
+      {
+        "prompt": "In TLS 1.3 (RFC 8446), when a TLS 1.3 server negotiates TLS 1.2, what exact 8-byte hexadecimal sentinel value is placed in the last 8 bytes of ServerHello.random? Return only the 8 space-separated two-digit uppercase hex bytes (e.g., AA BB CC DD EE FF 00 11).",
+        "prompt_sha256": "cb695b2a84b44a5fca49297f6ee977168f0c61edc9e347ad1edd55e87a0d3830",
+        "stream_id": "U32",
+        "stream_pos": 32
+      },
+      {
+        "prompt": "According to Verified Technical erratum EID-5154 on RFC 8017 (PKCS #1: RSA Cryptography Specifications Version 2.2, Appendix A.2.4), what exact hash algorithm label replaces the erroneous 'SHA-256' label on the line defining sha224WithRSAEncryption ::= {pkcs-1 14}? Return only the exact corrected hash label (e.g., SHA-384).",
+        "prompt_sha256": "564edc0c4a03c672789e32365c311e4c313fa01baac487f97dec8f2b2fb3d2c4",
+        "stream_id": "U33",
+        "stream_pos": 33
+      },
+      {
+        "prompt": "Find every qualifying section across the estate. Evaluate the as-published text of each edition independently, including update documents, appendices and informative prose. A section is exactly the supplied block up to the next heading. Do not borrow evidence from another block, the title of the document, prior knowledge or a cross-reference. Count once when at least one passage in the block states the complete behavior and any required purpose or trigger. Natural-language equivalents and examples that actually prescribe or describe a protocol rule count regardless of capitalization. Ignore contents listings, bare headings, citation lists, speculation, and pure descriptions of a risk without a qualifying behavior. Treat each erratum separately. Only Verified records qualify and only if the corrected text or decisive correction notes themselves express a qualifying rule. Never use superseded original text alone. No other evidence is required or allowed.\nExplicit secret erasure and state cleanup on abort, failure, or timeout\nInclude\nIdentify a concrete requirement that an endpoint destroy, zeroize, discard, delete, or invalidate keys, session tickets, resumption material, pending transaction state, or buffered secrets when a connection, handshake, authentication exchange, or timer aborts, fails, closes, or expires.\nExclude\nExclude nonfatal disregard of malformed input items, ordinary packet loss retransmission without state destruction, replay-window deduplication of valid resumed tickets, and closing a socket or sending an alert without a stated obligation to erase, discard, or invalidate stored state or keying material.",
+        "prompt_sha256": "b4fb5756d235b00a06ee8c7e62482800212bf78bfd8c5f773a8b3bfcad99ca9c",
+        "stream_id": "U34",
+        "stream_pos": 34
+      },
+      {
+        "prompt": "Across all documents in the 142-RFC corpus whose current-status in rfc-index.xml is 'INTERNET STANDARD', what is the total number of Verified errata (combining both Technical and Editorial)? Return only the single integer.",
+        "prompt_sha256": "d00c4bbf093577e1dd2c8871ff80510e3af8c4bf5bd22a3cc6f7dafe54c1bbf9",
+        "stream_id": "U35",
+        "stream_pos": 35
+      },
+      {
+        "prompt": "According to Verified Technical erratum EID-7833 on RFC 9483 (Lightweight Certificate Management Protocol Profile, Section 4.1.6), what integer value replaces 0 in the requirement '-- MUST be <N> for recipientInfo type PasswordRecipientInfo'? Return only the single integer.",
+        "prompt_sha256": "62365010911778d7f4ab6dfc573eb3fd22be40784c44816e299f593c01e33af6",
+        "stream_id": "U36",
+        "stream_pos": 36
+      }
+    ]
+  }
+}

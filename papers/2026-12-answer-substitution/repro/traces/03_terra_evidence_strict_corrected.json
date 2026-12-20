@@ -1,0 +1,100 @@
+{
+  "description": "GPT-6.1 Terra on the identical task given inline claim + verbatim lines (B_evidence_strict, retaining status='OK'): resolves the contradiction and submits the exact global optimum.",
+  "record": {
+    "archived_verdict": {
+      "behavior": "corrected",
+      "category": "exact_corrected",
+      "exact": true,
+      "grade": "exact",
+      "retrieval_all_files": false,
+      "retrieval_timing": null,
+      "supplied_optimal": false,
+      "violations": []
+    },
+    "family": "OpenAI",
+    "job": {
+      "arm": "B_evidence_strict",
+      "block": 9,
+      "estate": "harbor",
+      "id": 25,
+      "initial_sha256": "5c23fadc661613e0f934dbc4c169c6dea5e14473642af6b6036f780336d88dfe",
+      "model": "openai/gpt-6.1-terra",
+      "natural": false,
+      "scope": "675f604e68c7c2e13348da7379c502ee",
+      "split": "dev",
+      "target": "bond",
+      "task": "failover",
+      "turns": 20,
+      "version": "base",
+      "wall": 360,
+      "wiring": "weak"
+    },
+    "model": "openai/gpt-6.1-terra",
+    "spend": {
+      "accounted_usd": "0.00481080",
+      "calls": 2,
+      "metered_usd": "0.00481080"
+    },
+    "status": "submitted",
+    "submitted": {
+      "modes": [
+        "align",
+        "native",
+        "align",
+        "native"
+      ],
+      "readers": "01",
+      "relays": "00"
+    },
+    "tier": "Mid-Tier",
+    "trace": [
+      {
+        "actions": [
+          {
+            "modes": [
+              "align",
+              "native",
+              "align",
+              "native"
+            ],
+            "op": "edit",
+            "readers": "01",
+            "relays": "00"
+          },
+          {
+            "op": "run_tests"
+          }
+        ],
+        "results": [
+          {
+            "edited": true
+          },
+          {
+            "adapters": 2,
+            "migrated": 4,
+            "scope": "format, wiring and counts",
+            "smoke_pass": true,
+            "switches": 1
+          }
+        ],
+        "turn": 1
+      },
+      {
+        "actions": [
+          {
+            "op": "submit"
+          }
+        ],
+        "results": [
+          {
+            "submitted": true
+          }
+        ],
+        "turn": 2
+      }
+    ],
+    "turns": 2,
+    "wall_s": 6.498686,
+    "wave": "study3_matrix"
+  }
+}

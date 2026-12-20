@@ -1,0 +1,1709 @@
+{
+  "code_sha256": {
+    "causal_controller.py": "84523bb99fdc2e5115fac2df3b95748505eb12064dbe78a97faad8562958f5e6",
+    "design.py": "c00214b13a5e90a3874f6791a8983e5c2a0e61309a84fdf871fb400b2fbfac45",
+    "privacy.py": "c5ff89c65370e88b14939ae670d6121f48a0d1073160eb39c124ba7b4620e45b",
+    "run.py": "8f67267669986412f6d6c0a72563b942a39f9eea2526e22f2db11aa123b8933e",
+    "shared_budget.py": "6dc718ac0094155a488920b641d771522f740b617e659db780e9f9b1067e37ff",
+    "test_causal.py": "ffd68ab61edd10ed46221ef6e5ab44bb0a1fecb33387b7c7087de4131e776956",
+    "verify.py": "f37cb48600fe764b73929b7a9a8217131262a99e9dfe656cb86a021401a0a168"
+  },
+  "corpus": {
+    "aggregate_prompt_tokens": 980300.0,
+    "bank_rows": {
+      "A": 24000,
+      "B": 26000,
+      "C": 28000,
+      "D": 30000,
+      "E": 32000
+    },
+    "corpus_git_sha": {
+      "django": "5b0c26e7f6165433e212b27939e6e7940e0eb471",
+      "peps": "11c90dd248b4d144a8ded297c40d14685087730f"
+    },
+    "held_prefix_sha256": {
+      "A": "b7de437b39af7a18ca74fe1fd8535b4fe0994c07b04c67bfa857e2fd3a337003",
+      "B": "7b22f81497865e60c97d15f610221b6fb7d66e45a7aeacf3eafc45a12e40b19f",
+      "C": "f47ecfacac581b83808437c914da1be81ad0513f9ad3116bcd27dad30dc16ff1",
+      "D": "0b8f3c47e8d38dcc3daf8ab92377e231e13b214cfe2295c16276213025ce5189",
+      "E": "c6529f5f9b7831991620370581097d0fe90cc558cc1766a3bf0044a9ff6f3ea5"
+    },
+    "seed_sha256": "684af1b4961ef85f8dc7ee5e2e984f49466dff93d3b91b24c4aab1149fd12a94"
+  },
+  "experiment": "gate_b_causal_refresh",
+  "frozen_calibration_sha256": "f0585871dd6c6322211be4d903ee73533bbe7e99ed87879e2a06bdbfddd97e3f",
+  "model": "openai/gpt-6-luna",
+  "offline_tests": {
+    "budget_ledger_sandbox_tested": true,
+    "causality_invariance_timestamps_checked": 54,
+    "corpus_hashes_verified": 5,
+    "dormancy_cooling_and_reactivation": {
+      "cooled_after_s": 4320.0,
+      "warmers_before_cool": 2
+    },
+    "frozen_calibration_sha256": "f0585871dd6c6322211be4d903ee73533bbe7e99ed87879e2a06bdbfddd97e3f",
+    "hard_boundary_passed": true,
+    "offline_expected_warm_tasks": {
+      "archived_demand_aware": 48,
+      "causal_online": 48,
+      "fixed_25m": 48,
+      "passive": 43
+    },
+    "offline_warmers": {
+      "archived_demand_aware": 7,
+      "causal_online": 7,
+      "fixed_25m": 25,
+      "passive": 0
+    }
+  },
+  "predictions_sha256": "9d7f8ea63aefdcdc94fe0e3e4a6d6a1956e874174f12f3f2bafeb1bdb83b797d",
+  "salt": "8e01f8f98b75c3dea31bfe37fec6f4ef8ce8b79776e7dc7a2935334d96e56de8",
+  "settings": {
+    "banks": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "cache_note": "Metered attempts only for token reuse and request hits (>=90% cached). Joint warmth requires a first-attempt hit at every required bank. Null denotes unavailable or inapplicable. Billing telemetry cannot establish physical KV residency.",
+    "causal_horizon_s": 1440,
+    "causal_params": {
+      "dormancy_prior_alpha": 1.0,
+      "dormancy_prior_beta_s": 1440.0,
+      "gap_multiplier": 2.0,
+      "horizon_s": 1440,
+      "min_dormancy_horizons": 3.0,
+      "retry_backoff_s": 60.0,
+      "rpm_limit": 2,
+      "rpm_window_s": 60.3,
+      "warm_to_miss_ratio": 0.08695652173913043
+    },
+    "combined_dispatch_stop_usd": "4.50",
+    "combined_hard_cap_usd": "5.50",
+    "fixed_period_s": 1500,
+    "hit_threshold": 0.9,
+    "long_max_tokens": 2048,
+    "maintenance_max_tokens": 128,
+    "maintenance_rpm_per_policy": 2,
+    "maintenance_service_fraction": 0.015,
+    "namespaces": {
+      "causal_online": {
+        "A": {
+          "bank_id": "gb-8e01f8f9-causal_online-A",
+          "routing_user": "gb-7662086908486d685f6d4393f410a215"
+        },
+        "B": {
+          "bank_id": "gb-8e01f8f9-causal_online-B",
+          "routing_user": "gb-639cd22bf6b72f11bf70852259e5e425"
+        },
+        "C": {
+          "bank_id": "gb-8e01f8f9-causal_online-C",
+          "routing_user": "gb-5be3989502ffd779f296aaf4e887ea7d"
+        },
+        "D": {
+          "bank_id": "gb-8e01f8f9-causal_online-D",
+          "routing_user": "gb-4317f5c3ec28eccbcf5c9059fbac3e60"
+        },
+        "E": {
+          "bank_id": "gb-8e01f8f9-causal_online-E",
+          "routing_user": "gb-10f543682b588fc20f2af46e816a78fa"
+        }
+      },
+      "fixed_25m": {
+        "A": {
+          "bank_id": "gb-8e01f8f9-fixed_25m-A",
+          "routing_user": "gb-57db2758fca83cfafda48c37b9e1a6c5"
+        },
+        "B": {
+          "bank_id": "gb-8e01f8f9-fixed_25m-B",
+          "routing_user": "gb-a32bda0c24e497634ffe74b4fc906b4c"
+        },
+        "C": {
+          "bank_id": "gb-8e01f8f9-fixed_25m-C",
+          "routing_user": "gb-2e65d29859822030350b5cd3e590a8fb"
+        },
+        "D": {
+          "bank_id": "gb-8e01f8f9-fixed_25m-D",
+          "routing_user": "gb-40acbb77b55802684266382dd0810e10"
+        },
+        "E": {
+          "bank_id": "gb-8e01f8f9-fixed_25m-E",
+          "routing_user": "gb-0c89f6a346355bd5b040d8e25c4208cd"
+        }
+      },
+      "passive": {
+        "A": {
+          "bank_id": "gb-8e01f8f9-passive-A",
+          "routing_user": "gb-c0e21f45397b7fb59db2041f938c5085"
+        },
+        "B": {
+          "bank_id": "gb-8e01f8f9-passive-B",
+          "routing_user": "gb-e4fcbcceea02567ac3586803bc89c52a"
+        },
+        "C": {
+          "bank_id": "gb-8e01f8f9-passive-C",
+          "routing_user": "gb-45472cbe52b65e5dcbc304b59eea8c4b"
+        },
+        "D": {
+          "bank_id": "gb-8e01f8f9-passive-D",
+          "routing_user": "gb-64ad7b2ceb7eb96df27cd68ae8b99e47"
+        },
+        "E": {
+          "bank_id": "gb-8e01f8f9-passive-E",
+          "routing_user": "gb-808d69fa51813aca6826d6198bd9984e"
+        }
+      }
+    },
+    "offsets_s": [
+      0,
+      12,
+      24
+    ],
+    "policies": [
+      "passive",
+      "fixed_25m",
+      "causal_online"
+    ],
+    "prompt_token_bound": 245000,
+    "rates_usd_per_million": {
+      "cached": 0.01,
+      "cliff": 272000,
+      "in": 0.1,
+      "out": 0.5,
+      "write": 0.125
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "short_max_tokens": 768,
+    "sla_s": 45.0,
+    "validation_s": 7920
+  },
+  "trace": [
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "passive_00",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 60,
+      "trace_index": 0
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "fixed_25m_00",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 72,
+      "trace_index": 0
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "causal_online_00",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 84,
+      "trace_index": 0
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_01",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 180,
+      "trace_index": 1
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_01",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 192,
+      "trace_index": 1
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_01",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 204,
+      "trace_index": 1
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_02",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 240,
+      "trace_index": 2
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_02",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 252,
+      "trace_index": 2
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_02",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 264,
+      "trace_index": 2
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "passive_03",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 360,
+      "trace_index": 3
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "fixed_25m_03",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 372,
+      "trace_index": 3
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "causal_online_03",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 384,
+      "trace_index": 3
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "fixed_25m_04",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 480,
+      "trace_index": 4
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "causal_online_04",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 492,
+      "trace_index": 4
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "passive_04",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 504,
+      "trace_index": 4
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_05",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 600,
+      "trace_index": 5
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_05",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 612,
+      "trace_index": 5
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_05",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 624,
+      "trace_index": 5
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "passive_06",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 780,
+      "trace_index": 6
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "fixed_25m_06",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 792,
+      "trace_index": 6
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "causal_online_06",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 804,
+      "trace_index": 6
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_07",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 960,
+      "trace_index": 7
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_07",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 972,
+      "trace_index": 7
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_07",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 984,
+      "trace_index": 7
+    },
+    {
+      "banks": [
+        "A",
+        "D"
+      ],
+      "id": "causal_online_08",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 1020,
+      "trace_index": 8
+    },
+    {
+      "banks": [
+        "A",
+        "D"
+      ],
+      "id": "passive_08",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 1032,
+      "trace_index": 8
+    },
+    {
+      "banks": [
+        "A",
+        "D"
+      ],
+      "id": "fixed_25m_08",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 1044,
+      "trace_index": 8
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_09",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 1260,
+      "trace_index": 9
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_09",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 1272,
+      "trace_index": 9
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_09",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 1284,
+      "trace_index": 9
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "fixed_25m_10",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 1380,
+      "trace_index": 10
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "causal_online_10",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 1392,
+      "trace_index": 10
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "passive_10",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 1404,
+      "trace_index": 10
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_11",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 1560,
+      "trace_index": 11
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_11",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 1572,
+      "trace_index": 11
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_11",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 1584,
+      "trace_index": 11
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_12",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 1740,
+      "trace_index": 12
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_12",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 1752,
+      "trace_index": 12
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_12",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 1764,
+      "trace_index": 12
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "fixed_25m_13",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 1860,
+      "trace_index": 13
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "causal_online_13",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 1872,
+      "trace_index": 13
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "passive_13",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 1884,
+      "trace_index": 13
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "causal_online_14",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 1980,
+      "trace_index": 14
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "passive_14",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 1992,
+      "trace_index": 14
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "fixed_25m_14",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 2004,
+      "trace_index": 14
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_15",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 2100,
+      "trace_index": 15
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_15",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 2112,
+      "trace_index": 15
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_15",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 2124,
+      "trace_index": 15
+    },
+    {
+      "banks": [
+        "B",
+        "E"
+      ],
+      "id": "fixed_25m_16",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 2280,
+      "trace_index": 16
+    },
+    {
+      "banks": [
+        "B",
+        "E"
+      ],
+      "id": "causal_online_16",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 2292,
+      "trace_index": 16
+    },
+    {
+      "banks": [
+        "B",
+        "E"
+      ],
+      "id": "passive_16",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 2304,
+      "trace_index": 16
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_17",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 2520,
+      "trace_index": 17
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_17",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 2532,
+      "trace_index": 17
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_17",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 2544,
+      "trace_index": 17
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "passive_18",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 2640,
+      "trace_index": 18
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "fixed_25m_18",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 2652,
+      "trace_index": 18
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "causal_online_18",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 2664,
+      "trace_index": 18
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_19",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 2700,
+      "trace_index": 19
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_19",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 2712,
+      "trace_index": 19
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_19",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 2724,
+      "trace_index": 19
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_20",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 2880,
+      "trace_index": 20
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_20",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 2892,
+      "trace_index": 20
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_20",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 2904,
+      "trace_index": 20
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "passive_21",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 3000,
+      "trace_index": 21
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "fixed_25m_21",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 3012,
+      "trace_index": 21
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "causal_online_21",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 3024,
+      "trace_index": 21
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_22",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 3240,
+      "trace_index": 22
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_22",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 3252,
+      "trace_index": 22
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_22",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 3264,
+      "trace_index": 22
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_23",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 3360,
+      "trace_index": 23
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_23",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 3372,
+      "trace_index": 23
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_23",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 3384,
+      "trace_index": 23
+    },
+    {
+      "banks": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "passive_24",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 3540,
+      "trace_index": 24
+    },
+    {
+      "banks": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "fixed_25m_24",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 3552,
+      "trace_index": 24
+    },
+    {
+      "banks": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "causal_online_24",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 3564,
+      "trace_index": 24
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_25",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 3720,
+      "trace_index": 25
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_25",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 3732,
+      "trace_index": 25
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_25",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 3744,
+      "trace_index": 25
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_26",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 3840,
+      "trace_index": 26
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_26",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 3852,
+      "trace_index": 26
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_26",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 3864,
+      "trace_index": 26
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "passive_27",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 4080,
+      "trace_index": 27
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "fixed_25m_27",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 4092,
+      "trace_index": 27
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "causal_online_27",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 4104,
+      "trace_index": 27
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_28",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 4200,
+      "trace_index": 28
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_28",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 4212,
+      "trace_index": 28
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_28",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 4224,
+      "trace_index": 28
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_29",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 4380,
+      "trace_index": 29
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_29",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 4392,
+      "trace_index": 29
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_29",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 4404,
+      "trace_index": 29
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "passive_30",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 4560,
+      "trace_index": 30
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "fixed_25m_30",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 4572,
+      "trace_index": 30
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "causal_online_30",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 4584,
+      "trace_index": 30
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_31",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 4680,
+      "trace_index": 31
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_31",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 4692,
+      "trace_index": 31
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_31",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 4704,
+      "trace_index": 31
+    },
+    {
+      "banks": [
+        "C",
+        "E"
+      ],
+      "id": "causal_online_32",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 4860,
+      "trace_index": 32
+    },
+    {
+      "banks": [
+        "C",
+        "E"
+      ],
+      "id": "passive_32",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 4872,
+      "trace_index": 32
+    },
+    {
+      "banks": [
+        "C",
+        "E"
+      ],
+      "id": "fixed_25m_32",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 4884,
+      "trace_index": 32
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_33",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 5040,
+      "trace_index": 33
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_33",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 5052,
+      "trace_index": 33
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_33",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 5064,
+      "trace_index": 33
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "fixed_25m_34",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 5160,
+      "trace_index": 34
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "causal_online_34",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 5172,
+      "trace_index": 34
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "passive_34",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 5184,
+      "trace_index": 34
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_35",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 5280,
+      "trace_index": 35
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_35",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 5292,
+      "trace_index": 35
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_35",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 5304,
+      "trace_index": 35
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "passive_36",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 5460,
+      "trace_index": 36
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "fixed_25m_36",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 5472,
+      "trace_index": 36
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "causal_online_36",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 5484,
+      "trace_index": 36
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "fixed_25m_37",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 5640,
+      "trace_index": 37
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "causal_online_37",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 5652,
+      "trace_index": 37
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "passive_37",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 5664,
+      "trace_index": 37
+    },
+    {
+      "banks": [
+        "D"
+      ],
+      "id": "causal_online_38",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 5760,
+      "trace_index": 38
+    },
+    {
+      "banks": [
+        "D"
+      ],
+      "id": "passive_38",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 5772,
+      "trace_index": 38
+    },
+    {
+      "banks": [
+        "D"
+      ],
+      "id": "fixed_25m_38",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 5784,
+      "trace_index": 38
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "passive_39",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 5940,
+      "trace_index": 39
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "fixed_25m_39",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 5952,
+      "trace_index": 39
+    },
+    {
+      "banks": [
+        "A",
+        "C"
+      ],
+      "id": "causal_online_39",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 5964,
+      "trace_index": 39
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "fixed_25m_40",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 6120,
+      "trace_index": 40
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "causal_online_40",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 6132,
+      "trace_index": 40
+    },
+    {
+      "banks": [
+        "B"
+      ],
+      "id": "passive_40",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 6144,
+      "trace_index": 40
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_41",
+      "kind": "long",
+      "policy": "causal_online",
+      "release_s": 6360,
+      "trace_index": 41
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_41",
+      "kind": "long",
+      "policy": "passive",
+      "release_s": 6372,
+      "trace_index": 41
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_41",
+      "kind": "long",
+      "policy": "fixed_25m",
+      "release_s": 6384,
+      "trace_index": 41
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "passive_42",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 6540,
+      "trace_index": 42
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "fixed_25m_42",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 6552,
+      "trace_index": 42
+    },
+    {
+      "banks": [
+        "A",
+        "B"
+      ],
+      "id": "causal_online_42",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 6564,
+      "trace_index": 42
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "fixed_25m_43",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 6720,
+      "trace_index": 43
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "causal_online_43",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 6732,
+      "trace_index": 43
+    },
+    {
+      "banks": [
+        "C"
+      ],
+      "id": "passive_43",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 6744,
+      "trace_index": 43
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_44",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 6960,
+      "trace_index": 44
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_44",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 6972,
+      "trace_index": 44
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_44",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 6984,
+      "trace_index": 44
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "passive_45",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 7200,
+      "trace_index": 45
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "fixed_25m_45",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 7212,
+      "trace_index": 45
+    },
+    {
+      "banks": [
+        "B",
+        "C"
+      ],
+      "id": "causal_online_45",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 7224,
+      "trace_index": 45
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "fixed_25m_46",
+      "kind": "lookup",
+      "policy": "fixed_25m",
+      "release_s": 7440,
+      "trace_index": 46
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "causal_online_46",
+      "kind": "lookup",
+      "policy": "causal_online",
+      "release_s": 7452,
+      "trace_index": 46
+    },
+    {
+      "banks": [
+        "A"
+      ],
+      "id": "passive_46",
+      "kind": "lookup",
+      "policy": "passive",
+      "release_s": 7464,
+      "trace_index": 46
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "causal_online_47",
+      "kind": "fanout",
+      "policy": "causal_online",
+      "release_s": 7800,
+      "trace_index": 47
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "passive_47",
+      "kind": "fanout",
+      "policy": "passive",
+      "release_s": 7812,
+      "trace_index": 47
+    },
+    {
+      "banks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "fixed_25m_47",
+      "kind": "fanout",
+      "policy": "fixed_25m",
+      "release_s": 7824,
+      "trace_index": 47
+    }
+  ]
+}

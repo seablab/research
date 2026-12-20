@@ -1,0 +1,476 @@
+{
+  "cache_note": "Metered attempts only for token reuse and request hits (>=90% cached). Joint warmth requires a first-attempt hit at every required bank. Null denotes unavailable or inapplicable. Billing telemetry cannot establish physical KV residency.",
+  "calibration_summary": {
+    "aggregate_prompt_tokens": 980300.0,
+    "demand_interval_s": {
+      "A": 1440,
+      "B": 1440,
+      "C": 1440,
+      "D": 1440,
+      "E": 1440
+    },
+    "retention_25m_hits": 5,
+    "retention_33m_hits": 0
+  },
+  "comparison": {
+    "causal_matches_archived_lookahead_warmers": true,
+    "causal_vs_fixed_warmer_reduction_pct": 72.0,
+    "causal_vs_passive_predicted_usd_delta": "-0.134486"
+  },
+  "experiment": "gate_b_causal_refresh",
+  "frozen_calibration_sha256": "f0585871dd6c6322211be4d903ee73533bbe7e99ed87879e2a06bdbfddd97e3f",
+  "model": "openai/gpt-6-luna",
+  "policies": {
+    "archived_demand_aware": {
+      "expected_fg_hits": 76,
+      "expected_fg_requests": 76,
+      "expected_foreground_reuse": 0.9999836869057773,
+      "expected_maintenance_s": 5.2297,
+      "expected_total_tasks": 48,
+      "expected_warm_tasks": 48,
+      "lookahead": true,
+      "maintenance_fraction": 0.00066,
+      "peak_rolling_rpm": 1,
+      "policy": "archived_demand_aware",
+      "predicted_feasible": true,
+      "predicted_foreground_usd": "0.143995",
+      "predicted_latency_s": {
+        "maximum": 7.508530021525985,
+        "mean": 2.2164712334639822,
+        "n": 48,
+        "p50": 1.8336017690782853,
+        "p95": 7.508530021478919
+      },
+      "predicted_maintenance_usd": "0.015284",
+      "predicted_setup_usd": "0.122550",
+      "predicted_sla_met": true,
+      "predicted_total_usd": "0.281829",
+      "warm_calls": 7,
+      "warmers": [
+        {
+          "bank": "E",
+          "due_s": 1497.893,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1497.893
+        },
+        {
+          "bank": "D",
+          "due_s": 2430.823,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 2430.823
+        },
+        {
+          "bank": "E",
+          "due_s": 3703.027,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 3703.027
+        },
+        {
+          "bank": "D",
+          "due_s": 4975.871,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 4975.871
+        },
+        {
+          "bank": "E",
+          "due_s": 6271.048,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 6271.048
+        },
+        {
+          "bank": "D",
+          "due_s": 7170.0,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 7170.0
+        },
+        {
+          "bank": "E",
+          "due_s": 7681.048,
+          "gap_s": 1410.0,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 7681.048
+        }
+      ],
+      "warmers_by_bank": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 3,
+        "E": 4
+      }
+    },
+    "causal_online": {
+      "expected_fg_hits": 76,
+      "expected_fg_requests": 76,
+      "expected_foreground_reuse": 0.9999836869057387,
+      "expected_maintenance_s": 5.2297,
+      "expected_total_tasks": 48,
+      "expected_warm_tasks": 48,
+      "lookahead": false,
+      "maintenance_fraction": 0.00066,
+      "peak_rolling_rpm": 1,
+      "policy": "causal_online",
+      "predicted_feasible": true,
+      "predicted_foreground_usd": "0.143995",
+      "predicted_latency_s": {
+        "maximum": 7.508530021525985,
+        "mean": 2.216471233464039,
+        "n": 48,
+        "p50": 1.8336017690782853,
+        "p95": 7.508530021478919
+      },
+      "predicted_maintenance_usd": "0.015284",
+      "predicted_setup_usd": "0.122550",
+      "predicted_sla_met": true,
+      "predicted_total_usd": "0.281829",
+      "warm_calls": 7,
+      "warmers": [
+        {
+          "bank": "E",
+          "due_s": 1527.893,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1527.893
+        },
+        {
+          "bank": "D",
+          "due_s": 2460.823,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 2460.823
+        },
+        {
+          "bank": "E",
+          "due_s": 3733.027,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 3733.027
+        },
+        {
+          "bank": "D",
+          "due_s": 5005.871,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 5005.871
+        },
+        {
+          "bank": "E",
+          "due_s": 6301.048,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 6301.048
+        },
+        {
+          "bank": "D",
+          "due_s": 7200.0,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 7200.0
+        },
+        {
+          "bank": "E",
+          "due_s": 7741.048,
+          "gap_s": 1440.0,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 7741.048
+        }
+      ],
+      "warmers_by_bank": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 3,
+        "E": 4
+      }
+    },
+    "fixed_25m": {
+      "expected_fg_hits": 76,
+      "expected_fg_requests": 76,
+      "expected_foreground_reuse": 0.9999836869131915,
+      "expected_maintenance_s": 20.0584,
+      "expected_total_tasks": 48,
+      "expected_warm_tasks": 48,
+      "lookahead": false,
+      "maintenance_fraction": 0.002533,
+      "peak_rolling_rpm": 2,
+      "policy": "fixed_25m",
+      "predicted_feasible": true,
+      "predicted_foreground_usd": "0.143995",
+      "predicted_latency_s": {
+        "maximum": 7.508530021525985,
+        "mean": 2.216471233454777,
+        "n": 48,
+        "p50": 1.83360176907334,
+        "p95": 7.5085300214825565
+      },
+      "predicted_maintenance_usd": "0.049084",
+      "predicted_setup_usd": "0.122550",
+      "predicted_sla_met": true,
+      "predicted_total_usd": "0.315629",
+      "warm_calls": 25,
+      "warmers": [
+        {
+          "bank": "A",
+          "due_s": 1369.0,
+          "gap_s": 97.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1369.0
+        },
+        {
+          "bank": "B",
+          "due_s": 1401.0,
+          "gap_s": 21.0,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1401.0
+        },
+        {
+          "bank": "C",
+          "due_s": 1433.0,
+          "gap_s": 51.973,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1433.0
+        },
+        {
+          "bank": "D",
+          "due_s": 1465.0,
+          "gap_s": 420.177,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1465.0
+        },
+        {
+          "bank": "E",
+          "due_s": 1497.0,
+          "gap_s": 1421.107,
+          "predicted_hit": true,
+          "seq": 1,
+          "start_s": 1497.0
+        },
+        {
+          "bank": "A",
+          "due_s": 2869.0,
+          "gap_s": 217.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 2869.0
+        },
+        {
+          "bank": "B",
+          "due_s": 2901.0,
+          "gap_s": 201.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 2901.0
+        },
+        {
+          "bank": "C",
+          "due_s": 2933.0,
+          "gap_s": 280.177,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 2933.0
+        },
+        {
+          "bank": "D",
+          "due_s": 2965.0,
+          "gap_s": 1500.0,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 2965.0
+        },
+        {
+          "bank": "E",
+          "due_s": 2997.0,
+          "gap_s": 715.973,
+          "predicted_hit": true,
+          "seq": 2,
+          "start_s": 2997.0
+        },
+        {
+          "bank": "A",
+          "due_s": 4369.0,
+          "gap_s": 277.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 4369.0
+        },
+        {
+          "bank": "B",
+          "due_s": 4401.0,
+          "gap_s": 201.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 4401.0
+        },
+        {
+          "bank": "C",
+          "due_s": 4433.0,
+          "gap_s": 340.177,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 4433.0
+        },
+        {
+          "bank": "D",
+          "due_s": 4465.0,
+          "gap_s": 911.129,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 4465.0
+        },
+        {
+          "bank": "E",
+          "due_s": 4497.0,
+          "gap_s": 1500.0,
+          "predicted_hit": true,
+          "seq": 3,
+          "start_s": 4497.0
+        },
+        {
+          "bank": "A",
+          "due_s": 5869.0,
+          "gap_s": 229.0,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 5869.0
+        },
+        {
+          "bank": "B",
+          "due_s": 5901.0,
+          "gap_s": 260.177,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 5901.0
+        },
+        {
+          "bank": "C",
+          "due_s": 5933.0,
+          "gap_s": 461.0,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 5933.0
+        },
+        {
+          "bank": "D",
+          "due_s": 5965.0,
+          "gap_s": 181.0,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 5965.0
+        },
+        {
+          "bank": "E",
+          "due_s": 5997.0,
+          "gap_s": 1111.952,
+          "predicted_hit": true,
+          "seq": 4,
+          "start_s": 5997.0
+        },
+        {
+          "bank": "A",
+          "due_s": 7369.0,
+          "gap_s": 385.0,
+          "predicted_hit": true,
+          "seq": 5,
+          "start_s": 7369.0
+        },
+        {
+          "bank": "B",
+          "due_s": 7401.0,
+          "gap_s": 189.0,
+          "predicted_hit": true,
+          "seq": 5,
+          "start_s": 7401.0
+        },
+        {
+          "bank": "C",
+          "due_s": 7433.0,
+          "gap_s": 219.973,
+          "predicted_hit": true,
+          "seq": 5,
+          "start_s": 7433.0
+        },
+        {
+          "bank": "D",
+          "due_s": 7465.0,
+          "gap_s": 1500.0,
+          "predicted_hit": true,
+          "seq": 5,
+          "start_s": 7465.0
+        },
+        {
+          "bank": "E",
+          "due_s": 7497.0,
+          "gap_s": 1500.0,
+          "predicted_hit": true,
+          "seq": 5,
+          "start_s": 7497.0
+        }
+      ],
+      "warmers_by_bank": {
+        "A": 5,
+        "B": 5,
+        "C": 5,
+        "D": 5,
+        "E": 5
+      }
+    },
+    "passive": {
+      "expected_fg_hits": 70,
+      "expected_fg_requests": 76,
+      "expected_foreground_reuse": 0.9068030154543794,
+      "expected_maintenance_s": 0.0,
+      "expected_total_tasks": 48,
+      "expected_warm_tasks": 43,
+      "lookahead": false,
+      "maintenance_fraction": 0.0,
+      "peak_rolling_rpm": 0,
+      "policy": "passive",
+      "predicted_feasible": true,
+      "predicted_foreground_usd": "0.293765",
+      "predicted_latency_s": {
+        "maximum": 7.508530021525985,
+        "mean": 2.3736513509246655,
+        "n": 48,
+        "p50": 1.850224737936287,
+        "p95": 7.508530021478919
+      },
+      "predicted_maintenance_usd": "0.000000",
+      "predicted_setup_usd": "0.122550",
+      "predicted_sla_met": true,
+      "predicted_total_usd": "0.416315",
+      "warm_calls": 0,
+      "warmers": [],
+      "warmers_by_bank": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      }
+    }
+  }
+}

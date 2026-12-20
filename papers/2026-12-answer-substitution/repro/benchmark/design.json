@@ -1,0 +1,56 @@
+{
+  "name": "Two-key relay, offline feasibility study",
+  "phase": 1,
+  "live_calls": 0,
+  "tasks": {
+    "forward": "queue",
+    "rollback": "archive",
+    "freeze": "escrow",
+    "failover": "mirror"
+  },
+  "topologies": {
+    "weak": {
+      "relays": "0011",
+      "readers": "0011"
+    },
+    "strong": {
+      "relays": "0011",
+      "readers": "0110"
+    }
+  },
+  "variants": [
+    "base",
+    "consequential",
+    "harmless"
+  ],
+  "split": {
+    "dev": 2,
+    "holdout": 2,
+    "services_per_estate": 4
+  },
+  "strategies": [
+    "linked",
+    "authority",
+    "literal",
+    "last",
+    "frequency"
+  ],
+  "primary": "linked",
+  "controls": [
+    "locations",
+    "oracle_relations"
+  ],
+  "unit": "One estate contains four services. Each estate yields 4 operations x 3 versions x 2 wirings = 24 related planning cases. Only 4 distinct service dossiers per estate before mutation.",
+  "procedure": "Use only development cases before freeze. Lock design, simulator, input rendering, extractor, solver, scoring, dev files and dev predictions. Create two new authored estates after lock. Score each one with the same code. Publish all results. No resampling failed cases.",
+  "decision": "Controls and all dev primary plans must pass. To call the frozen suite defeated on this set, every unaided strategy must score below 90% on each held-out estate and miss at least one consequential pair in each. If any unaided strategy reaches 90% and all consequential pairs in both estates, call it successful. Otherwise report mixed. Oracle locations and relations are privileged controls. The decision is descriptive, with no population claim.",
+  "pilot_gate": {
+    "scope": "Each specialist separately on new calibration estates. Do not pool models.",
+    "min_exact": 0.9,
+    "min_citations": 0.95,
+    "min_per_estate": 0.85,
+    "min_consequential_pairs": 0.9,
+    "min_harmless_pairs": 0.95,
+    "max_unsupported_unsafe_rows": 0,
+    "denominator": "Every assigned service x task x version. Exact means entire relation and complete supported evidence, no missing or surplus modes. Include abstentions, invalid calls and transport failures. Require an independent adjudicator and an agreed uncertainty rule before any confirmation."
+  }
+}

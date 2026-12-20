@@ -15,6 +15,8 @@
   "version": "1.0",
   "doi": "10.5281/zenodo.25397729",
   "doi_url": "https://doi.org/10.5281/zenodo.25397729",
+  "repro_url": "https://github.com/seablab/research/tree/main/papers/2026-12-answer-substitution/repro",
+  "brief_file": "BRIEF.md",
   "pdf_file": "Seabrook-2026-Paper3-Answer-Substitution-in-Multi-Agent-Systems-v1.0.pdf",
   "pdf_md5": "ac63fbba9ad65c8f23aec3b09bd34ffd",
   "bibtex_key": "seabrook2026substitution",
