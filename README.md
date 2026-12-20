@@ -3,8 +3,23 @@
 Independent empirical research by Andrew Seabrook on making long-running, multi-agent AI systems more reliable and efficient: inference workspace capacity, multi-bank prefix architectures, downstream agent reliability, decision models, and long-context evaluation. Conducted on personal time and hardware; all views and work are strictly my own.
 
 - **Web archive & 1-page technical briefs:** [lab.seabrook.co/research](https://lab.seabrook.co/research/)
+- **Building with SPxF (engineers & coding agents):** [spxf/ Implementation Kit](spxf/) · [Web Build Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) · [Agent Spec](spxf/AGENT_PROMPT.md) · [Starter App](spxf/quickstart.py)
 - **Companion live software:** [Tornus](https://github.com/seablab/tornus) ([lab.seabrook.co/tornus](https://lab.seabrook.co/tornus/))
 - **Discussion, reproductions & counterexamples:** [GitHub Issues](https://github.com/seablab/research/issues) · [Substack](https://andrewseabrook.substack.com/) · [lab.seabrook.co](https://lab.seabrook.co/)
+
+---
+
+## Building an App with Staged Prefix Fusion (`SPxF`)?
+
+Start in [`spxf/`](spxf/) (or point your coding agent directly at [`spxf/GUIDE.md`](spxf/GUIDE.md), [`spxf/AGENT_PROMPT.md`](spxf/AGENT_PROMPT.md), and [`spxf/quickstart.py`](spxf/quickstart.py)):
+
+```bash
+cd spxf
+python3 -B quickstart.py        # $0.00 end-to-end starter app (Stages 1/3A/4/5, inline provenance, EPOCH rebase, causal refresh)
+python3 -B test_quickstart.py   # Verifies all 8 mandatory integration failing controls at $0.00
+```
+
+Formatted web version: **[lab.seabrook.co/research/staged-prefix-fusion/guide/](https://lab.seabrook.co/research/staged-prefix-fusion/guide/)**
 
 ---
 
@@ -18,7 +33,7 @@ Every published preprint and field report includes a one-page technical brief (p
 | :--- | :--- | :--- |
 | **Paper III: Answer Substitution in Multi-Agent Systems** | **Why does a tool-equipped coding agent adopt an erroneous specialist brief even after reading the contradicting source files?** Across `1,128` sessions (`5` model families, `11` cohorts), an erroneous structured brief cut `GPT-6.1 Terra` from `24/24` to `4/24` (`-83.33 pp`, McNemar `p = 1.91e-06`), overriding `all_files` in `15/20` misses. Across `264` matched blocks (`792` editors), candidate framing + inline `claim` & verbatim `lines` drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`B_evidence_strict`)**, recovering `Terra` to `24/24` and `Opus 5.5` to `21/24` while exposing residual zero-read conformity (`14/24`) on `Sonnet 5.5`. | [1-Page Brief](https://lab.seabrook.co/research/answer-substitution/brief/) ([MD](papers/2026-12-answer-substitution/BRIEF.md)) · [Code & Repro](papers/2026-12-answer-substitution/repro/) · [Full Paper](https://lab.seabrook.co/research/answer-substitution/) · [DOI](https://doi.org/10.5281/zenodo.25397729) |
 | **Paper I: The Inference Workspace** | **How much warm context can a system hold across `K` disjoint prefix banks beyond a single context window `W`?** Derives the Workspace Capacity Law across KV memory, slots, cached-read TPM accounting (`alpha_read`), and queueing. On a `96 GiB` GPU (`3,219` requests), `FP8` KV nearly doubled usable pool (`231,424 -> 452,608` tok, `11.05x W`) and `feasibility_v2.py` predicted `16/16` binding walls (`15/16` exact-`K` median). On `gpt-6-luna` (`132` min), strictly causal `causal_controller.py` matched `76/76` foreground hits with `-72%` warmers (`7` vs. `25`) and `-32.38%` total cost vs. passive. On cloud `subq-savant-1.4`, `4` streams held `12.94M` tokens warm (`99.996%`). | [1-Page Brief](https://lab.seabrook.co/research/inference-workspace/brief/) ([MD](papers/2026-12-inference-workspace/BRIEF.md)) · [Code & Repro](papers/2026-12-inference-workspace/repro/) · [Full Paper](https://lab.seabrook.co/research/inference-workspace/) · [DOI](https://doi.org/10.5281/zenodo.25335403) |
-| **Paper II: Staged Prefix Fusion (`SPxF`)** | **When does a multi-bank warm prefix architecture beat plain file search, and when does search win decisively?** Evaluates a client-side `frozen` + `mutable-tail` reference runtime (`spxf_runtime.py`, `18/18` zero-call egress controls) and a 5-stage autonomous router (`Gate D`, `1,216` settled calls over `2.75M` tokens of IETF RFCs + errata): `18/18` paired latency wins (`p = 7.63e-06`), `2.61x` faster p90 (`28.17 s` vs. `73.53 s`), `78.42%` vs. `74.78%` Micro-F1, `-40.0%` warm bank calls and `-31.4%` warm cost vs. always-warm SPxF. Maps clear negative boundaries where Grep/BM25 wins by `46.45x` cost on sparse needles (`Exp 6`) and Python + search wins by `6.5x` on templated monorepos. | [1-Page Brief](https://lab.seabrook.co/research/staged-prefix-fusion/brief/) ([MD](papers/2026-12-staged-prefix-fusion/BRIEF.md)) · [Code & Repro](papers/2026-12-staged-prefix-fusion/repro/) · [Full Paper](https://lab.seabrook.co/research/staged-prefix-fusion/) · [DOI](https://doi.org/10.5281/zenodo.25396207) |
+| **Paper II: Staged Prefix Fusion (`SPxF`)** | **When does a multi-bank warm prefix architecture beat plain file search, and when does search win decisively?** Evaluates a client-side `frozen` + `mutable-tail` reference runtime (`spxf_runtime.py`, `18/18` zero-call egress controls) and a 5-stage autonomous router (`Gate D`, `1,216` settled calls over `2.75M` tokens of IETF RFCs + errata): `18/18` paired latency wins (`p = 7.63e-06`), `2.61x` faster p90 (`28.17 s` vs. `73.53 s`), `78.42%` vs. `74.78%` Micro-F1, `-40.0%` warm bank calls and `-31.4%` warm cost vs. always-warm SPxF. Maps clear negative boundaries where Grep/BM25 wins by `46.45x` cost on sparse needles (`Exp 6`) and Python + search wins by `6.5x` on templated monorepos. | [Build Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](spxf/)) · [1-Page Brief](https://lab.seabrook.co/research/staged-prefix-fusion/brief/) ([MD](papers/2026-12-staged-prefix-fusion/BRIEF.md)) · [Code & Repro](papers/2026-12-staged-prefix-fusion/repro/) · [Full Paper](https://lab.seabrook.co/research/staged-prefix-fusion/) · [DOI](https://doi.org/10.5281/zenodo.25396207) |
 
 ### Field Reports (December 6–7, 2026)
 
@@ -96,6 +111,12 @@ seablab/research/
 ├── README.md                                  # Master catalog & offline verification guide
 ├── METHODOLOGY.md                             # Evaluation standards, controls & statistics
 ├── LICENSE                                    # MIT (code) + CC-BY-4.0 (papers, briefs & datasets)
+├── spxf/                                      # Practical SPxF build guide, coding-agent spec & starter app
+│   ├── README.md                              # Builder front door & Go/No-Go summary
+│   ├── GUIDE.md                               # Full architecture & integration manual (web: .../guide/)
+│   ├── AGENT_PROMPT.md                        # Executable spec & 8 acceptance controls for coding agents
+│   ├── quickstart.py                          # Minimal runnable SPxF starter app ($0 simulator or --live)
+│   └── test_quickstart.py                     # Offline failing-control suite for quickstart.py
 ├── papers/
 │   ├── 2026-12-inference-workspace/           # Paper I (WHITEPAPER.md, PDF, BRIEF.md, repro/)
 │   ├── 2026-12-staged-prefix-fusion/          # Paper II (WHITEPAPER.md, PDF, BRIEF.md, repro/)

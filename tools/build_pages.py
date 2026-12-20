@@ -1146,16 +1146,25 @@ def build_paper_page(
     brief_file = meta.get("brief_file", "BRIEF.md")
     has_brief = (paper_dir / brief_file).is_file()
     brief_url = f"/research/{slug}/brief/" if has_brief else ""
+    guide_rel = meta.get("guide_file", "")
+    guide_path = (paper_dir / guide_rel).resolve() if guide_rel else None
+    has_guide = bool(guide_path and guide_path.is_file())
+    guide_url = f"/research/{slug}/guide/" if has_guide else ""
+
     if has_brief:
-        build_brief_page(paper_dir, meta, repro_url, out_dir)
+        build_brief_page(paper_dir, meta, repro_url, out_dir, has_guide=has_guide)
+    if has_guide and guide_path is not None:
+        build_guide_page(guide_path, meta, repro_url, out_dir, has_brief=has_brief)
 
     brief_tool_html = f'\n      <a href="brief/">{ICON_READ} 1-Page Brief</a>' if has_brief else ""
+    guide_tool_html = f'\n      <a href="guide/">{ICON_CODE} Build Guide</a>' if has_guide else ""
     repro_tool_html = (
         f'\n      <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Code &amp; Repro</a>'
         if repro_url
         else ""
     )
     aside_brief_html = '\n        <a href="brief/">1-Page Brief</a>' if has_brief else ""
+    aside_guide_html = '\n        <a href="guide/">Build Guide</a>' if has_guide else ""
     aside_repro_html = (
         f'\n        <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">Code &amp; Repro</a>'
         if repro_url
@@ -1200,7 +1209,7 @@ def build_paper_page(
     <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
     <div class="tools">
-      <a href="{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{brief_tool_html}{repro_tool_html}
+      <a href="{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{brief_tool_html}{guide_tool_html}{repro_tool_html}
       <button type="button" class="citebutton" data-cite>{ICON_CITE} Cite</button>
       <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
     </div>
@@ -1210,7 +1219,7 @@ def build_paper_page(
       <h2>Contents</h2>
       <nav aria-label="Contents">{toc_html}</nav>
       <div class="aside-links">
-        <a href="#top">Back to title</a>{aside_brief_html}{aside_repro_html}
+        <a href="#top">Back to title</a>{aside_brief_html}{aside_guide_html}{aside_repro_html}
         <a href="/research/">All research</a>
         <a href="/tornus/">Tornus</a>
       </div>
@@ -1275,6 +1284,7 @@ def build_paper_page(
         "subtitle": meta["subtitle"],
         "url": f"/research/{slug}/",
         "brief_url": brief_url,
+        "guide_url": guide_url,
         "repro_url": repro_url,
         "pdf_url": f"/research/{slug}/{meta['pdf_file']}",
         "pdf_file": meta["pdf_file"],
@@ -1288,6 +1298,8 @@ def build_brief_page(
     meta: Dict[str, Any],
     repro_url: str,
     out_dir: Path,
+    *,
+    has_guide: bool = False,
 ) -> None:
     """Render a paper's 1-page forwardable technical brief (BRIEF.md) at /research/<slug>/brief/."""
     slug = meta["slug"]
@@ -1302,6 +1314,7 @@ def build_brief_page(
     brief_dir = out_dir / slug / "brief"
     brief_dir.mkdir(parents=True, exist_ok=True)
     canonical_url = f"{PAGES_BASE}/{slug}/brief/"
+    guide_tool = f'\n      <a href="../guide/">{ICON_CODE} Build Guide</a>' if has_guide else ""
     repro_tool = (
         f'\n      <a href="{html.escape(repro_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Code &amp; Repro</a>'
         if repro_url
@@ -1340,7 +1353,7 @@ def build_brief_page(
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
     <div class="tools">
       <a href="../">{ICON_READ} Full paper</a>
-      <a href="../{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{repro_tool}
+      <a href="../{html.escape(meta['pdf_file'], quote=True)}" download="{html.escape(meta['pdf_file'], quote=True)}">{ICON_DOWNLOAD} Download PDF</a>{guide_tool}{repro_tool}
       <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
     </div>
   </header>
@@ -1373,6 +1386,111 @@ def build_brief_page(
 </html>
 """
     (brief_dir / "index.html").write_text(brief_html, encoding="utf-8")
+
+
+def build_guide_page(
+    guide_path: Path,
+    meta: Dict[str, Any],
+    repro_url: str,
+    out_dir: Path,
+    *,
+    has_brief: bool = False,
+) -> None:
+    """Render an engineering & coding-agent implementation guide at /research/<slug>/guide/."""
+    slug = meta["slug"]
+    raw_md = guide_path.read_text(encoding="utf-8")
+    # Preserve introductory prose right after the top metadata block before ## 1.
+    m_intro = re.search(r"(?m)^This document is ", raw_md)
+    m_h2 = re.search(r"(?m)^##\s+", raw_md)
+    if m_intro and m_h2 and m_intro.start() < m_h2.start():
+        body_md = raw_md[m_intro.start() :]
+    elif m_h2:
+        body_md = raw_md[m_h2.start() :]
+    else:
+        body_md = raw_md
+    body_html, toc = parse_paper_markdown(body_md, {})
+    toc_html = render_toc_links(toc)
+
+    guide_dir = out_dir / slug / "guide"
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    canonical_url = f"{PAGES_BASE}/{slug}/guide/"
+    guide_repo_url = meta.get("guide_repo_url", repro_url)
+    brief_tool = f'\n      <a href="../brief/">{ICON_READ} 1-Page Brief</a>' if has_brief else ""
+    starter_tool = (
+        f'\n      <a href="{html.escape(guide_repo_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Starter Code &amp; Agent Spec</a>'
+        if guide_repo_url
+        else ""
+    )
+    guide_desc = (
+        f"Practical engineering and coding-agent implementation guide for {meta['title']}: "
+        "sizing, bank layouts, five-stage cascade, handoff schemas, concurrency guards, and acceptance tests."
+    )
+
+    guide_html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Guide: {html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<meta name="description" content="{html.escape(guide_desc)}">
+<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:title" content="Engineering &amp; Integration Guide: {html.escape(meta['title'])}">
+<meta property="og:description" content="{html.escape(guide_desc)}">
+<meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Engineering Guide: {html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:description" content="{html.escape(guide_desc)}">
+<link rel="stylesheet" href="../../assets/seabrook.css">
+<link rel="stylesheet" href="../../assets/site.css">
+{FAVICON_LINK}
+</head>
+<body id="top">
+<a class="skip" href="#fulltext">Skip to content</a>
+{render_site_header("research")}
+<main class="frame" id="{html.escape(slug)}-guide">
+  <header class="paper-title">
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['paper_number'])}</a><span class="slash">/</span>Engineering &amp; Agent Integration Guide</div>
+    <h1>Implementing {html.escape(meta['title'])}</h1>
+    <p class="subtitle">Practical architecture guide, handoff schemas, starter code, and failing controls for applications and coding agents</p>
+    <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><span>Seabrook Lab</span><span class="lightdot">·</span><span>Python 3.11+ stdlib reference</span></div>
+    <div class="tools">
+      <a href="../">{ICON_READ} Full paper</a>{brief_tool}{starter_tool}
+      <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
+    </div>
+  </header>
+  <div class="readgrid">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Contents">{toc_html}</nav>
+      <div class="aside-links">
+        <a href="#top">Back to title</a>
+        <a href="../">Read full paper</a>
+        <a href="../brief/">1-Page Brief</a>
+        <a href="{html.escape(guide_repo_url, quote=True)}" target="_blank" rel="noopener">Starter Code &amp; Agent Spec</a>
+        <a href="/research/">All research</a>
+      </div>
+    </aside>
+    <details class="mobile-toc">
+      <summary>{ICON_TOC} Contents</summary>
+      <nav aria-label="Contents">{toc_html}</nav>
+    </details>
+    <article id="fulltext" aria-label="Engineering Guide: {html.escape(meta['title'])}">
+{body_html}
+    </article>
+  </div>
+</main>
+{render_site_footer("Back to title")}
+<dialog id="zoom" aria-label="Expanded view">
+  <div class="modal-title"><h2>Expanded view</h2><button aria-label="Close" type="button" data-close>{ICON_CLOSE}</button></div>
+  <div id="expanded"></div>
+</dialog>
+<script src="../../assets/reader.js"></script>
+</body>
+</html>
+"""
+    (guide_dir / "index.html").write_text(guide_html, encoding="utf-8")
 
 
 def build_redirect_page(alias_dir: Path, canonical_abs: str, rel_target: str, title: str) -> None:
@@ -1543,6 +1661,11 @@ def render_bibliography_entries(entries: List[Dict[str, Any]], indent: str = "  
                     f'{indent}  <a href="{html.escape(e["brief_url"], quote=True)}" '
                     f'aria-label="One-page brief for {html.escape(e["title"])}">Brief</a>'
                 )
+            if e.get("guide_url"):
+                extra_links.append(
+                    f'{indent}  <a href="{html.escape(e["guide_url"], quote=True)}" '
+                    f'aria-label="Engineering build guide for {html.escape(e["title"])}">Guide</a>'
+                )
             if e.get("repro_url"):
                 extra_links.append(
                     f'{indent}  <a href="{html.escape(e["repro_url"], quote=True)}" '
@@ -1652,6 +1775,8 @@ def build_research_sitemap(entries: List[Dict[str, Any]], out_dir: Path) -> None
         if e["kind"] == "paper":
             if e.get("brief_url"):
                 urls.append((f"{SITE_ORIGIN}{e['brief_url']}", lm))
+            if e.get("guide_url"):
+                urls.append((f"{SITE_ORIGIN}{e['guide_url']}", lm))
             urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
     (out_dir / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")
 
@@ -1680,6 +1805,8 @@ def sync_hub_homepage(hub_index: Path, entries: List[Dict[str, Any]]) -> None:
         if e["kind"] == "paper":
             if e.get("brief_url"):
                 urls.append((f"{SITE_ORIGIN}{e['brief_url']}", lm))
+            if e.get("guide_url"):
+                urls.append((f"{SITE_ORIGIN}{e['guide_url']}", lm))
             urls.append((f"{SITE_ORIGIN}{e['pdf_url']}", lm))
     urls.append((f"{SITE_ORIGIN}/tornus/", None))
     (hub_index.parent / "sitemap.xml").write_text(render_sitemap_xml(urls), encoding="utf-8")

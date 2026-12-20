@@ -1,7 +1,11 @@
 # Paper II: Staged Prefix Fusion (`SPxF`)
 
 **Andrew Seabrook** · v1.0 (`2026-12-18`) · DOI: [`10.5281/zenodo.25396207`](https://doi.org/10.5281/zenodo.25396207)  
-**Web edition:** [lab.seabrook.co/research/staged-prefix-fusion/](https://lab.seabrook.co/research/staged-prefix-fusion/) · **1-Page Brief:** [BRIEF.md](BRIEF.md) ([web](https://lab.seabrook.co/research/staged-prefix-fusion/brief/))
+**Web edition:** [lab.seabrook.co/research/staged-prefix-fusion/](https://lab.seabrook.co/research/staged-prefix-fusion/) · **1-Page Brief:** [BRIEF.md](BRIEF.md) ([web](https://lab.seabrook.co/research/staged-prefix-fusion/brief/)) · **Build Guide & Agent Spec:** [`../../spxf/`](../../spxf/) ([web](https://lab.seabrook.co/research/staged-prefix-fusion/guide/))
+
+## Want to Build SPxF Into Your Own App?
+
+Start with [`spxf/GUIDE.md`](../../spxf/GUIDE.md) ([formatted web guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/)), [`spxf/AGENT_PROMPT.md`](../../spxf/AGENT_PROMPT.md) (drop-in specification for coding agents), and the runnable starter app [`spxf/quickstart.py`](../../spxf/quickstart.py).
 
 ## Quick Start: Verify Runtime & Gate D (`$0.00` Offline)
 

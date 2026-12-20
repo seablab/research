@@ -49,7 +49,7 @@ python3 -B runtime/test_spxf_demo.py
 ```
 
 - **Level 1 (Offline verification & reference runtime):** Runs at `$0.00` over the verbatim `spxf_runtime.py`, all `1,216` settled Gate D receipts (`$19.44684775`), all `132` Gate D runs, blind adjudications, and v1.4/v2 regime summaries.
-- **Level 2 (Live multi-bank application):** [`github.com/seablab/tornus`](https://github.com/seablab/tornus) runs live multi-bank SPxF in a real interactive app.
+- **Level 2 (Build SPxF into your own app):** See the [Engineering & Agent Integration Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](https://github.com/seablab/research/tree/main/spxf): `GUIDE.md`, `AGENT_PROMPT.md`, and runnable `quickstart.py`), plus [`github.com/seablab/tornus`](https://github.com/seablab/tornus) for live multi-bank SPxF in an interactive app.
 - **Archived off-repo:** Only raw uncompressed multi-million-token HTTP wire captures (`~4.8 GB`) remain archived off-repo to keep `git clone` fast; every settled receipt, run output, blind adjudication, reference runtime test, and regime summary in the paper is public here.
 
 ## Next Question

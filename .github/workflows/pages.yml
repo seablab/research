@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "papers/**"
+      - "spxf/**"
       - "site_assets/**"
       - "studies/**/FIELD_REPORT.md"
       - "studies/**/page_meta.json"
