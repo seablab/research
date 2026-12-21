@@ -55,7 +55,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .entry h3 a:hover,.two h3 a:hover{color:var(--blue)}
 .entry p{font-size:1.15rem;line-height:1.38;letter-spacing:-.005em;color:#45515a;margin-top:.2rem;text-wrap:pretty}
 .entry-links,.links{display:flex;align-items:center;gap:1.1rem;font:500 .93rem/1.55 var(--ui)}
-.entry-links{padding-top:.2rem;justify-content:flex-end}
+.entry-links{padding-top:.2rem;justify-content:flex-end;flex-wrap:wrap;row-gap:.35rem}
 .entry-links a,.tools a,.tools button,.expand,.mobile-toc summary{display:inline-flex;align-items:center;gap:.4rem}
 .entry-links a{white-space:nowrap}
 .entry-links svg{width:1.02rem;height:1.02rem}

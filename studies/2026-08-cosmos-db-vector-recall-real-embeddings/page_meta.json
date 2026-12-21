@@ -1,0 +1,10 @@
+{
+  "date": "2026-08-18",
+  "date_short": "18 Aug 2026",
+  "kicker": "August 18, 2026 · 112K Real DBpedia Embeddings · 3,600 Repeats",
+  "byline_note": "Originally published Aug 18, 2026 (Substack) · Pinned Qdrant DBpedia 1M dataset",
+  "source_url": "https://andrewseabrook.substack.com/p/cosmos-db-vector-recall-on-real-embeddings",
+  "source_label": "Substack edition",
+  "link_label": "Substack",
+  "summary": "Follow-up benchmark of product versus spherical quantization on sharded Cosmos DB DiskANN indexes using 112,000 real DBpedia text-embedding-3-large (3,072-dim) vectors across 3,600 repeat executions: both quantizers hit 100% rank-1 recall (99.0% vs. 98.8% strict recall@10) while residual replica variance moved strictly to ranks 5–10."
+}

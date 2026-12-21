@@ -853,6 +853,7 @@ def parse_report_markdown(
         buf.append(f"</{list_tag}>")
         return "".join(buf), j
 
+    has_h2 = any(re.match(r"^##\s+", ln) for ln in lines)
     fig_count = 0
     while i < n:
         line = lines[i]
@@ -872,27 +873,32 @@ def parse_report_markdown(
             i += 1
             continue
 
-        # Field report headings (#### used as major section headers in existing reports)
+        # Field report headings: use h2 + h3 when report uses ##/###, else legacy #### -> h2
         hm = re.match(r"^(#{2,4})\s+(.+)$", line)
         if hm:
+            hashes = hm.group(1)
             raw_heading = hm.group(2).strip()
             hid = unique_id(raw_heading)
             heading_html = format_report_inline(raw_heading)
-            out.append(f'<h2 id="{hid}">{heading_html}</h2>')
-            clean_label = re.sub(r"[`*_]", "", raw_heading)
-            num_m = re.match(r"^(\d+)\.\s+(.+)$", clean_label)
-            short = num_m.group(2) if num_m else clean_label
-            # Keep sidebar TOC labels concise while putting full heading in title=""
-            if ":" in short and len(short) > 42:
-                short = short.split(":", 1)[0].strip()
-            toc.append(
-                {
-                    "id": hid,
-                    "num": num_m.group(1) if num_m else "",
-                    "label": short,
-                    "title": clean_label,
-                }
-            )
+            if has_h2 and len(hashes) >= 3:
+                tag = "h3" if len(hashes) == 3 else "h4"
+                out.append(f'<{tag} id="{hid}">{heading_html}</{tag}>')
+            else:
+                out.append(f'<h2 id="{hid}">{heading_html}</h2>')
+                clean_label = re.sub(r"[`*_]", "", raw_heading)
+                num_m = re.match(r"^(\d+)\.\s+(.+)$", clean_label)
+                short = num_m.group(2) if num_m else clean_label
+                # Keep sidebar TOC labels concise while putting full heading in title=""
+                if ":" in short and len(short) > 42:
+                    short = short.split(":", 1)[0].strip()
+                toc.append(
+                    {
+                        "id": hid,
+                        "num": num_m.group(1) if num_m else "",
+                        "label": short,
+                        "title": clean_label,
+                    }
+                )
             i += 1
             continue
 
@@ -1548,14 +1554,18 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
     kicker = meta.get("kicker", "December 2026")
     summary = meta.get("summary", full_title)
     byline_note = meta.get("byline_note", "Archived receipts & offline scorer on GitHub")
+    source_url = meta.get("source_url", repo_url)
+    source_label = meta.get("source_label", "Data & code on GitHub")
+    source_icon = ICON_READ if "source_url" in meta else ICON_CODE
+    link_label = meta.get("link_label", "Data")
     date_match = re.match(r"^(\d{4})-(\d{2})", study_dir.name)
-    iso_date = f"{date_match.group(1)}-{date_match.group(2)}" if date_match else "2026-12"
+    iso_date = meta.get("date") or (f"{date_match.group(1)}-{date_match.group(2)}" if date_match else "2026-12")
     month_names = {
         "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
         "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
         "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec",
     }
-    date_short = (
+    date_short = meta.get("date_short") or (
         f"{month_names.get(date_match.group(2), date_match.group(2))} {date_match.group(1)}"
         if date_match
         else "Dec 2026"
@@ -1603,7 +1613,7 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
     <h1>{html.escape(short_title)}{'<span class="visuallyhidden">:</span>' if subtitle else ''}</h1>{subtitle_html}
     <div class="meta"><a class="author" href="/#about">Andrew Seabrook</a><span class="lightdot">·</span><span>{html.escape(kicker)}</span></div>
     <div class="tools">
-      <a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener">{ICON_CODE} Data &amp; code on GitHub</a>
+      <a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener">{source_icon} {html.escape(source_label)}</a>
       <span style="color:var(--muted);font-weight:400">{html.escape(byline_note)}</span>
     </div>
   </header>
@@ -1646,7 +1656,8 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
         "title": short_title,
         "subtitle": subtitle or summary,
         "url": f"/research/{slug}/",
-        "repo_url": repo_url,
+        "repo_url": source_url,
+        "link_label": link_label,
         "study_dir_name": study_dir.name,
     }
 
@@ -1683,7 +1694,7 @@ def render_bibliography_entries(entries: List[Dict[str, Any]], indent: str = "  
         else:
             links_html = (
                 f'{indent}  <a href="{html.escape(e["url"], quote=True)}">{ICON_READ} Read</a>\n'
-                f'{indent}  <a href="{html.escape(e["repo_url"], quote=True)}">Data</a>'
+                f'{indent}  <a href="{html.escape(e["repo_url"], quote=True)}">{html.escape(e.get("link_label", "Data"))}</a>'
             )
         blocks.append(
             f'{indent}<article class="entry" data-kind="{e["kind"]}">\n'
@@ -1866,6 +1877,9 @@ def main() -> int:
             if entry is not None:
                 report_entries.append(entry)
                 print(f"Built report: {out_dir / entry['slug'] / 'index.html'}")
+
+    # Sort field reports newest-first by explicit ISO date (with folder name tie-breaker)
+    report_entries.sort(key=lambda e: (e.get("date", ""), e.get("study_dir_name", "")), reverse=True)
 
     # 4. Chronological bibliography: 18 Dec 2026 papers in reading order, then field reports
     all_entries = paper_entries + report_entries
