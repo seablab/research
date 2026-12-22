@@ -1,4 +1,4 @@
-# Paper I: The Inference Workspace
+# The Inference Workspace
 
 **Andrew Seabrook** · v1.0 (`2026-12-18`) · DOI: [`10.5281/zenodo.25335403`](https://doi.org/10.5281/zenodo.25335403)  
 **Web edition:** [lab.seabrook.co/research/inference-workspace/](https://lab.seabrook.co/research/inference-workspace/) · **1-Page Brief:** [BRIEF.md](BRIEF.md) ([web](https://lab.seabrook.co/research/inference-workspace/brief/))
@@ -19,10 +19,10 @@ See [`repro/README.md`](repro/README.md) for the three evidence levels and live 
 - [`BRIEF.md`](BRIEF.md): One-page forwardable technical brief.
 - [`WHITEPAPER.md`](WHITEPAPER.md): Full v1.0 manuscript.
 - [`Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf`](Seabrook-2026-Paper1-The-Inference-Workspace-v1.0.pdf): Byte-identical copy of the Zenodo deposited PDF.
-- [`CITATION.cff`](CITATION.cff): Standard CFF 1.2.0 citation metadata linking companion Papers II and III.
+- [`CITATION.cff`](CITATION.cff): Standard CFF 1.2.0 citation metadata linking companion papers.
 - [`repro/`](repro/README.md): Self-contained stdlib verification bundle (`feasibility_v2.py`, `causal_controller.py`, `spxf_probe.py`, `score.py`, `test_repro.py`, `data/`, `SHA256SUMS`).
 
 ## Companion Papers
 
-- **Paper II:** [*Staged Prefix Fusion*](../2026-12-staged-prefix-fusion/WHITEPAPER.md) ([`10.5281/zenodo.25396207`](https://doi.org/10.5281/zenodo.25396207))
-- **Paper III:** [*Answer Substitution in Multi-Agent Systems*](../2026-12-answer-substitution/WHITEPAPER.md) ([`10.5281/zenodo.25397729`](https://doi.org/10.5281/zenodo.25397729))
+- [*Staged Prefix Fusion*](../2026-12-staged-prefix-fusion/WHITEPAPER.md) ([`10.5281/zenodo.25396207`](https://doi.org/10.5281/zenodo.25396207))
+- [*Answer Substitution in Multi-Agent Systems*](../2026-12-answer-substitution/WHITEPAPER.md) ([`10.5281/zenodo.25397729`](https://doi.org/10.5281/zenodo.25397729))

@@ -1,4 +1,4 @@
-# Paper II: Staged Prefix Fusion (`SPxF`)
+# Staged Prefix Fusion (`SPxF`)
 
 **Andrew Seabrook** · v1.0 (`2026-12-18`) · DOI: [`10.5281/zenodo.25396207`](https://doi.org/10.5281/zenodo.25396207)  
 **Web edition:** [lab.seabrook.co/research/staged-prefix-fusion/](https://lab.seabrook.co/research/staged-prefix-fusion/) · **1-Page Brief:** [BRIEF.md](BRIEF.md) ([web](https://lab.seabrook.co/research/staged-prefix-fusion/brief/)) · **Build Guide & Agent Spec:** [`../../spxf/`](../../spxf/) ([web](https://lab.seabrook.co/research/staged-prefix-fusion/guide/))
@@ -23,11 +23,11 @@ See [`repro/README.md`](repro/README.md) for the three evidence levels and full 
 - [`BRIEF.md`](BRIEF.md): One-page forwardable technical brief.
 - [`WHITEPAPER.md`](WHITEPAPER.md): Full v1.0 manuscript.
 - [`Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf`](Seabrook-2026-Paper2-Staged-Prefix-Fusion-v1.0.pdf): Byte-identical copy of the Zenodo deposited PDF.
-- [`CITATION.cff`](CITATION.cff): Standard CFF 1.2.0 citation metadata linking companion Papers I and III.
+- [`CITATION.cff`](CITATION.cff): Standard CFF 1.2.0 citation metadata linking companion papers.
 - [`repro/`](repro/README.md): Self-contained stdlib reproduction bundle (`runtime/`, `gate_d/`, `data/`, `score.py`, `test_repro.py`, `SHA256SUMS`).
 
 ## Companion Papers & Live App
 
-- **Paper I:** [*The Inference Workspace*](../2026-12-inference-workspace/WHITEPAPER.md) ([`10.5281/zenodo.25335403`](https://doi.org/10.5281/zenodo.25335403))
-- **Paper III:** [*Answer Substitution in Multi-Agent Systems*](../2026-12-answer-substitution/WHITEPAPER.md) ([`10.5281/zenodo.25397729`](https://doi.org/10.5281/zenodo.25397729))
+- [*The Inference Workspace*](../2026-12-inference-workspace/WHITEPAPER.md) ([`10.5281/zenodo.25335403`](https://doi.org/10.5281/zenodo.25335403))
+- [*Answer Substitution in Multi-Agent Systems*](../2026-12-answer-substitution/WHITEPAPER.md) ([`10.5281/zenodo.25397729`](https://doi.org/10.5281/zenodo.25397729))
 - **Live Application:** [`github.com/seablab/tornus`](https://github.com/seablab/tornus) ([lab.seabrook.co/tornus/](https://lab.seabrook.co/tornus/))

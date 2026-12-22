@@ -8,14 +8,14 @@ Python 3.11+ standard library only (zero third-party packages):
   2. Stage 1 ($0 local BM25 index) -> Stage 3A (compact passage co-read with
      `UNRESOLVED: insufficient_scope` escalation) -> Stage 4 (warm bank consultation).
   3. Two handoff contracts:
-     - Within trust zone (Paper III): candidate framing (`trust="HYPOTHESIS"`, no `"status":"OK"`)
+     - Within trust zone (Answer Substitution): candidate framing (`trust="HYPOTHESIS"`, no `"status":"OK"`)
        + explicit `claim` beside verbatim quoted `lines`, checked at $0 by host code.
-     - Across `local_private -> cloud` boundary (Paper II): `RESTRICTED_BRIDGE_PACKET`
+     - Across `local_private -> cloud` boundary (Staged Prefix Fusion): `RESTRICTED_BRIDGE_PACKET`
        (allowlisted `key=value` facts only, <= 1,536B, zero raw source quotes).
   4. Single-bank `EPOCH` bump + `RebaseReceipt` invalidation keeping sibling banks 100% warm.
   5. Atomic 5-check causal `commit_mutation()`, `checkpoint_and_reset()`, zero-LLM
      topological thread projection, Abort-on-Zero-Cache breaker, and strictly causal
-     online refresh (`CausalOnlineController` from Paper I).
+     online refresh (`CausalOnlineController` from The Inference Workspace).
 
 Usage:
     python3 -B quickstart.py                      # $0.00 offline walkthrough (local cache simulator)
@@ -108,10 +108,10 @@ class LocalBM25Index:
 
 
 # ==============================================================================
-# Paper III: Within-Trust-Zone Inline-Provenance Brief Verifier ($0 Host Check)
+# Answer Substitution: Within-Trust-Zone Inline-Provenance Brief Verifier ($0 Host Check)
 # ==============================================================================
 def verify_within_zone_brief(brief: dict[str, Any], bank_files: dict[str, str]) -> None:
-    """Enforce Paper III's within-domain anti-substitution contract at $0.
+    """Enforce the within-domain anti-substitution contract at $0.
 
     Rejects:
       - Authoritative stamps (`status == "OK"` or `trust == "VERIFIED"` on unverified briefs)
@@ -393,7 +393,7 @@ def run_walkthrough(*, live: bool = False, base_url: str = "", model: str = "ope
     )
     print(f"   Broad audit  -> Escalated to Stage {broad['stage']} (bank_calls={broad['bank_calls']}; cold prime)")
 
-    # 3. Warm re-query + Paper III within-zone inline provenance verification ($0 host check)
+    # 3. Warm re-query + within-zone inline provenance verification ($0 host check)
     warm_auth = app.ctx.query_bank("sdk_auth", "Explain legacy refresh verification with verbatim lines.")
     print(f"\n3. Warm query on sdk_auth: cached_tokens={warm_auth['cached_tokens']}/{warm_auth['prompt_tokens']}")
     if not live:
@@ -410,7 +410,7 @@ def run_walkthrough(*, live: bool = False, base_url: str = "", model: str = "ope
         )
         app.ctx.append_packet(pkt_auth)
         app.bank_packets["sdk_auth"].append(pkt_auth.packet_id)
-        print("   Within-zone Paper III verifier PASS (candidate framing + verbatim lines matched source).")
+        print("   Within-zone inline-provenance verifier PASS (candidate framing + verbatim lines matched source).")
 
     # 4. Cross-zone local_private -> cloud RESTRICTED_BRIDGE_PACKET handoff
     bridge_pkt = FusionPacket(
@@ -453,7 +453,7 @@ def run_walkthrough(*, live: bool = False, base_url: str = "", model: str = "ope
         f"sibling policy_limits stayed warm (cached={r_pol_after['cached_tokens']}/{r_pol_after['prompt_tokens']})."
     )
 
-    # 7. Strictly causal online refresh decision (Paper I CausalOnlineController)
+    # 7. Strictly causal online refresh decision (The Inference Workspace CausalOnlineController)
     obs = CausalObservation(
         now_s=5440.0,
         banks=("sdk_auth", "policy_limits"),

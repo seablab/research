@@ -6,7 +6,7 @@ Tests all 8 mandatory SPxF integration controls documented in spxf/GUIDE.md & AG
   2. Cache-hit verification on Turn 2 of a frozen bank
   3. Abort-on-Zero-Cache circuit breaker on cached_tokens==0 and transport TimeoutError
   4. Stage 3A local fast-exit (0 bank calls) vs. UNRESOLVED -> Stage 4 escalation
-  5. Within-trust-zone Paper III verifier rejecting `"status":"OK"`, missing claims, and fabricated quotes
+  5. Within-trust-zone inline-provenance verifier rejecting `"status":"OK"`, missing claims, and fabricated quotes
   6. Isolated single-bank EPOCH rebase keeping sibling banks warm and rejecting stale-epoch commits
   7. Atomic 5-check causal commit failing controls (zero state drift on rejection)
   8. Cross-zone local_private -> cloud egress guard blocking unauthorized payloads with 0 transport calls
@@ -128,7 +128,7 @@ def test_5_within_zone_provenance_controls() -> None:
             pass
         else:
             raise AssertionError(f"verify_within_zone_brief failed to reject bad case #{idx}")
-    print("[PASS] 5. Paper III within-zone inline-provenance positive & failing controls")
+    print("[PASS] 5. Within-zone inline-provenance positive & failing controls")
 
 
 def test_6_epoch_rebase_and_7_causal_commits() -> None:

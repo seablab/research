@@ -31,9 +31,9 @@ Every published preprint and field report includes a one-page technical brief (p
 
 | Paper | Core Question & Strongest Measured Finding | Start Inspecting |
 | :--- | :--- | :--- |
-| **Paper III: Answer Substitution in Multi-Agent Systems** | **Why does a tool-equipped coding agent adopt an erroneous specialist brief even after reading the contradicting source files?** Across `1,128` sessions (`5` model families, `11` cohorts), an erroneous structured brief cut `GPT-6.1 Terra` from `24/24` to `4/24` (`-83.33 pp`, McNemar `p = 1.91e-06`), overriding `all_files` in `15/20` misses. Across `264` matched blocks (`792` editors), candidate framing + inline `claim` & verbatim `lines` drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`B_evidence_strict`)**, recovering `Terra` to `24/24` and `Opus 5.5` to `21/24` while exposing residual zero-read conformity (`14/24`) on `Sonnet 5.5`. | [1-Page Brief](https://lab.seabrook.co/research/answer-substitution/brief/) ([MD](papers/2026-12-answer-substitution/BRIEF.md)) · [Code & Repro](papers/2026-12-answer-substitution/repro/) · [Full Paper](https://lab.seabrook.co/research/answer-substitution/) · [DOI](https://doi.org/10.5281/zenodo.25397729) |
-| **Paper I: The Inference Workspace** | **How much warm context can a system hold across `K` disjoint prefix banks beyond a single context window `W`?** Derives the Workspace Capacity Law across KV memory, slots, cached-read TPM accounting (`alpha_read`), and queueing. On a `96 GiB` GPU (`3,219` requests), `FP8` KV nearly doubled usable pool (`231,424 -> 452,608` tok, `11.05x W`) and `feasibility_v2.py` predicted `16/16` binding walls (`15/16` exact-`K` median). On `gpt-6-luna` (`132` min), strictly causal `causal_controller.py` matched `76/76` foreground hits with `-72%` warmers (`7` vs. `25`) and `-32.38%` total cost vs. passive. On cloud `subq-savant-1.4`, `4` streams held `12.94M` tokens warm (`99.996%`). | [1-Page Brief](https://lab.seabrook.co/research/inference-workspace/brief/) ([MD](papers/2026-12-inference-workspace/BRIEF.md)) · [Code & Repro](papers/2026-12-inference-workspace/repro/) · [Full Paper](https://lab.seabrook.co/research/inference-workspace/) · [DOI](https://doi.org/10.5281/zenodo.25335403) |
-| **Paper II: Staged Prefix Fusion (`SPxF`)** | **When does a multi-bank warm prefix architecture beat plain file search, and when does search win decisively?** Evaluates a client-side `frozen` + `mutable-tail` reference runtime (`spxf_runtime.py`, `18/18` zero-call egress controls) and a 5-stage autonomous router (`Gate D`, `1,216` settled calls over `2.75M` tokens of IETF RFCs + errata): `18/18` paired latency wins (`p = 7.63e-06`), `2.61x` faster p90 (`28.17 s` vs. `73.53 s`), `78.42%` vs. `74.78%` Micro-F1, `-40.0%` warm bank calls and `-31.4%` warm cost vs. always-warm SPxF. Maps clear negative boundaries where Grep/BM25 wins by `46.45x` cost on sparse needles (`Exp 6`) and Python + search wins by `6.5x` on templated monorepos. | [Build Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](spxf/)) · [1-Page Brief](https://lab.seabrook.co/research/staged-prefix-fusion/brief/) ([MD](papers/2026-12-staged-prefix-fusion/BRIEF.md)) · [Code & Repro](papers/2026-12-staged-prefix-fusion/repro/) · [Full Paper](https://lab.seabrook.co/research/staged-prefix-fusion/) · [DOI](https://doi.org/10.5281/zenodo.25396207) |
+| **Answer Substitution in Multi-Agent Systems** | **Why does a tool-equipped coding agent adopt an erroneous specialist brief even after reading the contradicting source files?** Across `1,128` sessions (`5` model families, `11` cohorts), an erroneous structured brief cut `GPT-6.1 Terra` from `24/24` to `4/24` (`-83.33 pp`, McNemar `p = 1.91e-06`), overriding `all_files` in `15/20` misses. Across `264` matched blocks (`792` editors), candidate framing + inline `claim` & verbatim `lines` drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`B_evidence_strict`)**, recovering `Terra` to `24/24` and `Opus 5.5` to `21/24` while exposing residual zero-read conformity (`14/24`) on `Sonnet 5.5`. | [1-Page Brief](https://lab.seabrook.co/research/answer-substitution/brief/) ([MD](papers/2026-12-answer-substitution/BRIEF.md)) · [Code & Repro](papers/2026-12-answer-substitution/repro/) · [Full Paper](https://lab.seabrook.co/research/answer-substitution/) · [DOI](https://doi.org/10.5281/zenodo.25397729) |
+| **The Inference Workspace** | **How much warm context can a system hold across `K` disjoint prefix banks beyond a single context window `W`?** Derives the Workspace Capacity Law across KV memory, slots, cached-read TPM accounting (`alpha_read`), and queueing. On a `96 GiB` GPU (`3,219` requests), `FP8` KV nearly doubled usable pool (`231,424 -> 452,608` tok, `11.05x W`) and `feasibility_v2.py` predicted `16/16` binding walls (`15/16` exact-`K` median). On `gpt-6-luna` (`132` min), strictly causal `causal_controller.py` matched `76/76` foreground hits with `-72%` warmers (`7` vs. `25`) and `-32.38%` total cost vs. passive. On cloud `subq-savant-1.4`, `4` streams held `12.94M` tokens warm (`99.996%`). | [1-Page Brief](https://lab.seabrook.co/research/inference-workspace/brief/) ([MD](papers/2026-12-inference-workspace/BRIEF.md)) · [Code & Repro](papers/2026-12-inference-workspace/repro/) · [Full Paper](https://lab.seabrook.co/research/inference-workspace/) · [DOI](https://doi.org/10.5281/zenodo.25335403) |
+| **Staged Prefix Fusion (`SPxF`)** | **When does a multi-bank warm prefix architecture beat plain file search, and when does search win decisively?** Evaluates a client-side `frozen` + `mutable-tail` reference runtime (`spxf_runtime.py`, `18/18` zero-call egress controls) and a 5-stage autonomous router (`Gate D`, `1,216` settled calls over `2.75M` tokens of IETF RFCs + errata): `18/18` paired latency wins (`p = 7.63e-06`), `2.61x` faster p90 (`28.17 s` vs. `73.53 s`), `78.42%` vs. `74.78%` Micro-F1, `-40.0%` warm bank calls and `-31.4%` warm cost vs. always-warm SPxF. Maps clear negative boundaries where Grep/BM25 wins by `46.45x` cost on sparse needles (`Exp 6`) and Python + search wins by `6.5x` on templated monorepos. | [Build Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](spxf/)) · [1-Page Brief](https://lab.seabrook.co/research/staged-prefix-fusion/brief/) ([MD](papers/2026-12-staged-prefix-fusion/BRIEF.md)) · [Code & Repro](papers/2026-12-staged-prefix-fusion/repro/) · [Full Paper](https://lab.seabrook.co/research/staged-prefix-fusion/) · [DOI](https://doi.org/10.5281/zenodo.25396207) |
 
 ### Field Reports (August–December 2026)
 
@@ -55,7 +55,7 @@ git clone https://github.com/seablab/research.git
 cd research
 ```
 
-### Paper III: Answer Substitution (`1,128` sessions, `2.63M` deterministic plan evaluations)
+### Answer Substitution in Multi-Agent Systems (`1,128` sessions, `2.63M` deterministic plan evaluations)
 
 ```bash
 cd papers/2026-12-answer-substitution/repro
@@ -64,7 +64,7 @@ python3 -B test_repro.py   # Oracle, Desk sandbox, retrieval timing, prompt zero
 python3 -B replay.py --dry-run --arms B_opaque B_evidence_strict --limit 2  # Inspect live replay prompts ($0.00)
 ```
 
-### Paper I: The Inference Workspace (`3,219` GPU attempts, `132`-min causal refresh trace, cloud receipts)
+### The Inference Workspace (`3,219` GPU attempts, `132`-min causal refresh trace, cloud receipts)
 
 ```bash
 cd papers/2026-12-inference-workspace/repro
@@ -73,7 +73,7 @@ python3 -B test_repro.py   # Zero-lookahead causality failing controls, feasibil
 python3 -B spxf_probe.py --dry-run  # Preview live OpenAI-compatible multi-bank provider probe ($0.00)
 ```
 
-### Paper II: Staged Prefix Fusion (`spxf_runtime.py`, `18` egress failing controls, `1,216` Gate D receipts)
+### Staged Prefix Fusion (`spxf_runtime.py`, `18` egress failing controls, `1,216` Gate D receipts)
 
 ```bash
 cd papers/2026-12-staged-prefix-fusion/repro
@@ -97,10 +97,10 @@ This repository explicitly separates three distinct evidence levels:
 | Evidence Level | What It Establishes | How to Run It Here |
 | :--- | :--- | :--- |
 | **1. Re-scoring archived outputs (`$0.00` offline)** | Published numbers follow deterministically from the released transcripts, receipts, and grading/scoring code. | `python3 -B score.py` and `python3 -B test_repro.py` inside each paper's `repro/` directory (or study root). |
-| **2. Fresh live model calls / probes (documented budget)** | The observed behavior or hardware wall can be tested again under current model weights, providers, or local GPUs. | Paper III: `replay.py` (with hard `--max-usd` cap; `$0.05–$0.30` for a 4-task smoke run, `$0.16–$2.50` per 24-task arm). Paper I: `spxf_probe.py` (`$0.00` on local `vLLM`, or provider-metered cloud probe). Studies 1 & 2: per-study `replay.py`. |
+| **2. Fresh live model calls / probes (documented budget)** | The observed behavior or hardware wall can be tested again under current model weights, providers, or local GPUs. | *Answer Substitution*: `replay.py` (with hard `--max-usd` cap; `$0.05–$0.30` for a 4-task smoke run, `$0.16–$2.50` per 24-task arm). *The Inference Workspace*: `spxf_probe.py` (`$0.00` on local `vLLM`, or provider-metered cloud probe). Studies 1 & 2: per-study `replay.py`. |
 | **3. Independent outside reproduction** | Someone outside the original authoring workflow can obtain, challenge, or bound the finding on tasks or environments they control. | Open an issue in [`seablab/research/issues`](https://github.com/seablab/research/issues) with model version, environment, and outcome (including negative results or counterexamples). |
 
-**What stays archived off-repo:** Only raw uncompressed multi-gigabyte per-call HTTP/SSE wire dumps (`~85 MB` for Paper III, `~95 MB` for Paper I, `~4.8 GB` for Paper II Study 3 v2) remain archived off-repo so `git clone` stays fast and lightweight. Every session transcript, submitted plan, tool trace, attempt record, settled cost receipt, benchmark source file, deterministic oracle, runtime, and verifier needed to audit every published table and figure is public in this repository.
+**What stays archived off-repo:** Only raw uncompressed multi-gigabyte per-call HTTP/SSE wire dumps (`~85 MB` for *Answer Substitution*, `~95 MB` for *The Inference Workspace*, `~4.8 GB` for *Staged Prefix Fusion* Study 3 v2) remain archived off-repo so `git clone` stays fast and lightweight. Every session transcript, submitted plan, tool trace, attempt record, settled cost receipt, benchmark source file, deterministic oracle, runtime, and verifier needed to audit every published table and figure is public in this repository.
 
 See [METHODOLOGY.md](METHODOLOGY.md) for evaluation design, failing-control standards, statistical conventions, and vendor disclosure policy.
 
@@ -120,9 +120,9 @@ seablab/research/
 │   ├── quickstart.py                          # Minimal runnable SPxF starter app ($0 simulator or --live)
 │   └── test_quickstart.py                     # Offline failing-control suite for quickstart.py
 ├── papers/
-│   ├── 2026-12-inference-workspace/           # Paper I (WHITEPAPER.md, PDF, BRIEF.md, repro/)
-│   ├── 2026-12-staged-prefix-fusion/          # Paper II (WHITEPAPER.md, PDF, BRIEF.md, repro/)
-│   └── 2026-12-answer-substitution/           # Paper III (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+│   ├── 2026-12-inference-workspace/           # The Inference Workspace (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+│   ├── 2026-12-staged-prefix-fusion/          # Staged Prefix Fusion (WHITEPAPER.md, PDF, BRIEF.md, repro/)
+│   └── 2026-12-answer-substitution/           # Answer Substitution (WHITEPAPER.md, PDF, BRIEF.md, repro/)
 ├── studies/
 │   ├── 2026-12-subq-savant-sparse-reality/    # Study 2 field report, receipts, scorer & replay
 │   ├── 2026-12-decision-models-audit/         # Study 1 field report, receipts, scorer & replay
