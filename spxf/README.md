@@ -3,7 +3,7 @@
 Practical engineering guide, coding-agent architecture spec, and runnable Python starter app for building **Staged Prefix Fusion (`SPxF`)** into real applications over unmodified OpenAI-compatible cloud APIs or local inference servers (`vLLM`, `SGLang`, `llama-server`).
 
 - **Formatted Web Guide:** [lab.seabrook.co/research/staged-prefix-fusion/guide/](https://lab.seabrook.co/research/staged-prefix-fusion/guide/)
-- **Companion Papers:** [Paper I: The Inference Workspace](https://lab.seabrook.co/research/inference-workspace/) · [Paper II: Staged Prefix Fusion](https://lab.seabrook.co/research/staged-prefix-fusion/) · [Paper III: Answer Substitution](https://lab.seabrook.co/research/answer-substitution/)
+- **Companion Papers:** [The Inference Workspace](https://lab.seabrook.co/research/inference-workspace/) · [Staged Prefix Fusion](https://lab.seabrook.co/research/staged-prefix-fusion/) · [Answer Substitution in Multi-Agent Systems](https://lab.seabrook.co/research/answer-substitution/)
 - **Live Reference Application:** [github.com/seablab/tornus](https://github.com/seablab/tornus)
 
 ---
@@ -27,7 +27,7 @@ tests before modifying code.
 
 | File | Audience | What It Gives You |
 | :--- | :--- | :--- |
-| [`GUIDE.md`](GUIDE.md) | Engineers & Agents | Full end-to-end engineering blueprint: Go/No-Go gate, capacity sizing (Paper I), bank packing & provider adapters, 5-stage cascade & 4 topologies (Paper II), inline-provenance vs. egress-guarded handoffs (Paper II & III), 5-check causal commit guards, production hardening checklist, and acceptance tests. |
+| [`GUIDE.md`](GUIDE.md) | Engineers & Agents | Full end-to-end engineering blueprint: Go/No-Go gate, capacity sizing (*The Inference Workspace*), bank packing & provider adapters, 5-stage cascade & 4 topologies (*Staged Prefix Fusion*), inline-provenance vs. egress-guarded handoffs (*Staged Prefix Fusion* & *Answer Substitution*), 5-check causal commit guards, production hardening checklist, and acceptance tests. |
 | [`AGENT_PROMPT.md`](AGENT_PROMPT.md) | Coding Agents | Structured implementation specification: codebase discovery checklist, exact JSON handoff schemas, mandatory invariant list, and the 8 automated failing-control tests an agent must pass before finishing. |
 | [`quickstart.py`](quickstart.py) | Builders | Minimal, zero-dependency runnable Python 3.11+ starter app wiring the repo's verbatim [`spxf_runtime.py`](../papers/2026-12-staged-prefix-fusion/repro/runtime/spxf_runtime.py) and [`causal_controller.py`](../papers/2026-12-inference-workspace/repro/causal_controller.py) across Stages 1, 3A, 4, and 5, inline-provenance quote checking, single-bank `EPOCH` rebasing, and `local_private -> cloud` egress guarding. Runs at `$0.00` offline by default or `--live` against any OpenAI-compatible / local `vLLM` server. |
 | [`test_quickstart.py`](test_quickstart.py) | Verification | Offline `$0.00` positive and failing-control tests covering every path in `quickstart.py`. |

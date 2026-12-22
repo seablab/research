@@ -1350,7 +1350,7 @@ def build_paper_page(
 {render_site_header("research")}
 <main class="frame" id="{html.escape(slug)}">
   <header class="paper-title">
-    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span>Preprint<span class="lightdot">·</span>{html.escape(meta['paper_number'])}</div>
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span>Preprint</div>
     <h1>{html.escape(meta['title'])}<span class="visuallyhidden">:</span></h1>
     <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
@@ -1422,7 +1422,7 @@ def build_paper_page(
 
     return {
         "kind": "paper",
-        "label": meta["paper_number"],
+        "label": "Preprint",
         "date": meta["date"],
         "date_short": meta["date_short"],
         "slug": slug,
@@ -1466,7 +1466,7 @@ def build_brief_page(
         if repro_url
         else ""
     )
-    brief_desc = f"One-page technical brief and reproduction guide for {meta['title']} ({meta['paper_number']})."
+    brief_desc = f"One-page technical brief and reproduction guide for {meta['title']}."
 
     brief_html = f"""<!doctype html>
 <html lang="en">
@@ -1493,7 +1493,7 @@ def build_brief_page(
 {render_site_header("research")}
 <main class="frame" id="{html.escape(slug)}-brief">
   <header class="paper-title">
-    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['paper_number'])}</a><span class="slash">/</span>1-Page Technical Brief</div>
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['title'])}</a><span class="slash">/</span>1-Page Technical Brief</div>
     <h1>{html.escape(meta['title'])}<span class="visuallyhidden">:</span></h1>
     <p class="subtitle">{format_subtitle_html(meta['subtitle'])}</p>
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><time datetime="{html.escape(meta['date'])}">{html.escape(meta['date_display'])}</time><span class="lightdot">·</span>v{html.escape(meta['version'])}</div>
@@ -1597,7 +1597,7 @@ def build_guide_page(
 {render_site_header("research")}
 <main class="frame" id="{html.escape(slug)}-guide">
   <header class="paper-title">
-    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['paper_number'])}</a><span class="slash">/</span>Engineering &amp; Agent Integration Guide</div>
+    <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['title'])}</a><span class="slash">/</span>Engineering &amp; Agent Integration Guide</div>
     <h1>Implementing {html.escape(meta['title'])}</h1>
     <p class="subtitle">Practical architecture guide, handoff schemas, starter code, and failing controls for applications and coding agents</p>
     <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><span>Python 3.11+ stdlib reference</span></div>

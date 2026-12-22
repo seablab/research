@@ -52,12 +52,12 @@ When implementing SPxF, include every layer relevant to the target app (you may 
 ### 3. Stage-4 Consultation Topology & Handoff Contract
 - Choose the simplest matching topology (`A`: hub-and-spoke / `Strict T5` stall gate; `B`: co-creation dialogue/executor split; `C`: `.tsv` map-reduce joined in Python; `D`: parallel Phase A recall → `$0` verbatim quote check → parallel Phase B `±12`-line verifier).
 - Cap parallel fanout to respect local GPU slot deadlines (`<= 4–8` workers on single GPU) and provider rolling-60s `T_TPM` reservations.
-- **Within a shared trust domain (Paper III anti-substitution contract):**
+- **Within a shared trust domain (*Answer Substitution* anti-substitution contract):**
   - NEVER pass `"status": "OK"` opaque conclusion tables without inline source text to a downstream editing/decision agent.
   - Use candidate field names (`candidate_claims` / `candidate_rows`, `cited_evidence`, `trust: "HYPOTHESIS"`).
   - Require every specialist claim to travel alongside verbatim source `lines` (`±12`-line excerpts on large banks), checked deterministically at `$0` by host code against the pinned bank text before delivery to the coordinator.
   - Recommend testing the chosen coordinator model with [`papers/2026-12-answer-substitution/repro/replay.py`](../papers/2026-12-answer-substitution/repro/replay.py) (`--limit 4 --max-usd 0.30`) to check for zero-read conformity.
-- **Across `local_private -> cloud` boundaries (Paper II egress contract):**
+- **Across `local_private -> cloud` boundaries (*Staged Prefix Fusion* egress contract):**
   - NEVER include raw source quotes or free-form prose in outbound cloud packets.
   - Enforce `RESTRICTED_BRIDGE_PACKET` (`allowlisted key=value` facts only, `<= 1,536` bytes total outbound payload, regex scrub for secrets/PII/paths, registered `source_bank` validation, zero outbound HTTP calls on rejection).
 

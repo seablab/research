@@ -1,7 +1,7 @@
 # Staged Prefix Fusion (`SPxF`): Engineering & Integration Guide
 
 **Author:** Andrew Seabrook (Seabrook Lab)  
-**Covers:** [Paper I: The Inference Workspace](https://lab.seabrook.co/research/inference-workspace/) · [Paper II: Staged Prefix Fusion](https://lab.seabrook.co/research/staged-prefix-fusion/) · [Paper III: Answer Substitution](https://lab.seabrook.co/research/answer-substitution/)  
+**Covers:** [The Inference Workspace](https://lab.seabrook.co/research/inference-workspace/) · [Staged Prefix Fusion](https://lab.seabrook.co/research/staged-prefix-fusion/) · [Answer Substitution in Multi-Agent Systems](https://lab.seabrook.co/research/answer-substitution/)  
 **Reference Code:** [`spxf/quickstart.py`](https://github.com/seablab/research/blob/main/spxf/quickstart.py) · [`spxf_runtime.py`](https://github.com/seablab/research/blob/main/papers/2026-12-staged-prefix-fusion/repro/runtime/spxf_runtime.py) · [`causal_controller.py`](https://github.com/seablab/research/blob/main/papers/2026-12-inference-workspace/repro/causal_controller.py) · [`spxf_probe.py`](https://github.com/seablab/research/blob/main/papers/2026-12-inference-workspace/repro/spxf_probe.py)
 
 This document is the practical engineering manual for integrating **Staged Prefix Fusion (`SPxF`)** into an application over unmodified hosted APIs (`OpenAI`, `Anthropic`, `Google`, `Subquadratic`, `OpenRouter`) or local inference engines (`vLLM`, `SGLang`, `llama-server`). It distills the three companion papers into concrete sizing formulas, message layouts, execution stages, handoff schemas, concurrency guards, and failing-control tests.
@@ -14,7 +14,7 @@ This document is the practical engineering manual for integrating **Staged Prefi
 
 SPxF is a staged cascade, not an instruction to keep everything warm in KV cache. Start with `0` warm banks (local lexical/symbol index + deterministic code + compact passage co-read) and add warm prefix banks only when your workload triggers one of the regimes below:
 
-| Workload Pattern | Start Here (`0` Warm Banks) | Signal to Add `SPxF` | Recommended SPxF Configuration | Measured Trade-Off (Papers I–III) |
+| Workload Pattern | Start Here (`0` Warm Banks) | Signal to Add `SPxF` | Recommended SPxF Configuration | Measured Trade-Off |
 | :--- | :--- | :--- | :--- | :--- |
 | **Narrow symbol lookup, exact catalog math, or boilerplate monorepo** | Local BM25 / `ripgrep` + deterministic Python scripts (Stages 1–3A). | **None for these queries.** Do not wake warm banks. | Keep Stages 1–3A in front so narrow turns exit locally in `<50 ms` to `~3 s`. | Grep+BM25 beat SPxF by `46.45x` cost on sparse needles (`Exp 6`); Python + search beat warm banks by `6.5x` cost on a `7.2M` templated monorepo (`99.63%` boilerplate). |
 | **Single-window session crossing pricing cliffs (`300K–950K` tok)** | Monolithic single prompt (`<= 1M`). | Prompt crosses a retroactive cliff (e.g., OpenAI `>272K` `2x` multiplier), or growing chat tail degrades cache/cost. | Split into `<272K` `frozen` banks (`~120K–145K` tok each) + `mutable-tail` **Checkpoint-and-Reset**. | `-47.06%` usage cost (`Exp 5D`, trading `3.44x` median latency); `99.982%` Turn-1 reuse after reset (`4–18` turn payback). |
@@ -27,9 +27,9 @@ SPxF is a staged cascade, not an instruction to keep everything warm in KV cache
 
 ---
 
-## 2. Capacity Sizing & Pre-Deployment Probing (Paper I)
+## 2. Capacity Sizing & Pre-Deployment Probing
 
-Before writing application orchestration code, measure four hardware and provider constants that govern your workspace ceiling $C(K)$:
+Following [*The Inference Workspace*](https://lab.seabrook.co/research/inference-workspace/), before writing application orchestration code, measure four hardware and provider constants that govern your workspace ceiling $C(K)$:
 
 1. **Physical KV Pool ($M_{\text{pool}}$):** Total KV-cache token capacity on your GPU/cluster (on local `vLLM`, visible in server startup logs). Exceeding $M_{\text{pool}}$ by even `3.1%` causes a **`43x–61x` eviction cliff** as oldest banks silently fall back to cold prefill. Always budget `<= 85%–90%` of $M_{\text{pool}}$.
 2. **Cached-Read Quota Weight ($\alpha_{\text{read}}$):** What fraction of a cached prefix hit counts against your rolling 60-second input-token rate limit (`ITPM`):
@@ -97,9 +97,9 @@ Because KV caching is strictly left-to-right, modifying bytes inside a `frozen` 
 
 ---
 
-## 4. Implementing the 5-Stage Execution Cascade (Paper II)
+## 4. Implementing the 5-Stage Execution Cascade
 
-Place cheap local stages in front of warm banks so simple requests never consume bank latency or quota:
+In [*Staged Prefix Fusion*](https://lab.seabrook.co/research/staged-prefix-fusion/), cheap local stages sit in front of warm banks so simple requests never consume bank latency or quota:
 
 ```text
 Incoming request
@@ -139,18 +139,18 @@ Incoming request
 
 ---
 
-## 5. Cross-Bank Handoff & Trust-Boundary Contracts (Papers II & III)
+## 5. Cross-Bank Handoff & Trust-Boundary Contracts
 
-The single most dangerous failure mode in multi-agent / multi-bank apps happens when a specialist bank hands a summary to a downstream coordinator. Paper II and Paper III establish **two opposite rules depending on whether the handoff crosses a trust boundary**:
+The single most dangerous failure mode in multi-agent / multi-bank apps happens when a specialist bank hands a summary to a downstream coordinator. [*Staged Prefix Fusion*](https://lab.seabrook.co/research/staged-prefix-fusion/) and [*Answer Substitution*](https://lab.seabrook.co/research/answer-substitution/) establish **two opposite rules depending on whether the handoff crosses a trust boundary**:
 
-### 5.1 Rule A: Within a Shared Trust Domain (Preventing Answer Substitution, Paper III)
+### 5.1 Rule A: Within a Shared Trust Domain (Preventing Answer Substitution)
 
-**Do NOT assume that giving a downstream coordinator `read_file` or code-execution tools protects it from an erroneous specialist summary.** In Paper III (`1,128` sessions across `5` model families), handing `GPT-6.1 Terra` an erroneous JSON brief stamped `"status": "OK"` dropped exact accuracy from `24/24` (`100%`) solo to `4/24` (`16.7%`, `p = 1.91e-06`), overriding the contradicting source files it had already read into its own transcript in `15/20` misses.
+**Do NOT assume that giving a downstream coordinator `read_file` or code-execution tools protects it from an erroneous specialist summary.** In *Answer Substitution* (`1,128` sessions across `5` model families), handing `GPT-6.1 Terra` an erroneous JSON brief stamped `"status": "OK"` dropped exact accuracy from `24/24` (`100%`) solo to `4/24` (`16.7%`, `p = 1.91e-06`), overriding the contradicting source files it had already read into its own transcript in `15/20` misses.
 
 Two separate failure modes require two concrete schema changes on every within-domain `SpecialistBrief`:
 
 1. **Use candidate framing (fixes skipped retrieval):** Omit authoritative stamps (`"status": "OK"`, `"VERIFIED"`). Name fields `candidate_rows` / `candidate_claims` and `cited_evidence`, and stamp `trust: "HYPOTHESIS"` until machine-checked.
-2. **Inline explicit `claim` premises beside verbatim quoted `lines` (fixes post-retrieval override):** Do not return bare `path:line` pointers alone. Place the specialist's inferred rule (`claim`) directly alongside verbatim source lines (`lines`, bounded to `±12`-line windows on large banks) and run a `$0` host substring check verifying the quoted lines appear verbatim in the source file. In Paper III, this drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`0.0%`)** across all 8 contributing cohorts.
+2. **Inline explicit `claim` premises beside verbatim quoted `lines` (fixes post-retrieval override):** Do not return bare `path:line` pointers alone. Place the specialist's inferred rule (`claim`) directly alongside verbatim source lines (`lines`, bounded to `±12`-line windows on large banks) and run a `$0` host substring check verifying the quoted lines appear verbatim in the source file. In *Answer Substitution*, this drove strictly pre-edit override from `25/173` (`B_opaque`) and `29/211` (`B_schema_only`) to **`0/117` (`0.0%`)** across all 8 contributing cohorts.
 
 #### Recommended Within-Domain JSON Handoff Schema
 
@@ -184,9 +184,9 @@ Two separate failure modes require two concrete schema changes on every within-d
 
 **Two explicit limits to keep in mind:**
 - **Errors of omission:** Verbatim inline quotes let the coordinator catch *errors of commission* (a specialist misreading a cited line), not *errors of omission* (a specialist failing to mention a conflicting file elsewhere in a large partition).
-- **Model-dependent zero-read conformity:** Formatting alone is not a guarantee on every model (`Claude Sonnet 5.5` still skipped target reads `0/24` and propagated `14/24` traps under `B_combined`). Test your chosen coordinator model with Paper III's 4-task live smoke harness (`papers/2026-12-answer-substitution/repro/replay.py --limit 4 --max-usd 0.30`) before deploying it with cheaper specialist readers.
+- **Model-dependent zero-read conformity:** Formatting alone is not a guarantee on every model (`Claude Sonnet 5.5` still skipped target reads `0/24` and propagated `14/24` traps under `B_combined`). Test your chosen coordinator model with the *Answer Substitution* 4-task live smoke harness (`papers/2026-12-answer-substitution/repro/replay.py --limit 4 --max-usd 0.30`) before deploying it with cheaper specialist readers.
 
-### 5.2 Rule B: Across `local_private -> cloud` Trust Boundaries (Paper II)
+### 5.2 Rule B: Across `local_private -> cloud` Trust Boundaries
 
 **Never place raw source quotes or free-form prose in packets crossing from a private local bank to an external cloud API.** Instead, enforce a transport-layer egress guard (`enforce_egress_guard()` in `spxf_runtime.py`) BEFORE the HTTP call:
 
@@ -216,7 +216,7 @@ After committing, append a `StateReceipt` (`Seq: N`) and render the unified view
 ### 6.2 Refreshing & Resilience Controls
 
 - **Abort-on-Zero-Cache Circuit Breaker:** On every expected warm query or keep-warm ping, inspect `usage.prompt_tokens_details.cached_tokens`. If `cached_tokens == 0` (or a transport error occurs), immediately trip `bank.keepwarm_halted = True` so a misconfigured header or evicted replica never loops silently burning cold-prefill bills.
-- **Strictly Causal Online Refresh (`causal_controller.py`):** When sessions have intermittent bursts and idle periods on cloud TTL endpoints, replace blind periodic pings with `CausalOnlineController` (from Paper I). It uses strictly past access timestamps (`t_obs <= now_s`, zero future lookahead), anchors deadlines to `request_start_s + H`, computes a Bayesian hit probability against the `c_warm / (c_miss - c_warm)` break-even ratio, and cools dormant banks automatically (cutting warmers `72%` at `76/76` foreground hits in Gate B).
+- **Strictly Causal Online Refresh (`causal_controller.py`):** When sessions have intermittent bursts and idle periods on cloud TTL endpoints, replace blind periodic pings with `CausalOnlineController` (from *The Inference Workspace*). It uses strictly past access timestamps (`t_obs <= now_s`, zero future lookahead), anchors deadlines to `request_start_s + H`, computes a Bayesian hit probability against the `c_warm / (c_miss - c_warm)` break-even ratio, and cools dormant banks automatically (cutting warmers `72%` at `76/76` foreground hits in Gate B).
 - **When to stay `passive`:** On short sessions, local GPUs (`alpha_read = 0`, zero TTL), or cloud endpoints exhibiting unpinned multi-replica eviction near capacity, skip background keepalives and rely on organic hits.
 - **Leader-Gated Cold Priming:** When multiple concurrent requests hit an unprimed bank (`w > 1`), hold followers behind a single-flight lock while one leader primes the bank so you pay `1x` cold prefill instead of `w x`.
 
