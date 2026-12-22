@@ -1013,7 +1013,7 @@ def render_site_header(active_nav: str = "research") -> str:
 
     return (
         '<header class="frame top">\n'
-        '  <a class="nameplate" href="/"><span>Seabrook Lab</span></a>\n'
+        '  <a class="nameplate" href="/"><span>Andrew Seabrook</span></a>\n'
         '  <nav class="main-nav" aria-label="Primary">\n'
         f'    {nav_link("Research", "/research/", "research")}\n'
         f'    {nav_link("Software", "/#software", "software")}\n'
@@ -1027,8 +1027,7 @@ def render_site_header(active_nav: str = "research") -> str:
 def render_site_footer(top_label: str = "Back to title") -> str:
     return (
         '<footer class="frame">\n'
-        '  <a class="foot-brand" href="/">Seabrook Lab</a>\n'
-        "  <span>Andrew Seabrook</span>\n"
+        '  <a class="foot-brand" href="/">Andrew Seabrook</a>\n'
         "  <div>\n"
         '    <a href="https://github.com/seablab">GitHub</a>\n'
         '    <a href="https://andrewseabrook.substack.com/">Substack</a>\n'
@@ -1134,7 +1133,7 @@ def build_paper_page(
                 "contentUrl": pdf_abs_url,
                 "encodingFormat": "application/pdf",
             },
-            "publisher": {"@type": "Organization", "name": "Seabrook Lab", "url": f"{SITE_ORIGIN}/"},
+            "publisher": {"@type": "Person", "name": meta["author"], "url": f"{SITE_ORIGIN}/"},
             "description": meta["description"],
         },
         ensure_ascii=False,
@@ -1182,16 +1181,16 @@ def build_paper_page(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<title>{html.escape(meta['title'])} · {html.escape(meta['author'])}</title>
 <meta name="description" content="{html.escape(meta['description'])}">
 <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:site_name" content="Andrew Seabrook">
 <meta property="og:title" content="{html.escape(meta['full_title'])}">
 <meta property="og:description" content="{html.escape(meta['description'])}">
 <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:title" content="{html.escape(meta['title'])} · {html.escape(meta['author'])}">
 <meta name="twitter:description" content="{html.escape(meta['description'])}">
 <meta name="citation_title" content="{html.escape(meta['full_title'])}">
 <meta name="citation_author" content="Seabrook, Andrew">
@@ -1333,16 +1332,16 @@ def build_brief_page(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technical Brief: {html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<title>Technical Brief: {html.escape(meta['title'])} · {html.escape(meta['author'])}</title>
 <meta name="description" content="{html.escape(brief_desc)}">
 <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:site_name" content="Andrew Seabrook">
 <meta property="og:title" content="Technical Brief: {html.escape(meta['full_title'])}">
 <meta property="og:description" content="{html.escape(brief_desc)}">
 <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Technical Brief: {html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:title" content="Technical Brief: {html.escape(meta['title'])} · {html.escape(meta['author'])}">
 <meta name="twitter:description" content="{html.escape(brief_desc)}">
 <link rel="stylesheet" href="../../assets/seabrook.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -1437,16 +1436,16 @@ def build_guide_page(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering Guide: {html.escape(meta['title'])} · {html.escape(meta['author'])} · Seabrook Lab</title>
+<title>Engineering Guide: {html.escape(meta['title'])} · {html.escape(meta['author'])}</title>
 <meta name="description" content="{html.escape(guide_desc)}">
 <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:site_name" content="Andrew Seabrook">
 <meta property="og:title" content="Engineering &amp; Integration Guide: {html.escape(meta['title'])}">
 <meta property="og:description" content="{html.escape(guide_desc)}">
 <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Engineering Guide: {html.escape(meta['title'])} · Seabrook Lab">
+<meta name="twitter:title" content="Engineering Guide: {html.escape(meta['title'])} · {html.escape(meta['author'])}">
 <meta name="twitter:description" content="{html.escape(guide_desc)}">
 <link rel="stylesheet" href="../../assets/seabrook.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -1460,7 +1459,7 @@ def build_guide_page(
     <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span><a href="../">{html.escape(meta['paper_number'])}</a><span class="slash">/</span>Engineering &amp; Agent Integration Guide</div>
     <h1>Implementing {html.escape(meta['title'])}</h1>
     <p class="subtitle">Practical architecture guide, handoff schemas, starter code, and failing controls for applications and coding agents</p>
-    <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><span>Seabrook Lab</span><span class="lightdot">·</span><span>Python 3.11+ stdlib reference</span></div>
+    <div class="meta"><a class="author" href="/#about">{html.escape(meta['author'])}</a><span class="lightdot">·</span><span>Python 3.11+ stdlib reference</span></div>
     <div class="tools">
       <a href="../">{ICON_READ} Full paper</a>{brief_tool}{starter_tool}
       <a class="doi" href="{html.escape(meta['doi_url'], quote=True)}">DOI<span>{html.escape(meta['doi'])}</span></a>
@@ -1506,7 +1505,7 @@ def build_redirect_page(alias_dir: Path, canonical_abs: str, rel_target: str, ti
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} · Seabrook Lab</title>
+<title>{html.escape(title)} · Andrew Seabrook</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{html.escape(canonical_abs, quote=True)}">
 <meta http-equiv="refresh" content="0; url={html.escape(rel_target, quote=True)}">
@@ -1590,11 +1589,11 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(short_title)} · Andrew Seabrook · Seabrook Lab</title>
+<title>{html.escape(short_title)} · Andrew Seabrook</title>
 <meta name="description" content="{html.escape(summary)}">
 <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Seabrook Lab">
+<meta property="og:site_name" content="Andrew Seabrook">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(summary)}">
 <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">{og_image_meta}
@@ -1719,16 +1718,16 @@ def build_index_page(entries: List[Dict[str, Any]], out_dir: Path) -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research · Andrew Seabrook · Seabrook Lab</title>
+<title>Research · Andrew Seabrook</title>
 <meta name="description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
 <link rel="canonical" href="{PAGES_BASE}/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Seabrook Lab">
-<meta property="og:title" content="Research · Seabrook Lab">
+<meta property="og:site_name" content="Andrew Seabrook">
+<meta property="og:title" content="Research · Andrew Seabrook">
 <meta property="og:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
 <meta property="og:url" content="{PAGES_BASE}/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Research · Seabrook Lab">
+<meta name="twitter:title" content="Research · Andrew Seabrook">
 <meta name="twitter:description" content="Preprints and field reports by Andrew Seabrook on inference workspaces, multi-agent systems, decision models, and long-context evaluation.">
 <link rel="stylesheet" href="assets/seabrook.css">
 <link rel="stylesheet" href="assets/site.css">
@@ -1739,7 +1738,7 @@ def build_index_page(entries: List[Dict[str, Any]], out_dir: Path) -> None:
 {render_site_header("research")}
 <main class="frame index-body" id="front">
   <header class="index-head">
-    <div class="eyeline"><a href="/">Seabrook Lab</a><span class="slash">/</span>Bibliography</div>
+    <div class="eyeline"><a href="/">Andrew Seabrook</a><span class="slash">/</span>Bibliography</div>
     <h1>Research</h1>
     <p>Preprints and field reports on inference workspaces, multi-agent systems, and how language models find, retain, and use information.</p>
   </header>
