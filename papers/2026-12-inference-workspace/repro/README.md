@@ -1,4 +1,4 @@
-# Paper 1 Public Reproduction Package (`The Inference Workspace`)
+# The Inference Workspace — Public Reproduction Package
 
 Self-contained, Python 3.11+ standard-library-only reproduction bundle for [*The Inference Workspace: Measuring, Predicting, and Increasing Sustainable Capacity Beyond a Single Context Window*](https://lab.seabrook.co/research/inference-workspace/) (DOI [`10.5281/zenodo.25335403`](https://doi.org/10.5281/zenodo.25335403)).
 

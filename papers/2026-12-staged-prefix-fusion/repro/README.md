@@ -1,4 +1,4 @@
-# Paper 2 Public Reproduction Package (`Staged Prefix Fusion`)
+# Staged Prefix Fusion — Public Reproduction Package
 
 Self-contained, Python 3.11+ standard-library-only reproduction bundle for [*Staged Prefix Fusion: Constructing and Operating Multi-Bank Inference Workspaces Over Unmodified APIs*](https://lab.seabrook.co/research/staged-prefix-fusion/) (DOI [`10.5281/zenodo.25396207`](https://doi.org/10.5281/zenodo.25396207)).
 

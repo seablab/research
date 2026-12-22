@@ -1,4 +1,4 @@
-# Curated Sanitized Execution Traces (Paper 3)
+# Curated Sanitized Execution Traces (Answer Substitution)
 
 Five readable, sanitized execution traces extracted directly from `../data/archived_sessions.jsonl.gz` so a reader can inspect the failure mode, the recovery, and the residual boundary directly in a browser without downloading or running anything.
 

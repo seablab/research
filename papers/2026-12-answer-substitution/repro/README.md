@@ -1,4 +1,4 @@
-# Paper 3 Public Reproduction Package (`Answer Substitution in Multi-Agent Systems`)
+# Answer Substitution in Multi-Agent Systems — Public Reproduction Package
 
 Self-contained, Python 3.11+ standard-library-only reproduction bundle for [*Answer Substitution in Multi-Agent Systems: Compiled Conclusions, Pre-Edit Retrieval, and Inline Provenance*](https://lab.seabrook.co/research/answer-substitution/) (DOI [`10.5281/zenodo.25397729`](https://doi.org/10.5281/zenodo.25397729)).
 
@@ -45,7 +45,7 @@ shasum -a 256 -c SHA256SUMS
 
 ## Running Fresh Live Model Calls (`replay.py`)
 
-`replay.py` talks to any OpenAI-compatible `/chat/completions` endpoint (OpenRouter, OpenAI, or a local `vLLM` / `SGLang` / `llama-server` instance) using the exact system prompt, user prompt, `work` tool schema, and isolated read-only inspection sandbox (`inspect_worker.py`) from Paper 3.
+`replay.py` talks to any OpenAI-compatible `/chat/completions` endpoint (OpenRouter, OpenAI, or a local `vLLM` / `SGLang` / `llama-server` instance) using the exact system prompt, user prompt, `work` tool schema, and isolated read-only inspection sandbox (`inspect_worker.py`) from the study.
 
 ### Quick 4-task smoke comparison (1 task per application: `harbor`, `studio`, `rail`, `gallery`)
 
@@ -72,7 +72,7 @@ python3 -B replay.py \
   --out live_local_results.json
 ```
 
-### Documented Historical Live Budgets (Paper 3 Metered Spend, Full 24-Task Arm)
+### Documented Historical Live Budgets (Metered Spend, Full 24-Task Arm)
 
 | Model Tier & Example Cohort | Metered Spend per 24-Task Arm (Historical) | Notes |
 | :--- | :---: | :--- |
@@ -91,7 +91,7 @@ To keep `seablab/research` lightweight and clean to clone, this bundle explicitl
 
 - **Included publicly in this folder (`~1.9 MB` total):**
   - All `60` public service files across all `4` applications (`benchmark/public/{dev,holdout}/{harbor,studio,rail,gallery}/`), `benchmark/SPEC.md`, `benchmark/design.json`, `benchmark/truth.json`, and all `32` frozen cases (`24` constructed-trap + `8` accurate controls) in `benchmark/cases_32.json`.
-  - **All `1,128 / 1,128` distinct editor sessions reported in Paper 3:**
+  - **All `1,128 / 1,128` distinct editor sessions reported in the paper:**
     - `data/archived_sessions.jsonl.gz` (`1,016` sanitized randomized editor transcripts covering Study 1 [`48`], Study 2 [`128`], the 11-cohort 5-family 3-arm matrix [`792`], and Gate C3 `B_combined` [`48`]).
     - `data/genuine_luna_holdout_112.json.gz` (all `112` genuine `gpt-6-luna -> gpt-6.1-terra` holdout sessions from Section 4.4: `48` B0 + `32` B1 Cascade/Provenance + `32` B1 ablation).
   - Five curated human-readable traces in [`traces/`](traces/README.md).
@@ -112,7 +112,7 @@ If you run a fresh model, find a discrepancy, or want to test independent non-cl
 - [`retrieval.py`](retrieval.py): Exact `all_files` qualifying-evidence and pre-edit timing classifier.
 - [`stats.py`](stats.py): Exact conditional Cochran's $Q$, McNemar + Holm, and `16`-service / `4`-app cluster sign-flip tests.
 - [`score.py`](score.py): Zero-cost offline re-scorer matching [`expected_results.json`](expected_results.json).
-- [`harness.py`](harness.py) & [`inspect_worker.py`](inspect_worker.py): Exact Paper 3 prompt builder, `work` tool schema, and isolated `Desk` runtime.
+- [`harness.py`](harness.py) & [`inspect_worker.py`](inspect_worker.py): Exact prompt builder, `work` tool schema, and isolated `Desk` runtime.
 - [`replay.py`](replay.py): OpenAI-compatible live runner (`--dry-run` free; live `--max-usd` cap).
 - [`test_repro.py`](test_repro.py): Positive + failing controls, zero-leakage checks, manifest verification, and privacy scan.
 - [`SHA256SUMS`](SHA256SUMS): Cryptographic manifest covering every file in `repro/`.
