@@ -66,9 +66,70 @@
 }
 @media(min-width:40rem){
   #fulltext .katex{
+    display:inline;
     overflow:visible;
     vertical-align:baseline;
   }
+}
+
+/* Proportional paper tables, clean identifier wrapping, and horizontal scroll cues */
+.table-tools{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem 1.1rem;
+}
+.table-tools .scroll-hint{
+  margin-left:auto;
+  font:400 .83rem/1.4 var(--ui);
+  color:var(--muted);
+}
+.tabscroll-shell{
+  position:relative;
+}
+.tabscroll-shell::after{
+  content:"";
+  position:absolute;
+  top:1px;
+  right:0;
+  bottom:1px;
+  width:2.5rem;
+  pointer-events:none;
+  background:linear-gradient(to right, rgba(252,251,247,0), rgba(252,251,247,.94) 85%);
+  opacity:0;
+  transition:opacity .18s ease;
+  z-index:2;
+}
+.tabscroll-shell.has-more-right::after{
+  opacity:1;
+}
+#fulltext table th,#zoom table th{
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+#fulltext table th code,#zoom table th code{
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+#fulltext table .col-xs,#zoom table .col-xs{min-width:4.4rem}
+#fulltext table .col-sm,#zoom table .col-sm{min-width:6.2rem}
+#fulltext table .col-md,#zoom table .col-md{min-width:8rem}
+#fulltext table .col-lg,#zoom table .col-lg{min-width:10.5rem}
+#fulltext table .col-lead-sm,#zoom table .col-lead-sm{min-width:8.2rem}
+#fulltext table .col-lead,#zoom table .col-lead{min-width:10.6rem}
+#fulltext table:is(.cols-7,.cols-8,.cols-9,.cols-10,.cols-11){
+  font-size:.865rem;
+  line-height:1.45;
+}
+#fulltext table:is(.cols-7,.cols-8,.cols-9,.cols-10,.cols-11) :is(td,th){
+  padding:.65rem .56rem;
+}
+
+/* Tools bar right-aligned note on field reports */
+.tools .tools-note{
+  color:var(--muted);
+  font-weight:400;
+  margin-left:auto;
 }
 
 /* Level-4 headings (Paper I §4.3 sub-subsections) */
@@ -167,6 +228,11 @@
   border-top:1px solid var(--rule);
   border-bottom:1px solid var(--rule);
 }
+.artifact-box:last-child{
+  border-bottom:0;
+  padding-bottom:1.5rem;
+  margin-bottom:0;
+}
 .artifact-box .aside-label{
   margin-bottom:.55rem;
 }
@@ -234,15 +300,19 @@
 @media(min-width:78rem){
   .report-figure{margin-right:-4rem}
   .math-display{margin-right:-4rem;max-width:none}
+  .table-figure.wide-table{margin-right:-5.5rem;margin-left:-1.5rem}
 }
 @media(max-width:51rem){
   .companions-grid{grid-template-columns:1fr;gap:1.8rem}
   .index-head{padding:2.4rem 0 1.4rem}
+  .tools .tools-note{flex-basis:100%;margin-left:0}
 }
 @media(max-width:39rem){
   .math-display{flex-wrap:wrap}
   .math-display .eq-tag{margin-left:auto}
   .index-head p{font-size:1.12rem}
+  .meta.meta-long .author{flex-basis:100%}
+  .meta.meta-long .author+.lightdot{display:none}
 }
 @media print{
   .report-figure button .zoom-cue{display:none!important}

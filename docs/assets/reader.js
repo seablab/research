@@ -123,6 +123,32 @@
     });
   }
 
+  /* Horizontal scroll affordances for wide tables */
+  const scrollTables = all(".tabscroll-shell .tabscroll");
+  if (scrollTables.length) {
+    function syncTableScroll(scroller) {
+      const shell = scroller.closest(".tabscroll-shell");
+      const fig = scroller.closest(".table-figure");
+      const hint = fig ? fig.querySelector(".scroll-hint") : null;
+      const scrollable = scroller.scrollWidth > scroller.clientWidth + 2;
+      const hasMoreRight =
+        scrollable && scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 2;
+      if (shell) shell.classList.toggle("has-more-right", hasMoreRight);
+      if (hint) hint.hidden = !scrollable;
+    }
+    function syncAllTables() {
+      scrollTables.forEach(syncTableScroll);
+    }
+    scrollTables.forEach((scroller) => {
+      scroller.addEventListener("scroll", () => syncTableScroll(scroller), { passive: true });
+    });
+    window.addEventListener("resize", syncAllTables, { passive: true });
+    syncAllTables();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllTables);
+    }
+  }
+
   /* Citation modal */
   const cite = $("#citation");
   const citeBtn = $("[data-cite]");

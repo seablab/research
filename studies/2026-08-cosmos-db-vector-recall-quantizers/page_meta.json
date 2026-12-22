@@ -6,5 +6,8 @@
   "source_url": "https://andrewseabrook.substack.com/p/vector-recall-in-cosmos-db-comparison",
   "source_label": "Substack edition",
   "link_label": "Substack",
-  "summary": "Empirical comparison of product quantization versus preview spherical quantization on sharded DiskANN indexes in Azure Cosmos DB across 112,000 synthetic 3,072-dimension vectors, exposing replica-independent index variance across 38 harness runs and 2,400 repeat queries and leading to an official documentation update."
+  "summary": "Empirical comparison of product quantization versus preview spherical quantization on sharded DiskANN indexes in Azure Cosmos DB across 112,000 synthetic 3,072-dimension vectors, exposing replica-independent index variance across 38 harness runs and 2,400 repeat queries and leading to an official documentation update.",
+  "toc_labels": {
+    "conclusion-if-youre-considering-cosmos-db-for-this": "Conclusion"
+  }
 }

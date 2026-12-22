@@ -19,6 +19,7 @@ import html
 import json
 import re
 import shutil
+import struct
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -100,14 +101,22 @@ CODE_IDENT_RE = re.compile(
 )
 
 # Paper backtick classification (matching approved Seabrook Lab typography):
-# 1. Numeric / measurement values -> <span class="measure">
+# 1. Numeric / measurement values & ranges -> <span class="measure">
+_MEAS_ATOM = (
+    r"(?:[~$±<>≤≥+-]*\s*)?\d[\d,.]*(?:\s*(?:%|pp|s|ms|min|hr|h|M|K|B|KB|KiB|MB|GiB|TB|x|×|tok|tokens|c|cents|W|\+))?"
+    r"(?:\s*/\s*(?:1K|K|M|q|query|fix|s|min|dec|tok|bank|turn|call|stage|hop))?"
+)
 MEASURE_RE = re.compile(
-    r"^(?:[~$±<>≤≥+-]*\s*)?(?:\d[\d,.]*(?:\s*[/–-]\s*[~$±<>≤≥+-]*\d[\d,.]*)?(?:\s*(?:%|pp|s|ms|min|hr|h|M|K|B|KB|KiB|MB|GiB|TB|x|×|tok|tokens|c|cents))?(?:\s*/\s*(?:1K|K|M|q|query|fix|s|min|dec|tok|bank|turn|call))?)$"
+    rf"^(?:"
+    rf"{_MEAS_ATOM}(?:\s*(?:/|–|-|×|x|→|->|>|<|≤|≥|=)\s*{_MEAS_ATOM})*"
+    rf"(?:\s*/\s*)?"
+    rf"|/\s*{_MEAS_ATOM}"
+    rf")$"
 )
 
 # 2. Actual code / paths / API literals / identifiers / model slugs -> <code>
 PAPER_CODE_RE = re.compile(
-    r"[/_{}]|--|\(\)$|\.(?:py|json|jsonl|tsv|csv|md|txt|sh|bib)$|"
+    r"(?<!\s)/(?!\s)|[_{}]|--|\(\)$|\.(?:py|json|jsonl|tsv|csv|md|txt|sh|bib)$|"
     r"^(?:frozen|mutable-tail|openai/|anthropic/|google/|x-ai/|deepseek/|qwen|gpt-|subq-|claude-|gemini-|grok-|"
     r"Q\d+\.\.Q\d+|STAGE\d|RESTRICTED_|SPXF_|HTTP\s+\d|Seq:|Rev:|B_\w+|U_\w+|A\d\d|K\s*=|alpha_|p\s*=|"
     r"compiler_rejected|UNSUPPORTED|UNRESOLVED|insufficient_scope|BORDERLINE|VERIFIED|PARTIAL|HYPOTHESIS|"
@@ -115,6 +124,47 @@ PAPER_CODE_RE = re.compile(
     r"rfc_catalog|errata_catalog|all_files|read_file|group_by|lowercase_only|spxf_|verify_paper|"
     r"gate_[a-z0-9_]+|exp_[a-z0-9_]+|reasoning_context|stage2_|terra_|receipts_v2|\.sealed|studies/)"
 )
+PLAIN_PROSE_BACKTICK_RE = re.compile(
+    r"^(?:n/a|TP\s*/\s*FP\s*/\s*FN|SPxF\b.*|[A-Z][a-z]+(?:\s+[A-Za-z+&/-]+)+\s+\([A-Z]_[a-z_]+\))$"
+)
+
+
+def read_png_dimensions(path: Path) -> Tuple[int, int]:
+    """Read (width, height) from a PNG header using stdlib only."""
+    try:
+        with path.open("rb") as fh:
+            hdr = fh.read(24)
+        if len(hdr) == 24 and hdr[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", hdr[16:24])
+            return int(w), int(h)
+    except OSError:
+        pass
+    return 0, 0
+
+
+def upgrade_operators_escaped(escaped_text: str) -> str:
+    """Upgrade plain ASCII arrows and inequalities in HTML-escaped non-code prose."""
+    out = re.sub(r"(?<=\s)-&gt;(?=\s|$|[.,;:\)])", "→", escaped_text)
+    out = re.sub(r"^(&nbsp;|\s)*-&gt;(?=\s)", lambda m: (m.group(1) or "") + "→", out)
+    out = re.sub(r"(?<=\s)&lt;=(?=\s*\d)", "≤", out)
+    out = re.sub(r"(?<=\s)&gt;=(?=\s*\d)", "≥", out)
+    out = re.sub(r"^&lt;=(?=\s*\d)", "≤", out)
+    out = re.sub(r"^&gt;=(?=\s*\d)", "≥", out)
+    return out
+
+
+def upgrade_operators_raw(raw_text: str) -> str:
+    """Upgrade plain ASCII arrows and inequalities inside non-code measure/label spans."""
+    out = re.sub(r"(?<=[\s\w%])->(?=[\s\w~$]|$)", "→", raw_text)
+    out = re.sub(r"\s*->\s*", " → ", out) if "->" in raw_text else out
+    out = re.sub(r"(^|[\s(])<=(?=\s*\d)", r"\1≤", out)
+    out = re.sub(r"(^|[\s(])>=(?=\s*\d)", r"\1≥", out)
+    return out
+
+
+def add_code_wbr(escaped_code: str) -> str:
+    """Allow long snake_case/path code identifiers inside table headers to wrap cleanly at delimiters."""
+    return re.sub(r"(?:(?<=[A-Za-z0-9]{3})_|/|(?<!\.)\.(?!\.))(?=[A-Za-z0-9])", lambda m: m.group(0) + "<wbr>", escaped_code)
 
 
 def strip_date_prefix(dirname: str) -> str:
@@ -202,6 +252,7 @@ def format_paper_inline(
     text: str,
     known_ids: Optional[set[str]] = None,
     is_reference: bool = False,
+    in_table_header: bool = False,
 ) -> str:
     """Render inline Markdown + TeX math for published papers."""
     tokens: Dict[str, str] = {}
@@ -211,36 +262,83 @@ def format_paper_inline(
         tokens[key] = fragment
         return key
 
+    # 0. References cleanup: deduplicate redundant arXiv URLs and unwrap backticked URLs
+    if is_reference:
+        # Remove trailing raw/backticked https://arxiv.org/abs/<id> when arXiv:<id> already appears
+        arxiv_ids = set(re.findall(r"\barXiv:(\d{4}\.\d{4,5}(?:v\d+)?)\b", text))
+        for aid in arxiv_ids:
+            text = re.sub(
+                rf"\s*\.?\s*`?https?://arxiv\.org/abs/{re.escape(aid)}/?`?\.?",
+                ".",
+                text,
+            )
+        text = re.sub(r"\.\.+", ".", text)
+        # Unwrap backticked URLs so step 4 turns them into clickable links
+        text = re.sub(r"`(https?://[^`\s]+)`", r"\1", text)
+
     # 1. Backtick spans first (so math/emphasis never touches code)
     def repl_code(m: re.Match[str]) -> str:
         raw = m.group(1)
-        esc = html.escape(raw)
-        if MEASURE_RE.match(raw.strip()):
+        stripped = raw.strip()
+        if MEASURE_RE.match(stripped):
+            esc = html.escape(upgrade_operators_raw(raw))
             return stash(f'<span class="measure">{esc}</span>')
+        if PLAIN_PROSE_BACKTICK_RE.match(stripped):
+            esc = html.escape(upgrade_operators_raw(raw))
+            return stash(f"<span>{esc}</span>")
         if PAPER_CODE_RE.search(raw):
+            esc = html.escape(raw)
+            if in_table_header:
+                esc = add_code_wbr(esc)
             return stash(f"<code>{esc}</code>")
-        # Short model/system/label names kept in crisp serif like the approved mockup
-        if re.match(r"^[0-9.,~<>≤≥±+-]+(?:\s*(?:s|ms|c|cents|tok|M|K|%|x|×))", raw):
-            return stash(f"<code>{esc}</code>")
+        # Short numeric/unit ranges not matched above stay in measure numerals
+        if re.match(r"^[~$±<>≤≥+-]*\d[\d,.]*(?:\s*(?:s|ms|c|cents|tok|M|K|%|x|×))", stripped):
+            esc = html.escape(upgrade_operators_raw(raw))
+            return stash(f'<span class="measure">{esc}</span>')
+        esc = html.escape(upgrade_operators_raw(raw))
         return stash(f"<span>{esc}</span>")
 
     text = re.sub(r"`([^`]+)`", repl_code, text)
 
-    # 2. Inline TeX math ($...$)
+    # 2. Inline TeX math ($...$), binding adjacent punctuation tightly so (, ), , never orphan
     math_spans = find_inline_math_spans(text)
     if math_spans:
         parts: List[str] = []
         last = 0
+        n_txt = len(text)
         for a, b, expr in math_spans:
-            parts.append(text[last:a])
-            parts.append(stash(tex_mathml.render_inline_math(expr)))
-            last = b
+            lead = ""
+            trail = ""
+            start_idx = a
+            end_idx = b
+            # Only bind short/medium formulas so long equations can still wrap on phones
+            if len(expr) <= 50:
+                if start_idx > last and text[start_idx - 1] in "([":
+                    lead = text[start_idx - 1]
+                    start_idx -= 1
+                while end_idx < n_txt and text[end_idx] in ")].,;:" and len(trail) < 2:
+                    trail += text[end_idx]
+                    end_idx += 1
+            parts.append(text[last:start_idx])
+            math_html = tex_mathml.render_inline_math(expr)
+            if lead or trail:
+                parts.append(
+                    stash(f'<span class="nowrap">{html.escape(lead)}{math_html}{html.escape(trail)}</span>')
+                )
+            else:
+                parts.append(stash(math_html))
+            last = end_idx
         parts.append(text[last:])
         text = "".join(parts)
 
     # 3. Markdown links [label](url)
     def repl_link(m: re.Match[str]) -> str:
-        label = format_paper_inline(m.group(1), known_ids=known_ids, is_reference=is_reference)
+        label = format_paper_inline(
+            m.group(1),
+            known_ids=known_ids,
+            is_reference=is_reference,
+            in_table_header=in_table_header,
+        )
         raw_url = m.group(2).strip()
         url = normalize_site_href(raw_url)
         ext = url.startswith("http://") or url.startswith("https://")
@@ -274,8 +372,10 @@ def format_paper_inline(
         text = re.sub(r"https?://[^\s<>)]+", repl_bare_url, text)
         text = re.sub(r"\barXiv:(\d{4}\.\d{4,5}(?:v\d+)?)\b", repl_arxiv, text)
 
-    # 5. Escape remaining plain text, then stash Markdown backslash escapes (\*)
+    # 5. Escape remaining plain text, upgrade ASCII operators, stash Markdown backslash escapes (\*)
     text = html.escape(text)
+    if not is_reference:
+        text = upgrade_operators_escaped(text)
     text = re.sub(r"\\([*_`])", lambda m: stash(m.group(1)), text)
 
     # 6. Bold & italics
@@ -331,10 +431,9 @@ def format_report_inline(text: str) -> str:
 
     def repl_code(m: re.Match[str]) -> str:
         inner = m.group(1)
-        esc = html.escape(inner)
         if not NUMERIC_RATE_RE.match(inner.strip()) and CODE_IDENT_RE.search(inner):
-            return stash(f"<code>{esc}</code>")
-        return stash(f'<span class="measure">{esc}</span>')
+            return stash(f"<code>{html.escape(inner)}</code>")
+        return stash(f'<span class="measure">{html.escape(upgrade_operators_raw(inner))}</span>')
 
     text = re.sub(r"`([^`]+)`", repl_code, text)
 
@@ -358,7 +457,7 @@ def format_report_inline(text: str) -> str:
 
     text = re.sub(r"https?://[^\s<>)]+", repl_bare, text)
 
-    text = html.escape(text)
+    text = upgrade_operators_escaped(html.escape(text))
     text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
@@ -707,29 +806,63 @@ def parse_paper_markdown(
                 tab_id = f"table-{len(out)}"
 
             cap_id = f"caption-{tab_id}"
+
+            # Classify column widths proportionally so compact numeric columns don't steal space from dense ones
+            def visible_len(md_cell: str) -> int:
+                s = re.sub(r"\$[^$]+\$", "XXXX", md_cell)
+                s = re.sub(r"[`*_]", "", s)
+                return len(s.strip())
+
+            col_classes: List[str] = []
+            for ci in range(ncols):
+                h_len = visible_len(headers[ci])
+                cell_lens = [visible_len(r[ci]) for r in rows if ci < len(r)]
+                p90 = sorted(cell_lens)[int(len(cell_lens) * 0.85)] if cell_lens else 0
+                score = max(h_len, p90)
+                if ci == 0:
+                    col_classes.append("col-lead-sm" if score <= 18 else "col-lead")
+                elif score <= 14 and h_len <= 18:
+                    col_classes.append("col-xs")
+                elif score <= 24 and h_len <= 28:
+                    col_classes.append("col-sm")
+                elif score <= 42 and h_len <= 44:
+                    col_classes.append("col-md")
+                else:
+                    col_classes.append("col-lg")
+
             ths = []
             for ci, cell in enumerate(headers):
                 al = aligns[ci]
-                ths.append(f'<th scope="col" align="{al}">{format_paper_inline(cell, known_ids=known_ids)}</th>')
+                ccls = col_classes[ci]
+                ths.append(
+                    f'<th scope="col" align="{al}" class="{ccls}">'
+                    f'{format_paper_inline(cell, known_ids=known_ids, in_table_header=True)}</th>'
+                )
             trs = []
             for row in rows:
                 tds = []
                 for ci in range(ncols):
                     cell = row[ci] if ci < len(row) else ""
                     al = aligns[ci]
-                    tds.append(f'<td align="{al}">{format_paper_inline(cell, known_ids=known_ids)}</td>')
+                    ccls = col_classes[ci]
+                    tds.append(f'<td align="{al}" class="{ccls}">{format_paper_inline(cell, known_ids=known_ids)}</td>')
                 trs.append(f"<tr>{''.join(tds)}</tr>")
 
             figcaption = f'<figcaption id="{cap_id}">{cap_html}</figcaption>' if cap_html else ""
             aria_ref = f' aria-labelledby="{cap_id}"' if cap_html else ""
+            wide_cls = " wide-table" if ncols >= 6 else ""
             out.append(
-                f'<figure class="table-figure" id="{tab_id}">'
+                f'<figure class="table-figure{wide_cls}" id="{tab_id}">'
                 f"{figcaption}"
-                f'<div class="table-tools"><button type="button" class="expand" data-zoom="table" aria-label="Expand {html.escape(tab_label)}">'
-                f"{ICON_ZOOM} Expand table</button></div>"
+                f'<div class="table-tools">'
+                f'<button type="button" class="expand" data-zoom="table" aria-label="Expand {html.escape(tab_label)}">'
+                f"{ICON_ZOOM} Expand table</button>"
+                f'<span class="scroll-hint" hidden>Scroll horizontally →</span>'
+                f"</div>"
+                f'<div class="tabscroll-shell">'
                 f'<div class="tabscroll" tabindex="0" role="region"{aria_ref}>'
                 f'<table class="cols-{ncols}"><thead><tr>{"".join(ths)}</tr></thead>'
-                f"<tbody>{''.join(trs)}</tbody></table></div></figure>"
+                f"<tbody>{''.join(trs)}</tbody></table></div></div></figure>"
             )
             continue
 
@@ -778,8 +911,11 @@ def parse_paper_markdown(
 def parse_report_markdown(
     md_text: str,
     repo_url: str,
+    study_dir: Optional[Path] = None,
+    toc_labels: Optional[Dict[str, str]] = None,
 ) -> Tuple[str, str, List[Dict[str, str]]]:
     """Parse a study FIELD_REPORT.md into (title, body_html, toc)."""
+    toc_label_map = toc_labels or {}
     lines = md_text.splitlines()
     title = "Field Report"
     body_start = 0
@@ -887,9 +1023,9 @@ def parse_report_markdown(
                 out.append(f'<h2 id="{hid}">{heading_html}</h2>')
                 clean_label = re.sub(r"[`*_]", "", raw_heading)
                 num_m = re.match(r"^(\d+)\.\s+(.+)$", clean_label)
-                short = num_m.group(2) if num_m else clean_label
+                short = toc_label_map.get(hid) or (num_m.group(2) if num_m else clean_label)
                 # Keep sidebar TOC labels concise while putting full heading in title=""
-                if ":" in short and len(short) > 42:
+                if hid not in toc_label_map and ":" in short and len(short) > 42:
                     short = short.split(":", 1)[0].strip()
                 toc.append(
                     {
@@ -908,10 +1044,15 @@ def parse_report_markdown(
             fig_count += 1
             cap = im.group(1).strip()
             src = im.group(2).strip()
+            dims_attr = ""
+            if study_dir is not None:
+                img_w, img_h = read_png_dimensions(study_dir / src)
+                if img_w and img_h:
+                    dims_attr = f' width="{img_w}" height="{img_h}"'
             out.append(
                 f'<figure class="report-figure" id="fig-{fig_count}">'
                 f'<button type="button" data-zoom="chart" aria-label="Enlarge Figure {fig_count}: {html.escape(cap)}">'
-                f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(cap)}" loading="lazy">'
+                f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(cap)}"{dims_attr} loading="lazy">'
                 f'<span class="zoom-cue">{ICON_ZOOM} Enlarge figure</span>'
                 f"</button>"
                 f"<figcaption><b>Figure {fig_count}.</b> {format_report_inline(cap)}</figcaption>"
@@ -1546,7 +1687,12 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
                 shutil.copy2(p, charts_out / p.name)
 
     repo_url = meta.get("repo_url", f"{REPO_BLOB_BASE}/{study_dir.name}")
-    full_title, body_html, toc = parse_report_markdown(report_md.read_text(encoding="utf-8"), repo_url=repo_url)
+    full_title, body_html, toc = parse_report_markdown(
+        report_md.read_text(encoding="utf-8"),
+        repo_url=repo_url,
+        study_dir=study_dir,
+        toc_labels=meta.get("toc_labels"),
+    )
     short_title, subtitle = split_title_subtitle(full_title)
     toc_html = render_toc_links(toc)
 
@@ -1610,10 +1756,10 @@ def build_field_report_page(study_dir: Path, out_dir: Path) -> Optional[Dict[str
   <header class="paper-title">
     <div class="eyeline"><a href="/research/">Research</a><span class="slash">/</span>Field report</div>
     <h1>{html.escape(short_title)}{'<span class="visuallyhidden">:</span>' if subtitle else ''}</h1>{subtitle_html}
-    <div class="meta"><a class="author" href="/#about">Andrew Seabrook</a><span class="lightdot">·</span><span>{html.escape(kicker)}</span></div>
+    <div class="meta meta-long"><a class="author" href="/#about">Andrew Seabrook</a><span class="lightdot">·</span><span>{html.escape(kicker)}</span></div>
     <div class="tools">
       <a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener">{source_icon} {html.escape(source_label)}</a>
-      <span style="color:var(--muted);font-weight:400">{html.escape(byline_note)}</span>
+      <span class="tools-note">{html.escape(byline_note)}</span>
     </div>
   </header>
   <div class="readgrid">
