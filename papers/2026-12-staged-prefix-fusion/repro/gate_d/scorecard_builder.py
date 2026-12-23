@@ -59,17 +59,19 @@ def _cold_equivalent_usd(calls: list[dict], rate_per_m: Decimal = TERRA_COLD_PRO
 
 
 def build_full_scorecard(
-    base_dir: Path,
+    base_dir: Path | None,
     estate: PinnedRFCEstate,
     protocol: dict,
     journal_summary: dict,
+    *,
+    system_runs: dict[str, list[dict]] | None = None,
+    ledger_rows: list[dict] | None = None,
 ) -> dict:
     workload = build_shuffled_workload()
     stream = workload["stream"]
     uid_to_item = {x["stream_id"]: x for x in stream}
     slice_12_set = set(workload["stratified_12_stream_ids"])
 
-    runs_dir = base_dir / "runs"
     system_names = [
         "Unified_SPxF_5Stage",
         "Unstaged_AlwaysWarm_SPxF",
@@ -77,13 +79,19 @@ def build_full_scorecard(
         "Python_Search_Terra_Med",
         "Stateless_MapReduce_Terra",
     ]
-    system_runs: dict[str, list[dict]] = {}
-    for sname in system_names:
-        sdir = runs_dir / sname
-        if sdir.is_dir():
-            rows = [json.loads(p.read_bytes()) for p in sorted(sdir.glob("U*.json"))]
-            if rows:
-                system_runs[sname] = rows
+    if system_runs is None:
+        if base_dir is None:
+            raise ValueError("Either base_dir or system_runs must be supplied")
+        runs_dir = base_dir / "runs"
+        system_runs = {}
+        for sname in system_names:
+            sdir = runs_dir / sname
+            if sdir.is_dir():
+                rows = [json.loads(p.read_bytes()) for p in sorted(sdir.glob("U*.json"))]
+                if rows:
+                    system_runs[sname] = rows
+    else:
+        system_runs = {sname: list(system_runs[sname]) for sname in system_names if system_runs.get(sname)}
 
     # Verify Stage 5 cryptographic artifacts & reopen() on every SPxF-family run
     def _restore_artifact_schema_order(a: dict) -> dict:
@@ -114,9 +122,12 @@ def build_full_scorecard(
                 reopened_count += 1
 
     # Load blind adjudication ledger for Stratum A (Q07..Q18)
-    blind_file = base_dir / "blind_adjudication" / "judged_stratum_a.json"
-    blind_data = json.loads(blind_file.read_bytes())
-    ledger_rows = blind_data["ledger"]
+    if ledger_rows is None:
+        if base_dir is None:
+            raise ValueError("Either base_dir or ledger_rows must be supplied")
+        blind_file = base_dir / "blind_adjudication" / "judged_stratum_a.json"
+        blind_data = json.loads(blind_file.read_bytes())
+        ledger_rows = blind_data["ledger"]
 
     stratum_a_eval = score_stratum_a_and_pooled_n18(
         estate=estate,

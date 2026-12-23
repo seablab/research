@@ -8,17 +8,27 @@ sys.dont_write_bytecode = True
 
 from collections import defaultdict
 import json
+import os
 import re
+import tarfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from privacy import compact, sha
 
 HERE = Path(__file__).resolve().parent
+REPRO_ROOT = HERE.parent
+DEFAULT_CORPUS_ARCHIVE = REPRO_ROOT / "data" / "gate_d_rfc_corpus.tar.gz"
+DEFAULT_CORPUS_DIR = REPRO_ROOT / "data" / "rfc_corpus"
+DEFAULT_EXP3_METRICS = REPRO_ROOT / "data" / "v2_summaries" / "exp_wild_rfc_direct_compact_metrics.json"
+
+# Legacy private-staging fallback paths (only used when explicitly present and no portable bundle is given)
 REPO_ROOT = HERE.parents[2]
 ARCHIVED_STUDY = REPO_ROOT / "studies" / "2026-12-staged-prefix-fusion"
 ARCHIVED_RFC_RECEIPTS = ARCHIVED_STUDY / "receipts_v2" / "exp_wild_rfc_cross_family_audit"
 ARCHIVED_EXP3_RECEIPTS = ARCHIVED_STUDY / "receipts_v2" / "exp_wild_rfc_direct_compact_live"
+
+PINNED_CORPUS_VERSION_SHA256 = "03521c19e2254e550bbd0bd6d42d634064c3a1e4515626322832590035cf4c74"
 
 # Pinned SHA-256 digests from frozen Study 3 archive
 PINNED_METADATA_SHA256 = {
@@ -30,6 +40,40 @@ PINNED_METADATA_SHA256 = {
     "questions.json": "0655cf6daab24fb6ecd9c55881bd43ddbe929dfb1858aca044940bc31c05c372",
 }
 
+CORE_METADATA_KEYS = ("inventory.json", "sections.json", "questions.json")
+
+
+def resolve_corpus_source(corpus_source: Path | str | None = None) -> Path:
+    """Resolve the pinned RFC corpus source (tar.gz bundle or directory) without hardcoded private paths."""
+    candidates: list[Path] = []
+    if corpus_source is not None:
+        candidates.append(Path(corpus_source))
+    env_dir = os.environ.get("SPXF_RFC_CORPUS_DIR")
+    if env_dir:
+        candidates.append(Path(env_dir))
+    candidates.extend([DEFAULT_CORPUS_DIR, DEFAULT_CORPUS_ARCHIVE, ARCHIVED_RFC_RECEIPTS])
+    for cand in candidates:
+        if cand.is_dir() or cand.is_file():
+            return cand
+    raise FileNotFoundError(
+        "Pinned RFC corpus not found. Expected bundled data/gate_d_rfc_corpus.tar.gz, "
+        "data/rfc_corpus/, or SPXF_RFC_CORPUS_DIR."
+    )
+
+
+def resolve_exp3_metrics_path(metrics_path: Path | str | None = None) -> Path:
+    """Resolve archived Q01..Q06 Direct Compact metrics.json from the public bundle (or legacy staging)."""
+    candidates: list[Path] = []
+    if metrics_path is not None:
+        candidates.append(Path(metrics_path))
+    candidates.extend([DEFAULT_EXP3_METRICS, ARCHIVED_EXP3_RECEIPTS / "metrics.json"])
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    raise FileNotFoundError(
+        "Missing archived Q01..Q06 metrics file (expected data/v2_summaries/exp_wild_rfc_direct_compact_metrics.json)."
+    )
+
 UPPER_OP_RE = re.compile(r"\b(?:MUST|SHALL|SHOULD|MAY|REQUIRED|RECOMMENDED|OPTIONAL)\b")
 
 
@@ -40,20 +84,48 @@ def norm_ws(text: str) -> str:
 class PinnedRFCEstate:
     """Immutable in-memory representation of the 19-bank 2,752,693-token RFC + Errata corpus."""
 
-    def __init__(self, verify_hashes: bool = True):
+    def __init__(self, verify_hashes: bool = True, corpus_source: Path | str | None = None):
+        source = resolve_corpus_source(corpus_source)
+        self.corpus_source = source
+        blobs: dict[str, bytes] = {}
+        if source.is_file():
+            with tarfile.open(source, "r:*") as tf:
+                for member in tf.getmembers():
+                    if member.isfile():
+                        fobj = tf.extractfile(member)
+                        if fobj is not None:
+                            blobs[member.name.lstrip("./")] = fobj.read()
+
+        def _has(rel: str) -> bool:
+            return (rel in blobs) if source.is_file() else (source / rel).is_file()
+
+        def _read_bytes(rel: str) -> bytes:
+            if source.is_file():
+                if rel not in blobs:
+                    raise FileNotFoundError(f"Missing {rel} inside corpus archive {source}")
+                return blobs[rel]
+            fpath = source / rel
+            if not fpath.is_file():
+                raise FileNotFoundError(f"Missing pinned corpus file: {fpath}")
+            return fpath.read_bytes()
+
+        is_full_staging_layout = all(_has(k) for k in PINNED_METADATA_SHA256)
         if verify_hashes:
-            for fname, expected_sha in PINNED_METADATA_SHA256.items():
-                fpath = ARCHIVED_RFC_RECEIPTS / fname
-                if not fpath.is_file():
-                    raise FileNotFoundError(f"Missing pinned corpus metadata file: {fname}")
-                actual = sha(fpath)
+            keys_to_check = PINNED_METADATA_SHA256.keys() if is_full_staging_layout else CORE_METADATA_KEYS
+            for fname in keys_to_check:
+                raw = _read_bytes(fname)
+                actual = sha(raw)
+                expected_sha = PINNED_METADATA_SHA256[fname]
                 if actual != expected_sha:
                     raise ValueError(f"SHA-256 mismatch on {fname}: expected {expected_sha}, got {actual}")
 
-        self.inventory = json.loads((ARCHIVED_RFC_RECEIPTS / "inventory.json").read_bytes())
-        self.sections = json.loads((ARCHIVED_RFC_RECEIPTS / "sections.json").read_bytes())
-        all_errata = json.loads((ARCHIVED_RFC_RECEIPTS / "errata.json").read_bytes())
-        self.archived_q01_q06 = json.loads((ARCHIVED_RFC_RECEIPTS / "questions.json").read_bytes())
+        self.inventory = json.loads(_read_bytes("inventory.json"))
+        self.sections = json.loads(_read_bytes("sections.json"))
+        errata_key = "errata.json" if _has("errata.json") else "errata_corpus.json"
+        rfc_index_key = "rfc-index.xml" if _has("rfc-index.xml") else "rfc_index_corpus.xml"
+        all_errata = json.loads(_read_bytes(errata_key))
+        rfc_index_bytes = _read_bytes(rfc_index_key)
+        self.archived_q01_q06 = json.loads(_read_bytes("questions.json"))
 
         self.banks: dict[str, list[str]] = self.inventory["banks"]
         if len(self.banks) != 19 or self.inventory["total"] != 2752693:
@@ -82,11 +154,10 @@ class PinnedRFCEstate:
                     errata_by_doc[n].append(e)
 
         self.files: dict[str, str] = {}
-        src_dir = ARCHIVED_RFC_RECEIPTS / "src"
         for bname, flist in self.banks.items():
             for fn in flist:
                 if fn.startswith("rfc"):
-                    txt = (src_dir / fn).read_bytes().decode("utf-8")
+                    txt = _read_bytes(f"src/{fn}").decode("utf-8")
                 elif fn.startswith("errata"):
                     n = int(fn[6:-5])
                     txt = json.dumps(errata_by_doc[n], ensure_ascii=False, indent=2) + "\n"
@@ -133,7 +204,7 @@ class PinnedRFCEstate:
 
         # Build public typed relational tables strictly from pinned rfc-index.xml + errata.json
         self.rfc_catalog, self.errata_catalog, self.raw_corpus_errata = self._build_typed_catalogs(
-            errata_by_doc
+            errata_by_doc, rfc_index_bytes
         )
 
         # Build immutable bank prefixes (identical across Unified Stage 4, Unstaged AlwaysWarm, and Stateless MapReduce)
@@ -172,6 +243,10 @@ class PinnedRFCEstate:
                 "errata_catalog": sha(self.errata_catalog),
             }
         )
+        if verify_hashes and self.version_sha256 != PINNED_CORPUS_VERSION_SHA256:
+            raise ValueError(
+                f"Corpus version SHA-256 mismatch: expected {PINNED_CORPUS_VERSION_SHA256}, got {self.version_sha256}"
+            )
 
         # Virtual files exposed to Python_Search_Terra (100% information parity with SPxF!)
         self.virtual_files: dict[str, str] = dict(self.files)
@@ -187,8 +262,8 @@ class PinnedRFCEstate:
         self.virtual_groups: dict[str, list[str]] = dict(self.banks)
         self.virtual_groups["CATALOG"] = ["sections.json", "rfc_catalog.json", "errata_catalog.json"]
 
-    def _build_typed_catalogs(self, errata_by_doc: dict[int, list[dict]]):
-        root = ET.parse(ARCHIVED_RFC_RECEIPTS / "rfc-index.xml").getroot()
+    def _build_typed_catalogs(self, errata_by_doc: dict[int, list[dict]], rfc_index_bytes: bytes):
+        root = ET.fromstring(rfc_index_bytes)
         rfc_rows = {}
         errata_rows = {}
         raw_errata = {}

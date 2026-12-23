@@ -48,7 +48,7 @@ Every published preprint and field report includes a one-page technical brief (p
 
 ## What You Can Run Right Now (`$0.00` Offline, Python 3.11+ Stdlib Only)
 
-Clone once (`~8 MB` across all three paper reproduction bundles; zero third-party packages, zero Git LFS):
+Clone once (`~11 MB` across all three paper reproduction bundles; zero third-party packages, zero Git LFS):
 
 ```bash
 git clone https://github.com/seablab/research.git
@@ -73,12 +73,13 @@ python3 -B test_repro.py   # Zero-lookahead causality failing controls, feasibil
 python3 -B spxf_probe.py --dry-run  # Preview live OpenAI-compatible multi-bank provider probe ($0.00)
 ```
 
-### Staged Prefix Fusion (`spxf_runtime.py`, `18` egress failing controls, `1,216` Gate D receipts)
+### Staged Prefix Fusion (`spxf_runtime.py`, bundled 19-bank RFC corpus, `1,216` Gate D receipts, live `replay.py`)
 
 ```bash
 cd papers/2026-12-staged-prefix-fusion/repro
-python3 -B score.py        # $0.00 (~3s): runtime/protocol SHA-256 pins, 1,216 Gate D receipts, 132 runs, regimes
-python3 -B test_repro.py   # 6/6 runtime tests + 18 zero-call egress failing controls + Gate D stats + SHA256SUMS + privacy
+python3 -B score.py             # $0.00 (~3s): verifies bundled 19-bank RFC corpus, 1,216 receipts, rebuilds Gate D SCORECARD from raw runs & blind verdicts
+python3 -B test_repro.py        # 6/6 runtime tests, 18 egress controls, raw-record tamper failing controls, replay dry-run, SHA256SUMS & privacy
+python3 -B replay.py --dry-run  # Preview Gate D Stage 1 indexing over bundled 19-bank RFC corpus ($0.00; omit --dry-run for budgeted live replay)
 ```
 
 ### Studies 1 & 2 (Field Reports)
@@ -97,10 +98,10 @@ This repository explicitly separates three distinct evidence levels:
 | Evidence Level | What It Establishes | How to Run It Here |
 | :--- | :--- | :--- |
 | **1. Re-scoring archived outputs (`$0.00` offline)** | Published numbers follow deterministically from the released transcripts, receipts, and grading/scoring code. | `python3 -B score.py` and `python3 -B test_repro.py` inside each paper's `repro/` directory (or study root). |
-| **2. Fresh live model calls / probes (documented budget)** | The observed behavior or hardware wall can be tested again under current model weights, providers, or local GPUs. | *Answer Substitution*: `replay.py` (with hard `--max-usd` cap; `$0.05–$0.30` for a 4-task smoke run, `$0.16–$2.50` per 24-task arm). *The Inference Workspace*: `spxf_probe.py` (`$0.00` on local `vLLM`, or provider-metered cloud probe). Studies 1 & 2: per-study `replay.py`. |
+| **2. Fresh live model calls / probes (documented budget)** | The observed behavior or hardware wall can be tested again under current model weights, providers, or local GPUs. | *Answer Substitution*: `replay.py` (with hard `--max-usd` cap; `$0.05–$0.30` for a 4-task smoke run, `$0.16–$2.50` per 24-task arm). *The Inference Workspace*: `spxf_probe.py` (`$0.00` on local `vLLM`, or provider-metered cloud probe). *Staged Prefix Fusion*: `replay.py` over the bundled 19-bank RFC corpus (`--dry-run` at `$0.00`, or budgeted live runs with `--max-usd`). Studies 1 & 2: per-study `replay.py`. |
 | **3. Independent outside reproduction** | Someone outside the original authoring workflow can obtain, challenge, or bound the finding on tasks or environments they control. | Open an issue in [`seablab/research/issues`](https://github.com/seablab/research/issues) with model version, environment, and outcome (including negative results or counterexamples). |
 
-**What stays archived off-repo:** Only raw uncompressed multi-gigabyte per-call HTTP/SSE wire dumps (`~85 MB` for *Answer Substitution*, `~95 MB` for *The Inference Workspace*, `~4.8 GB` for *Staged Prefix Fusion* Study 3 v2) remain archived off-repo so `git clone` stays fast and lightweight. Every session transcript, submitted plan, tool trace, attempt record, settled cost receipt, benchmark source file, deterministic oracle, runtime, and verifier needed to audit every published table and figure is public in this repository.
+**What stays archived off-repo:** Only raw uncompressed multi-gigabyte per-call HTTP/SSE wire dumps (`~85 MB` for *Answer Substitution*, `~95 MB` for *The Inference Workspace*, `~4.8 GB` for *Staged Prefix Fusion* Study 3 v2) and `.sealed/` hidden SWE maintenance test suites remain archived off-repo so `git clone` stays fast and lightweight. The bundled 19-bank `2.75M`-token IETF RFC + Errata corpus, every Gate D raw run record, blind judge verdict, settled billing receipt, benchmark source file, deterministic oracle, runtime, and raw-record re-scorer needed to audit and replay the published tables and figures are public in this repository.
 
 See [METHODOLOGY.md](METHODOLOGY.md) for evaluation design, failing-control standards, statistical conventions, and vendor disclosure policy.
 

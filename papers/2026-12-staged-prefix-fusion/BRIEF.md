@@ -43,14 +43,15 @@ The public reproduction bundle at [`papers/2026-12-staged-prefix-fusion/repro/`]
 ```sh
 git clone https://github.com/seablab/research.git
 cd research/papers/2026-12-staged-prefix-fusion/repro
-python3 -B score.py                 # Level 1 ($0.00, ~3s): verifies 1,216 Gate D receipts, 132 runs, SCORECARD, regimes
-python3 -B test_repro.py            # Runs 6/6 runtime tests + 18 zero-call egress failing controls + SHA256SUMS + privacy
+python3 -B score.py                 # Level 1 ($0.00, ~3s): verifies bundled 19-bank RFC corpus, 1,216 receipts, rebuilds SCORECARD from raw runs & blind verdicts
+python3 -B test_repro.py            # Runs 6/6 runtime tests, 18 egress controls, raw-record tamper failing controls, replay dry-run, SHA256SUMS & privacy
+python3 -B replay.py --dry-run      # Level 2 ($0.00 dry-run, or budgeted live replay over bundled 19-bank RFC corpus)
 python3 -B runtime/test_spxf_demo.py
 ```
 
-- **Level 1 (Offline verification & reference runtime):** Runs at `$0.00` over the verbatim `spxf_runtime.py`, all `1,216` settled Gate D receipts (`$19.44684775`), all `132` Gate D runs, blind adjudications, and v1.4/v2 regime summaries.
-- **Level 2 (Build SPxF into your own app):** See the [Engineering & Agent Integration Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](https://github.com/seablab/research/tree/main/spxf): `GUIDE.md`, `AGENT_PROMPT.md`, and runnable `quickstart.py`), plus [`github.com/seablab/tornus`](https://github.com/seablab/tornus) for live multi-bank SPxF in an interactive app.
-- **Archived off-repo:** Only raw uncompressed multi-million-token HTTP wire captures (`~4.8 GB`) remain archived off-repo to keep `git clone` fast; every settled receipt, run output, blind adjudication, reference runtime test, and regime summary in the paper is public here.
+- **Level 1 (Offline raw-record re-scoring & reference runtime):** Runs at `$0.00` over the bundled pinned 19-bank `2.75M`-token IETF RFC + Errata corpus (`data/gate_d_rfc_corpus.tar.gz`), verbatim `spxf_runtime.py`, all `1,216` settled Gate D receipts (`$19.44684775`), all `132` raw Gate D runs (`84/84` Stage-5 `reopen()` checks), all `424 × 3` blind judge verdicts, and per-row v1.4/v2 regime receipts—rebuilding `SCORECARD.json` from scratch with zero hard-coded counts.
+- **Level 2 (Live Gate D replay & building SPxF into your own app):** Run `replay.py` directly against any OpenAI-compatible API or local `vLLM` server with `--max-usd`, see the [Engineering & Agent Integration Guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/) ([`spxf/`](https://github.com/seablab/research/tree/main/spxf): `GUIDE.md`, `AGENT_PROMPT.md`, and runnable `quickstart.py`), plus [`github.com/seablab/tornus`](https://github.com/seablab/tornus) for live multi-bank SPxF in an interactive app.
+- **Archived off-repo:** Only raw uncompressed multi-million-token Study 3 v2 HTTP/SSE wire captures (`~4.8 GB`) and `.sealed/` hidden SWE test bundles remain archived off-repo to keep `git clone` fast; the pinned 19-bank RFC corpus, every settled receipt, raw run output, blind judge verdict, reference runtime test, and regime receipt in the paper are public here.
 
 ## Next Question
 

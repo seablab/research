@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 import json
 
-from corpus_gate_d import ARCHIVED_EXP3_RECEIPTS, PinnedRFCEstate, UPPER_OP_RE
+from corpus_gate_d import PinnedRFCEstate, UPPER_OP_RE, resolve_exp3_metrics_path
 from privacy import D, compact, sha
 from spxf_cascade import make_verdicts_tool, parse_verdicts_call
 from stats_offline import compute_cohens_kappa, paired_inference_bundle
@@ -382,8 +382,8 @@ def score_stratum_a_and_pooled_n18(
             "warm_usd_unified_vs_search": paired_inference_bundle(u_warm_usd, s_warm_usd, higher_is_better=False),
         }
 
-        # Load archived Q01..Q06 from Study 3 Experiment 3 (exp_wild_rfc_direct_compact_live/metrics.json)
-        arch_metrics = json.loads((ARCHIVED_EXP3_RECEIPTS / "metrics.json").read_bytes())
+        # Load archived Q01..Q06 from public Direct Compact metrics.json (or legacy staging path)
+        arch_metrics = json.loads(resolve_exp3_metrics_path().read_bytes())
         arch_panel_q = arch_metrics["augmented"]["full"]["panel"]["queries"]
         arch_dep = arch_metrics["deployment"]
         qids_arch = tuple(f"Q{i:02d}" for i in range(1, 7))

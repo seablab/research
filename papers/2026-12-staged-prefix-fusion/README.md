@@ -7,12 +7,13 @@
 
 Start with [`spxf/GUIDE.md`](../../spxf/GUIDE.md) ([formatted web guide](https://lab.seabrook.co/research/staged-prefix-fusion/guide/)), [`spxf/AGENT_PROMPT.md`](../../spxf/AGENT_PROMPT.md) (drop-in specification for coding agents), and the runnable starter app [`spxf/quickstart.py`](../../spxf/quickstart.py).
 
-## Quick Start: Verify Runtime & Gate D (`$0.00` Offline)
+## Quick Start: Verify Runtime, Corpus & Gate D (`$0.00` Offline)
 
 ```sh
 cd repro
-python3 -B score.py                 # Verifies runtime SHA-256, 1,216 Gate D receipts ($19.45), 132 runs, and regime boundaries
-python3 -B test_repro.py            # Runs 6/6 SPxF runtime tests + 18 zero-call egress failing controls + SHA256SUMS + privacy scan
+python3 -B score.py                 # Loads bundled 19-bank RFC corpus, sums 1,216 receipts ($19.45), rebuilds Gate D SCORECARD from raw runs & blind verdicts
+python3 -B test_repro.py            # Runs 6/6 SPxF runtime tests, 18 egress controls, raw-record tamper failing controls, replay dry-run, SHA256SUMS & privacy scan
+python3 -B replay.py --dry-run      # Inspects bundled 19-bank corpus & Stage 1 local indexing over U01..U36 ($0.00; omit --dry-run for budgeted live replay)
 python3 -B runtime/test_spxf_demo.py
 ```
 
